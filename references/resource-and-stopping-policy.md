@@ -174,3 +174,10 @@ These are not interchangeable. An agent-reported token count is not necessarily 
 In multi-agent work, record planned/observed/enforced values at both branch and aggregate levels. Include descendant usage when available, and state where the host does not expose it. Define fan-out, nesting, concurrency, retry, time, compute, tool-call, and cost controls only to the extent they are known and supported. If enforcement is unavailable, mark the limit planned/manual, reduce scope or capability exposure, and disclose the residual risk. Do not exceed authorised limits merely because the host cannot meter them.
 
 See [orchestration decision and runtime governance](orchestration-decision-and-runtime-governance.md).
+
+
+## 12. Investigation evidence sufficiency and disposition
+
+For every material investigation, record one explicit disposition: Completed, Partially completed, Blocked, Deferred, Superseded, Cancelled, or Not applicable. "Completed" means the stated evidence criteria were met, not that certainty was achieved. "Deferred" requires a reason, owner, revisit trigger, decision impact, and accepted residual risk; "Superseded" links to the replacement question; "Not applicable" requires a scope-based reason.
+
+A decision-critical question must be completed to the required evidence level, explicitly deferred with authorised risk acceptance, escalated, or treated as a blocker to the dependent decision. It must not silently disappear. Assess sufficiency against the claim/decision, assurance profile, directness and quality of evidence, missing contexts/populations, contradictions, and whether plausible new evidence could change the decision. Batch size is adaptive, not a fixed number. See [investigation closure and evidence sufficiency](investigation-closure-and-evidence-sufficiency.md) and use [the investigation register](../templates/investigation-register.md).
