@@ -6,10 +6,10 @@ The eight stages govern the whole task. The five-stage deep-research cycle is em
 |---|---|---|
 | 1. Discovery and requirements | Research 1 — Discovery | Problem validation; stable requirement IDs |
 | 2. Planning and decomposition | Converts discovery into plan | Resource profile, tool plan, delegation contracts, traceability |
-| 3. Investigation and knowledge acquisition | Research 2 — Investigation | Value-of-information and stopping rules |
+| 3. Investigation and knowledge acquisition | Research 2 — Investigation | Search assurance, evidence sufficiency, investigation dispositions, value-of-information and stopping rules |
 | 4. Execution and solution development | Applies evidence; investigates new unknowns | Baseline, reversible increments, requirement linkage |
 | 5. Evidence synthesis and solution integration | Research 3 — Synthesis | Whole-system traceability and interface checks |
-| 6. Independent red-team and coverage review | Research 4 — Red Team | Omission audit, failure modes, misuse, validation risks |
+| 6. Independent red-team and coverage review | Research 4 — Red Team | Blind/adversarial/independent verification as warranted; omission audit, failure modes, misuse, validation risks |
 | 7. Correction, recovery, and iteration | Reinvestigate/re-synthesise as needed | Root-cause correction, recovery, rollback, change impact |
 | 8. Final assurance, conclusion, and delivery | Research 5 — Final Synthesis | Conformance verification and fitness-for-purpose validation |
 
