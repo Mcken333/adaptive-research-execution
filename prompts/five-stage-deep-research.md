@@ -1,5 +1,9 @@
 # Five-Stage Deep-Research Method — Detailed Prompt Forms
 
+
+> **Adaptive-use note:** These prompts are scaffolds for the five research responsibilities, not a closed method or ceiling on analysis. Expand the questions, disciplines, evidence methods, hypotheses, and checks when the task warrants it. Reorder or revisit phases when dependencies or findings require it, while preserving Guided-mode checkpoints and the relevant quality/authority obligations. Do not treat the prompt list as exhaustive.
+
+
 ## How this fits into AREP
 
 These five research phases are the **depth engine inside the eight-stage execution lifecycle**, not a competing workflow or merely an optional add-on:
