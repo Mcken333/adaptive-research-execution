@@ -36,3 +36,11 @@ For each material gap: what is missing; why it matters; what conclusion/requirem
 
 ## Independence and output
 A second session/model may share blind spots. Improve independence with different evidence, methods, explicit competing hypotheses, separate calculations, specialists, blind evaluation, and empirical testing. Report domains examined/excluded and why, variables, frameworks, counterfactuals, interactions, second-order effects, gaps, next actions, and confidence impact. Never say "all possible factors considered."
+
+
+## Extensible, non-ceiling coverage
+
+The dimensions above are prompts, not a closed taxonomy or a maximum level of analysis. Add relevant disciplines, causal models, mathematical methods, adversarial perspectives, systems frameworks, scenario families, or domain-specific review methods when the task requires them. A capable agent should not be forced to stop at the listed dimensions.
+
+The agent should also avoid expanding coverage without purpose. Add a dimension when it could materially change the framing, decision, design, feasibility, safety, cost, confidence, or outcome. Record important exclusions and why they are not material. Distinguish a justified extension from speculative breadth that consumes resources without improving the decision.
+
