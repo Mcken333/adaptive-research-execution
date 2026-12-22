@@ -3,7 +3,7 @@ name: adaptive-research-execution
 description: Use for complex research, multidisciplinary problem-solving, product/system design, software or business-system development, technical planning, and verified delivery. Integrates deep research, runtime tool discovery, resource control, agent orchestration, traceability, validation, and recovery.
 compatibility: A skills-compatible agent. Optional tools and specialist agents are supplied by the host; use only capabilities actually exposed and authorised.
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
   status: "operational-intelligence-foundation"
 ---
 
@@ -56,9 +56,16 @@ Set a proportional resource profile:
 - **Deep:** broad domain mapping, competing approaches, dedicated coverage and red-team reviews, state/traceability.
 - **Critical:** stronger evidence, independent methods, specialist/professional review and explicit approval gates for high-consequence work.
 
-Set budgets where known for time, context, compute/tokens, tool calls/cost, agents, and human review. Never invent invisible quotas. Dynamically allocate effort to decision-critical uncertainties. Apply stopping rules based on acceptance, residual risk, expected value of information, resource limits, and diminishing returns.
+Set budgets where known for time, context, compute/tokens, tool calls/cost, agents, and human review. Never invent invisible quotas. Dynamically allocate effort to decision-critical uncertainties.
 
-Read [references/tool-discovery-and-use.md](references/tool-discovery-and-use.md) and [references/resource-and-stopping-policy.md](references/resource-and-stopping-policy.md).
+Apply the three-layer stopping hierarchy:
+1. **Quality determines completion:** acceptance criteria and required verification define what can be reported as complete; validation is stated separately.
+2. **Value determines further effort:** continue when additional work can materially improve the result or satisfy an obligation; otherwise stop with an honest status.
+3. **Time/resources bound execution:** reaching a limit triggers a pause and transparent partial delivery, not automatic success.
+
+Never lower evidence, testing, validation, security, or approval standards to meet a deadline. Read [references/resource-and-stopping-policy.md](references/resource-and-stopping-policy.md).
+
+Read [references/tool-discovery-and-use.md](references/tool-discovery-and-use.md).
 
 ## 3. Run the integrated eight-stage lifecycle
 
