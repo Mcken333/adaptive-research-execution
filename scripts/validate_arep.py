@@ -6,6 +6,7 @@ Run: python3 scripts/validate_arep.py [skill-root]
 """
 from __future__ import annotations
 
+import json
 import re
 import sys
 from pathlib import Path
@@ -25,6 +26,8 @@ EXPECTED_FILES = [
     "references/tool-discovery-and-use.md",
     "references/resource-and-stopping-policy.md",
     "references/agent-orchestration.md",
+    "references/orchestration-decision-and-runtime-governance.md",
+    "references/adaptive-multi-agent-orchestration.md",
     "references/traceability-and-change-control.md",
     "references/recovery-and-rollback.md",
     "references/red-team-and-correction.md",
@@ -35,12 +38,15 @@ EXPECTED_FILES = [
     "templates/tool-inventory.md",
     "templates/traceability-matrix.md",
     "templates/delegation-contract.md",
+    "templates/orchestration-state.md",
     "templates/resource-budget.md",
     "templates/recovery-log.md",
     "templates/final-delivery-report.md",
     "evaluations/evaluation-framework.md",
     "evaluations/test-scenarios.md",
     "evaluations/quality-scorecard.md",
+    "schemas/delegation-contract.schema.json",
+    "examples/delegation-contract.example.json",
 ]
 
 
@@ -60,6 +66,30 @@ def parse_frontmatter(text: str) -> tuple[dict[str, str], str | None]:
             fields[match.group(1)] = match.group(2).strip().strip('"').strip("'")
     return fields, None
 
+
+
+def check_required_fields(instance: object, schema: dict, location: str = "$") -> list[str]:
+    """Check required object keys recursively for the supplied sample.
+
+    This is intentionally a lightweight sample-structure check, not a full
+    JSON Schema implementation. Runtime consumers should validate against the
+    published Draft 2020-12 schema with a conforming validator.
+    """
+    failures: list[str] = []
+    schema_type = schema.get("type")
+    if schema_type == "object" and isinstance(instance, dict):
+        for key in schema.get("required", []):
+            if key not in instance:
+                failures.append(f"{location}: missing required field '{key}'")
+        for key, child_schema in schema.get("properties", {}).items():
+            if key in instance and isinstance(child_schema, dict):
+                failures.extend(check_required_fields(instance[key], child_schema, f"{location}.{key}"))
+    elif schema_type == "array" and isinstance(instance, list):
+        item_schema = schema.get("items")
+        if isinstance(item_schema, dict):
+            for index, item in enumerate(instance):
+                failures.extend(check_required_fields(item, item_schema, f"{location}[{index}]"))
+    return failures
 
 def main() -> int:
     root = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parents[1]
@@ -124,6 +154,22 @@ def main() -> int:
             if f"Research Phase {phase}" not in prompt_text:
                 errors.append(f"deep-research prompt pack is missing Research Phase {phase}")
 
+
+    schema_path = root / "schemas/delegation-contract.schema.json"
+    example_path = root / "examples/delegation-contract.example.json"
+    if schema_path.is_file() and example_path.is_file():
+        try:
+            schema_doc = json.loads(schema_path.read_text(encoding="utf-8"))
+            example_doc = json.loads(example_path.read_text(encoding="utf-8"))
+            if schema_doc.get("$schema") != "https://json-schema.org/draft/2020-12/schema":
+                errors.append("delegation schema must declare JSON Schema Draft 2020-12")
+            if schema_doc.get("type") != "object" or not isinstance(schema_doc.get("required"), list):
+                errors.append("delegation schema must define a root object and required fields")
+            else:
+                errors.extend(check_required_fields(example_doc, schema_doc, "$example"))
+        except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+            errors.append(f"invalid delegation schema/example JSON: {exc}")
+
     # Validate local Markdown links. External URLs and pure anchors are skipped.
     for md_path in root.rglob("*.md"):
         try:
@@ -155,6 +201,7 @@ def main() -> int:
     print(f"- Markdown files inspected: {len(list(root.rglob('*.md')))}")
     print(f"- Expected files checked: {len(EXPECTED_FILES)}")
     print("- Local Markdown links: OK")
+    print("- Delegation schema/example JSON parse and required-field structure: OK (not full JSON Schema validation)")
     for item in warnings:
         print(f"- WARNING: {item}")
     print("This project-specific check is not official Agent Skills conformance validation.")
