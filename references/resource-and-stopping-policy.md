@@ -76,7 +76,28 @@ Reassess after material discoveries. Move effort to the highest-value unresolved
 - Before context limits become acute, create a handoff summary with current status and next executable actions.
 - Never discard unresolved contradictions, failed tests, or important caveats merely to save context.
 
-## 5. Stopping rules
+## 5. The three-layer stopping hierarchy
+
+The three layers are complementary, not interchangeable. Apply them in this order:
+
+### Layer 1 — Quality determines completion
+Acceptance criteria and required verification define what can be reported as complete. State validation separately according to the intended use and the level actually achieved. If material criteria remain unmet or unverified, report a partial, blocked, or failed status as appropriate. Do not redefine success after the fact to make the result appear complete.
+
+### Layer 2 — Value determines whether further effort is justified
+At meaningful checkpoints, assess whether additional work is likely to materially change the decision, improve the result, reduce consequential uncertainty, or satisfy an unmet obligation. Continue when the expected benefit is material. Deprioritise optional work when its expected benefit is lower than its cost. Low expected value does not convert unmet criteria into success; stop with an honest partial or blocked status when further work is not justified. Mandatory safety, legal, contractual, professional, or user-defined obligations are not waived by a low value-of-information estimate.
+
+### Layer 3 — Time and resources determine the execution window
+Set a proportional time/deadline and resource envelope. Treat user-specified hard limits as constraints; otherwise choose a reasonable task-relative budget and disclose it when material.
+
+- If quality criteria are met and further work has low expected value, stop without consuming the entire budget.
+- If the time/resource limit is reached before quality criteria are met, pause, preserve verified work, and deliver a scoped partial result that identifies unmet criteria, deferred work, unresolved risks, and the effect on assurance.
+- Do not silently extend a hard deadline, exceed an authorised budget, or continue costly work without required authority.
+- Where continuing could materially change the outcome, request a revised budget/priority decision or state what authority is needed.
+- Never lower evidence, testing, validation, security, or approval standards merely to finish inside the time limit.
+
+**Non-negotiable rule:** Reaching a time or resource limit is not successful completion. It is an execution boundary. Preserve completed work, disclose unmet criteria and unresolved risks, identify deferred tasks, and label the result PARTIALLY PASSED, BLOCKED, or FAILED as supported. Never silently downgrade assurance or imply that attempted work was completed.
+
+## 6. Operational stopping rules
 
 Stop a research or iteration loop when one of these conditions holds:
 - Acceptance criteria are met and required verification/validation is complete.
@@ -91,7 +112,7 @@ Do not stop merely because the response is long, the model is confident, or ever
 
 Do not continue merely because another theoretical possibility can be imagined.
 
-## 6. Value-of-information test
+## 7. Value-of-information test
 
 Before a major additional investigation, ask:
 1. What decision or claim could this research change?
@@ -102,7 +123,7 @@ Before a major additional investigation, ask:
 
 If no plausible result would change any relevant decision or conclusion, deprioritise or stop the investigation unless a safety, legal, or professional duty requires it.
 
-## 7. Escalation and budget exhaustion
+## 8. Escalation and budget exhaustion
 
 When resources are insufficient:
 - Preserve completed verified work.
