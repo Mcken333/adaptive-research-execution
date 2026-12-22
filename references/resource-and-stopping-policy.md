@@ -159,3 +159,18 @@ Track where known: active agents and hierarchy depth, concurrency, time, context
 
 Set task-appropriate fan-out, nesting, concurrency, and retry controls to prevent unbounded recursion, duplicate work, and runaway cost. These controls are execution/resource boundaries, not fixed limits on reasoning capability. If resource use is unknown, label it unknown or approximate. When a branch exhausts its allocation, pause or narrow that branch, preserve accepted work, and escalate or reassign only within the overall authorised envelope. Apply the quality/value/time stopping hierarchy to the entire delegation tree, not separately in a way that hides aggregate exhaustion. See [adaptive multi-agent orchestration](adaptive-multi-agent-orchestration.md).
 
+
+
+## 11. Resource observability versus enforcement
+
+For every meaningful resource budget, distinguish:
+
+- **PLANNED:** an estimate, target, or allocation written in a plan or contract.
+- **OBSERVED:** consumption measured by host telemetry or reported by an agent; identify the source and whether it is independently measured.
+- **ENFORCED:** a runtime mechanism actually blocks execution or consumption beyond a configured limit.
+
+These are not interchangeable. An agent-reported token count is not necessarily independently verified. A measured usage total is not a hard cap. A contract saying "maximum five agents" does not prevent a runtime from launching a sixth. Unknown or unavailable telemetry is not zero and does not establish compliance.
+
+In multi-agent work, record planned/observed/enforced values at both branch and aggregate levels. Include descendant usage when available, and state where the host does not expose it. Define fan-out, nesting, concurrency, retry, time, compute, tool-call, and cost controls only to the extent they are known and supported. If enforcement is unavailable, mark the limit planned/manual, reduce scope or capability exposure, and disclose the residual risk. Do not exceed authorised limits merely because the host cannot meter them.
+
+See [orchestration decision and runtime governance](orchestration-decision-and-runtime-governance.md).
