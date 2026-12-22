@@ -9,7 +9,7 @@ AREP combines:
 - A **five-stage deep-research cycle** embedded at discovery, investigation, synthesis, red-team, and final delivery.
 - **Tool intelligence** to discover and use capabilities actually exposed by the host.
 - **Resource control** to allocate depth, manage context/cost, and stop responsibly.
-- **Agent orchestration** with explicit delegation contracts.
+- **Adaptive multi-agent orchestration** across single-agent, flat, sequential, hierarchical, and hybrid teams, with explicit nested delegation contracts and aggregate resource controls.
 - **Requirements traceability and change control**.
 - Separate **verification** (did we build it right?) and **validation** (did we build the right thing?).
 - **Recovery and rollback** for safe iterative building.
@@ -47,6 +47,7 @@ references/
   tool-discovery-and-use.md
   resource-and-stopping-policy.md
   capability-adaptation-and-architecture-evolution.md
+  adaptive-multi-agent-orchestration.md
   agent-orchestration.md
   traceability-and-change-control.md
   recovery-and-rollback.md
@@ -88,7 +89,7 @@ A polished output may fail any of these.
 
 ## Validation and current status
 
-**AREP v0.4.0 — Capability-Adaptive Architecture and Controlled Evolution.** The workflow now explicitly supports capability-sensitive scaffolding, advanced-method freedom, justified deviations, stable-core/adaptive-periphery design, and evidence-governed protocol changes, alongside the v0.3 operational controls.
+**AREP v0.5.0 — Adaptive Multi-Agent Orchestration.** The workflow now supports capability-adaptive single-agent, flat, sequential, hierarchical, and hybrid orchestration where the host exposes the necessary runtime capabilities. It adds nested delegation controls, agent selection by task fit, aggregate resource accounting, independence calibration, least-privilege context/permissions, subtree acceptance, and multi-agent recovery—alongside the v0.4 capability-adaptive architecture and controlled-evolution principles.
 
 CI checks repository structure and local links using the bundled validator, and runs the Agent Skills reference validator (`skills-ref`) against the root skill. The reference CLI is intended for demonstration/reference use; it validates the portable skill format, not the quality of work produced by the skill.
 
@@ -97,7 +98,8 @@ Empirical validation of AREP's effect on model performance remains outstanding. 
 ## Limitations
 
 - Structured workflow cannot create underlying intelligence or guarantee frontier-equivalent performance; it is designed not to impose an artificial ceiling on capabilities an agent actually has.
-- Separate sessions may share model blind spots.
+- Separate sessions and agents may share model, source, method, or assumption blind spots; agent count is not independence.
+- Nested orchestration depends on host/runtime support and is not granted by the skill itself.
 - Self-critique is not independent verification.
 - Tools only validate within their actual scope, inputs, assumptions, and environment.
 - Simulation is not physical testing; a concept is not manufacturing validation or certification.
