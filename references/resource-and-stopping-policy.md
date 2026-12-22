@@ -149,3 +149,13 @@ Resource profiles are planning tools, not fixed ceilings on intelligence, method
 
 The default stage sequence may be expanded, revisited, combined, or reordered when a different path better serves the task. Preserve stage purposes and quality obligations, and record material deviations using [the capability-adaptation and architecture-evolution framework](capability-adaptation-and-architecture-evolution.md).
 
+
+
+## 10. Resource control for multi-agent work
+
+For a delegated task, maintain one overall resource envelope and allocate bounded shares to workstreams and agent branches. Account for direct agent activity plus descendant activity when visible. Reserve resources for integration, independent verification, recovery, and final reporting; do not allocate the entire budget to parallel execution.
+
+Track where known: active agents and hierarchy depth, concurrency, time, context/compute, tool calls and cost, retries, context-transfer and integration overhead, and human review. Each sub-coordinator may distribute only its authorised share. Do not invent hidden quotas or imply that all agent-runtime usage is observable.
+
+Set task-appropriate fan-out, nesting, concurrency, and retry controls to prevent unbounded recursion, duplicate work, and runaway cost. These controls are execution/resource boundaries, not fixed limits on reasoning capability. If resource use is unknown, label it unknown or approximate. When a branch exhausts its allocation, pause or narrow that branch, preserve accepted work, and escalate or reassign only within the overall authorised envelope. Apply the quality/value/time stopping hierarchy to the entire delegation tree, not separately in a way that hides aggregate exhaustion. See [adaptive multi-agent orchestration](adaptive-multi-agent-orchestration.md).
+
