@@ -105,3 +105,23 @@ When changing AREP's own prompts, principles, templates, or lifecycle:
 
 Criticism or a failed application is a diagnostic signal, not by itself proof that a foundational principle should be removed. Distinguish a defective principle from a defective implementation, poor application, or different operating context. See [capability adaptation and architecture evolution](capability-adaptation-and-architecture-evolution.md).
 
+
+
+## 10. Distributed agent execution, durable state, and retry safety
+
+For sustained or consequential multi-agent tasks, maintain a versioned authoritative orchestration state or durable handoff/checkpoint artifacts. Record task, assignment, parent, and execution/attempt IDs; input versions; dependencies; state version/timestamps; output/checkpoint references; ownership/lease or epoch where supported; permission/approval state; resource status; and side effects.
+
+A timeout is absence of a response within a window, not proof that the worker stopped. A cancellation request is not proof that cancellation succeeded. Before retrying or reassigning:
+1. Identify the prior attempt and preserve its logs, outputs, and state.
+2. Confirm cancellation or fencing where supported; otherwise isolate the new attempt from conflicting writes.
+3. Inspect partial files, queued operations, external effects, and target-system state.
+4. Reconcile against the last checkpoint and decide whether to resume, retry, compensate, roll back, or reassign.
+5. Use a new execution/attempt ID and preserve the previous attempt record.
+
+For external mutations, use idempotency keys, deduplication or transactions when the target supports them. Reuse the same logical operation key across retries of the same action where that is the target's contract. If safe idempotency is unavailable, perform pre/post reconciliation and obtain required approval before repeating the action. Do not claim exactly-once execution unless the end-to-end system establishes it.
+
+For root coordinator failure, a child does not promote itself automatically. The host/user or another authorised authority must designate a successor. Handover requires durable state, assignment tree, accepted/partial outputs, dependencies, approvals, permissions, budget visibility, outstanding attempts, and side effects. Establish new ownership/epoch and prevent stale coordinators from writing where supported; otherwise pause conflicting mutations.
+
+If the host provides no durable state, cancellation, fencing, or idempotency facility, disclose the limitation and use conservative manual containment. Do not claim a recovery guarantee the runtime cannot provide.
+
+See [orchestration decision and runtime governance](orchestration-decision-and-runtime-governance.md).
