@@ -52,10 +52,18 @@
 - Permission/approval constraints:
 
 ## Agents and delegation
-- Agent orchestration plan:
-- Active assignments:
+- Agent orchestration topology: SINGLE / FLAT / SEQUENTIAL / HIERARCHICAL / HYBRID
+- Root coordinator:
+- Agent capability/selection rationale:
+- Active assignments and parent IDs:
+- Nested delegation permitted for which assignments:
+- Delegation tree / dependency graph location:
+- Assignment states (including blocked/failed/timed out/cancelled/reassigned):
+- Resource allocations and aggregate descendant usage:
+- Independence level / method-source diversity:
 - Conflicts:
-- Shared-resource/ownership rules:
+- Shared-resource ownership/locking rules:
+- Permissions and data-sharing boundaries:
 - Delegation contracts location:
 
 ## Risks, red-team, and recovery
