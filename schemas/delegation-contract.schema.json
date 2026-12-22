@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/Mcken333/adaptive-research-execution/blob/main/schemas/delegation-contract.schema.json",
+  "$id": "urn:arep:delegation-contract:1.0",
   "title": "AREP Delegation Contract",
   "description": "Machine-readable declaration of an agent assignment. Schema validation does not authenticate agents or enforce runtime permissions and budgets.",
   "type": "object",
@@ -742,6 +742,133 @@
                 "const": 0
               }
             }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "subdelegation": {
+            "properties": {
+              "allowed": {
+                "const": true
+              }
+            },
+            "required": [
+              "allowed"
+            ]
+          }
+        },
+        "required": [
+          "subdelegation"
+        ]
+      },
+      "then": {
+        "properties": {
+          "subdelegation": {
+            "properties": {
+              "max_depth": {
+                "minimum": 1
+              },
+              "max_children": {
+                "minimum": 1
+              },
+              "child_scope_rule": {
+                "const": "subset_of_parent"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "permissions": {
+            "properties": {
+              "control_evidence": {
+                "properties": {
+                  "enforced": {
+                    "const": true
+                  }
+                },
+                "required": [
+                  "enforced"
+                ]
+              }
+            },
+            "required": [
+              "control_evidence"
+            ]
+          }
+        },
+        "required": [
+          "permissions"
+        ]
+      },
+      "then": {
+        "properties": {
+          "permissions": {
+            "properties": {
+              "control_evidence": {
+                "required": [
+                  "enforcement_point"
+                ],
+                "properties": {
+                  "verified": {
+                    "const": true
+                  },
+                  "enforcement_point": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "idempotency": {
+            "properties": {
+              "external_mutation": {
+                "const": true
+              }
+            },
+            "required": [
+              "external_mutation"
+            ]
+          }
+        },
+        "required": [
+          "idempotency"
+        ]
+      },
+      "then": {
+        "properties": {
+          "idempotency": {
+            "anyOf": [
+              {
+                "properties": {
+                  "idempotency_key": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "deduplication_or_reconciliation": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            ]
           }
         }
       }
