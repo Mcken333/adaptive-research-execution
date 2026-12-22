@@ -59,8 +59,18 @@
 - Nested delegation permitted for which assignments:
 - Delegation tree / dependency graph location:
 - Assignment states (including blocked/failed/timed out/cancelled/reassigned):
+- Delegation rationale versus single-agent counterfactual:
+- Architecture axes: control / dependency / concurrency / communication-state / authority:
+- Resource state: PLANNED / OBSERVED / ENFORCED:
+- Resource telemetry and enforcement evidence:
+- Permission state: DECLARED / VERIFIED / ENFORCED / AUDITED:
+- Actual runtime enforcement points:
+- Durable orchestration state/checkpoint reference and version:
+- Execution/attempt IDs and cancellation status:
+- Partial writes/external side effects and reconciliation status:
+- Root failover/handover authority:
 - Resource allocations and aggregate descendant usage:
-- Independence level / method-source diversity:
+- Independence dimensions / method-source diversity:
 - Conflicts:
 - Shared-resource ownership/locking rules:
 - Permissions and data-sharing boundaries:
