@@ -24,6 +24,11 @@ EXPECTED_FILES = [
     "references/eight-stage-methodology.md",
     "references/deep-reasoning-coverage.md",
     "references/evidence-and-confidence.md",
+    "references/research-assurance-and-provenance.md",
+    "references/causal-reasoning.md",
+    "references/independent-review-protocol.md",
+    "references/investigation-closure-and-evidence-sufficiency.md",
+    "references/proportional-records-and-canonical-ownership.md",
     "references/verification-framework.md",
     "references/validation-framework.md",
     "references/tool-discovery-and-use.md",
@@ -40,6 +45,9 @@ EXPECTED_FILES = [
     "templates/project-state.md",
     "templates/tool-inventory.md",
     "templates/traceability-matrix.md",
+    "templates/research-search-log.md",
+    "templates/investigation-register.md",
+    "templates/independent-review-record.md",
     "templates/delegation-contract.md",
     "templates/orchestration-state.md",
     "templates/resource-budget.md",
@@ -141,6 +149,11 @@ def main() -> int:
         "validation",
         "recovery and rollback",
         "Deep Reasoning Coverage Review",
+        "search provenance",
+        "causal reasoning",
+        "independent review",
+        "investigation closure",
+        "proportional records",
         "PASSED",
         "PARTIALLY PASSED",
         "BLOCKED",
@@ -210,6 +223,7 @@ def main() -> int:
     print(f"- Expected files checked: {len(EXPECTED_FILES)}")
     print("- Local Markdown links: OK")
     print("- Delegation schema/example: Draft 2020-12 schema and example validation OK")
+    print("- AREP v0.7 research assurance controls: required references and concepts present")
     for item in warnings:
         print(f"- WARNING: {item}")
     print("This project-specific check is not official Agent Skills conformance validation.")
