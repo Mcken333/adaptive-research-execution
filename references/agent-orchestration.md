@@ -2,96 +2,53 @@
 
 ## Purpose
 
-Use multiple agents only when bounded specialisation, parallelism, or a genuinely different review method is likely to improve results enough to justify coordination cost. One primary agent is the default.
+AREP uses single-agent, flat, sequential, hierarchical, or hybrid multi-agent execution according to task fit. Frontier-capable agents may coordinate subagents; smaller or specialist agents may also coordinate bounded subteams when capable and authorised. Delegation is optional and host-dependent, not a required stage or a proxy for intelligence.
 
-More agents do not automatically mean more intelligence, independence, or correctness.
+The detailed architecture, topology-selection rules, nested contracts, resource controls, independence model, security boundaries, and recovery procedure are in [adaptive-multi-agent-orchestration.md](adaptive-multi-agent-orchestration.md).
 
-## 1. When to delegate
+## 1. Decide whether and how to delegate
 
-Delegate when:
-- Workstreams are separable and can progress in parallel.
-- A specialist capability or domain perspective is useful.
-- An independent review could expose correlated errors.
-- A bounded task can be specified and evaluated clearly.
+Delegate only when specialisation, parallelism, independent challenge, throughput, or bounded ownership is likely to improve quality or delivery enough to justify coordination cost.
 
-Do not delegate when:
-- The task is small or tightly coupled.
-- Context transfer would cost more than the work.
-- Multiple agents would edit the same files/resources concurrently.
-- The host does not expose agent/subagent capabilities.
-- The task requires authority or access the subagent does not have.
+Choose among:
+- **Single agent:** one agent and its tools are sufficient or shared context is essential.
+- **Flat team:** independent workstreams can run in parallel under one coordinator.
+- **Sequential pipeline:** later work depends on accepted earlier outputs.
+- **Hierarchical team:** a sub-coordinator can manage a bounded workstream and, if explicitly authorised, a bounded subteam.
+- **Hybrid dependency graph:** a combination of parallel, sequential, and hierarchical work.
 
-## 2. Coordinator responsibilities
+Do not assume agent creation, sub-delegation, communication, persistence, or tool access exists. Inspect the actual host capabilities first. If unavailable, continue with the best supported structure and disclose the limitation.
 
-The primary agent remains accountable for the whole result. It must:
-- Own the objective, requirements, architecture, priorities, and acceptance criteria.
-- Divide work into bounded assignments.
-- Provide only necessary context and approved artifacts.
-- Set dependencies, deadlines/budget, and permitted actions.
-- Track assignments and status.
-- Integrate outputs and resolve conflicts.
-- Independently check material claims and changes.
-- Ensure one coherent project state and decision log.
+## 2. Assign by capability and access fit
 
-Delegation does not transfer final accountability.
+Match assignments to demonstrated task performance, domain expertise, methods, available context, tools, permissions, reliability, cost, and required independence. Do not route by model prestige or self-confidence alone. A tool is not an agent; an agent does not automatically inherit its coordinator's tools or permissions.
 
-## 3. Delegation contract
+## 3. Keep a clear accountability tree
 
-Every assignment should specify:
-1. **ID and role:** unique work item and expected expertise.
-2. **Objective:** exact question or deliverable.
-3. **Context:** relevant facts, requirements, decisions, evidence, and links.
-4. **Scope:** included and excluded work.
-5. **Inputs:** files, data, interfaces, versions, or sources.
-6. **Constraints:** security, privacy, budget, time, style, and technical boundaries.
-7. **Permissions:** read-only or explicitly authorised write scope.
-8. **Deliverable format:** report, patch, code, test, source matrix, calculation, or design.
-9. **Acceptance criteria:** how the primary agent will assess completion.
-10. **Evidence:** sources, commands, tests, calculations, assumptions, and limitations.
-11. **Dependencies:** prerequisite work and integration points.
-12. **Handoff:** changed files/resources, commit/branch or artifact references, unresolved questions.
+Identify one root coordinator for the complete task. Each assignment has a parent/coordinator, objective, scope, inputs, outputs, acceptance criteria, evidence requirements, resources, permissions, dependencies, and handoff format.
+
+The root coordinator retains system-level accountability. A child sub-coordinator owns review and integration of its subtree before handing work upward. A child may create further agents only when its contract explicitly permits this and defines the scope, authority, and budget.
 
 Use [../templates/delegation-contract.md](../templates/delegation-contract.md).
 
-## 4. Parallelism and shared resources
+## 4. Protect budgets, context, and shared resources
 
-- Parallelise independent research or isolated components.
-- Keep shared files, branches, databases, accounts, and deployment resources under a single-writer or explicit locking policy.
-- Avoid concurrent edits to the same file unless the environment supports safe branch/worktree isolation.
-- Define interfaces before parallel implementation.
-- Use branches, isolated worktrees, copies, or sandboxing where appropriate.
-- Merge/integrate only after reviewing diffs and running relevant tests.
-- Do not let subagents commit, push, deploy, delete, or change external state without the required authority.
+Track the overall task budget and allocate bounded shares to branches. Reserve capacity for integration, independent verification, recovery, and final reporting. Avoid unbounded fan-out, runaway recursive delegation, duplicated assignments, and indefinite retries.
 
-## 5. Independence and disagreement
+Share minimum necessary context. Define single-writer ownership, locks, branches, worktrees, or sandbox boundaries for shared mutable resources. Do not let subagents perform external, irreversible, production, financial, or user-visible actions without the required authority and approval.
 
-Treat agent reports as hypotheses or work products, not facts. Different sessions of the same model may share training, sources, assumptions, and blind spots.
+## 5. Treat independence accurately
 
-For disagreement:
-1. State the precise point of disagreement.
-2. Compare evidence, methods, assumptions, and task scope.
-3. Identify whether the disagreement is factual, methodological, architectural, or preferential.
-4. Seek discriminating evidence or an independent calculation.
-5. Record the resolution and residual uncertainty.
-6. Escalate unresolved high-impact disputes.
+Different agents are not necessarily independent. Record whether review comes from repeated passes, separate sessions, model/expertise diversity, method/source diversity, or independent reproduction/external review. Do not average conflicting conclusions or choose the most confident agent. Resolve material disputes with discriminating evidence, alternate methods, reproduction, or qualified review.
 
-Never average conflicting answers or choose the most confident agent by default.
+## 6. Review, integrate, and recover
 
-## 6. Output integration and acceptance
+Use assignment states: PLANNED → ASSIGNED → IN PROGRESS → SUBMITTED → REVIEWED → ACCEPTED or REJECTED. Also track BLOCKED, FAILED, TIMED OUT, CANCELLED, or REASSIGNED where relevant.
 
-The coordinator must:
-- Check deliverables against assignment contracts.
-- Inspect code changes and actual artifacts.
-- Reproduce or review tests and calculations where practical.
-- Check cross-workstream consistency and interfaces.
-- Attribute claims to evidence.
-- Reject incomplete or out-of-scope work.
-- Update requirements traceability and project state.
+A submitted result is not accepted until its parent checks the contract, evidence, artifacts, interface compatibility, risks, and limitations. Preserve partial work and provenance. Diagnose failures before bounded retries or reassignment; prevent duplicate side effects. Re-test integrated work.
 
-## 7. Agent lifecycle
+## 7. Apply the minimal effective orchestration rule
 
-Use clear states: PLANNED → ASSIGNED → IN PROGRESS → SUBMITTED → REVIEWED → ACCEPTED or REJECTED. A submitted result is not accepted until the coordinator reviews it. Record retries and reasons.
+Use the smallest structure likely to meet the task's quality requirements. De-escalate when remaining delegation adds less value than it costs. Agent count, parallelism, or hierarchy depth is never itself a quality metric.
 
-## 8. Minimal delegation rule
-
-Use the fewest agents needed. If one agent can complete a task reliably with available tools, do not create a multi-agent structure just to appear sophisticated.
+For substantial orchestration, report topology, roles, hierarchy, accepted/partial/failed branches, agent-selection rationale, independence level, observable resource use, conflicts, retries, integration checks, approvals, and unresolved dependencies.
