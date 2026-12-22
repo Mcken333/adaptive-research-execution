@@ -23,7 +23,12 @@
     "permissions",
     "subdelegation",
     "budget",
-    "handoff"
+    "handoff",
+    "inputs",
+    "expected_outputs",
+    "state",
+    "idempotency",
+    "approval_records"
   ],
   "properties": {
     "contract_version": {
@@ -226,7 +231,8 @@
       "type": "array",
       "items": {
         "type": "string"
-      }
+      },
+      "minItems": 1
     },
     "acceptance_criteria": {
       "type": "array",
@@ -684,6 +690,63 @@
           }
         }
       }
+    },
+    "approval_records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "action",
+          "scope",
+          "approver_id",
+          "status",
+          "approval_reference"
+        ],
+        "properties": {
+          "action": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          },
+          "approver_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "PENDING",
+              "APPROVED",
+              "REJECTED",
+              "EXPIRED",
+              "NOT_REQUIRED"
+            ]
+          },
+          "approval_reference": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "approved_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "expires_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        }
+      }
     }
   },
   "allOf": [
@@ -1001,6 +1064,114 @@
                     "minLength": 1
                   }
                 }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "assigned_agent": {
+            "properties": {
+              "identity_evidence_status": {
+                "const": "runtime_authenticated"
+              }
+            },
+            "required": [
+              "identity_evidence_status"
+            ]
+          }
+        },
+        "required": [
+          "assigned_agent"
+        ]
+      },
+      "then": {
+        "properties": {
+          "assigned_agent": {
+            "required": [
+              "identity_evidence_reference"
+            ],
+            "properties": {
+              "identity_evidence_reference": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "permissions": {
+            "properties": {
+              "control_evidence": {
+                "properties": {
+                  "enforced": {
+                    "const": true
+                  }
+                },
+                "required": [
+                  "enforced"
+                ]
+              }
+            },
+            "required": [
+              "control_evidence"
+            ]
+          }
+        },
+        "required": [
+          "permissions"
+        ]
+      },
+      "then": {
+        "properties": {
+          "permissions": {
+            "properties": {
+              "control_evidence": {
+                "properties": {
+                  "declared": {
+                    "const": true
+                  },
+                  "verified": {
+                    "const": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "subdelegation": {
+            "properties": {
+              "allowed": {
+                "const": false
+              }
+            },
+            "required": [
+              "allowed"
+            ]
+          }
+        },
+        "required": [
+          "subdelegation"
+        ]
+      },
+      "then": {
+        "properties": {
+          "subdelegation": {
+            "properties": {
+              "child_scope_rule": {
+                "const": "no_subdelegation"
               }
             }
           }
