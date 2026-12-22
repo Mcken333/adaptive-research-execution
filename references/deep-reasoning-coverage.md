@@ -44,3 +44,10 @@ The dimensions above are prompts, not a closed taxonomy or a maximum level of an
 
 The agent should also avoid expanding coverage without purpose. Add a dimension when it could materially change the framing, decision, design, feasibility, safety, cost, confidence, or outcome. Record important exclusions and why they are not material. Distinguish a justified extension from speculative breadth that consumes resources without improving the decision.
 
+
+
+## Causal and reviewer coverage checks
+
+When a material conclusion is causal, ask whether the analysis defines the exposure/intervention, outcome, population, timeframe, counterfactual, confounders, alternative pathways, and identification assumptions. Distinguish a plausible mechanism from a causally identified effect. Use [causal reasoning](causal-reasoning.md).
+
+When review independence matters, determine whether the reviewer received the preferred conclusion, shared the same source set/method, or independently reproduced the critical evidence. Name the review type and correlated dimensions; do not treat agent count or consensus as independence. Use [independent review protocol](independent-review-protocol.md).
