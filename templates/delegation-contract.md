@@ -11,11 +11,19 @@
 - Assigned agent/session/runtime:
 - Agent role/capability fit:
 - Topology position: ROOT / DIRECT CHILD / NESTED CHILD
+- Control hierarchy / parent-child graph reference:
+- Dependency graph / handoff conditions:
+- Execution/concurrency model:
+- Communication and state model:
+- Authority model:
 - Status: PLANNED / ASSIGNED / IN PROGRESS / SUBMITTED / REVIEWED / ACCEPTED / REJECTED / PARTIAL / BLOCKED / FAILED / TIMED OUT / CANCELLED / REASSIGNED
 
 ## Objective
 - Exact question or deliverable:
 - Why this work is delegated:
+- Single-agent counterfactual / limitation addressed:
+- Expected marginal benefit:
+- Coordination, security, integration, and recovery costs:
 - Expected output format:
 
 ## Context and inputs
@@ -30,8 +38,12 @@
 - Excluded:
 - Technical constraints:
 - Time/resource budget:
-- Branch allocation / aggregate budget ceiling:
-- Concurrency or retry limits:
+- PLANNED resource allocation (time/context/compute/tool calls/cost):
+- OBSERVED resource usage and telemetry source:
+- ENFORCED resource cap and enforcement evidence:
+- Aggregate branch allocation / parent ceiling:
+- Concurrency, fan-out, nesting, and retry limits:
+- Resource visibility: COMPLETE / PARTIAL / UNAVAILABLE / UNKNOWN
 - Privacy/security constraints:
 - Assumptions to preserve or challenge:
 
@@ -40,6 +52,8 @@
 - Allowed resources/files:
 - Prohibited actions:
 - External side effects requiring approval:
+- Control evidence: DECLARED / VERIFIED / ENFORCED / AUDITED (record separately):
+- Actual enforcement point and evidence:
 - May this agent create/delegate to subagents? YES / NO
 - If YES: permitted subtree scope, child permissions, depth/fan-out limits, resource ceiling, and approval constraints:
 - Tools and connected resources actually available to this agent (confirm independently):
@@ -53,6 +67,10 @@
 - Calculations/commands/tests:
 - Files changed and diff/reference:
 - Branch/commit/artifact ID:
+- Input manifest references and versions/hashes:
+- State/checkpoint version and reference:
+- Execution/attempt ID:
+- Idempotency/deduplication/reconciliation reference (for mutations):
 - Assumptions and limitations:
 - Conflicts or unanswered questions:
 - Child assignments created (IDs, owners, states, outputs):
@@ -78,3 +96,18 @@
 - Shared-resource changes inspected:
 - Parent decision: ACCEPTED / REJECTED / NEEDS REVISION / PARTIAL
 - Root-level escalation required:
+
+
+## Runtime enforcement, resource, and recovery evidence
+- Agent identity verified by:
+- Delegated scope is a subset of parent authority:
+- Child runtime permissions inspected independently:
+- Permission state by operation/resource: DECLARED / VERIFIED / ENFORCED / AUDITED
+- External enforcement point:
+- Budget state: PLANNED / OBSERVED / ENFORCED
+- Usage source and unobservable components:
+- Durable state/checkpoint and version:
+- Cancellation/timeout confirmation:
+- Partial-write and external-side-effect reconciliation:
+- Retry safety / idempotency evidence:
+- Root handover authority (if applicable):
