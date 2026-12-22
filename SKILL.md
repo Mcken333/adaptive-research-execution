@@ -92,3 +92,8 @@ A status applies only to its stated scope. Do not imply production readiness, ce
 
 ## Final report
 For substantial work, report objective/scope, deliverables, acceptance results, key decisions and rationale summaries, evidence/confidence, coverage review, verification performed/not performed, risks/limitations, remaining approvals/actions, and completion status.
+
+
+## Additional quality references
+- For the detailed adversarial review and correction loop, read [references/red-team-and-correction.md](references/red-team-and-correction.md).
+- For autonomous execution that needs a bounded deep-research subworkflow, see Stage 3 in [references/eight-stage-methodology.md](references/eight-stage-methodology.md).
