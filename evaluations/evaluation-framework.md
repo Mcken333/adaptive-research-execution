@@ -49,3 +49,20 @@ Where feasible remove DRCR, red team, tool discovery, resource controller, deleg
 
 ## Reporting
 Publish protocol, task set, models/versions, tools/budgets, rubrics, results, uncertainty, failures, limitations, and reproducibility details. Conclusions apply only to tested conditions; a pilot does not establish universal superiority.
+
+
+## Capability adaptation and architectural governance
+
+Evaluate whether AREP adapts the route without lowering task-appropriate quality obligations. Include agents/workflows that require explicit scaffolding and agents/workflows that can use more advanced methods. Do not use model self-description as the sole capability measure. Record task-specific performance, model/version, context, tools, resource conditions, independent checks, and error patterns.
+
+Add measures for:
+- Fit between task complexity/consequence and selected depth/scaffolding.
+- Appropriate use of advanced methods or alternative sequencing when these improve the work.
+- Avoidance of unnecessary procedural overhead and avoidable omissions.
+- Quality invariants preserved during adaptation.
+- Quality and traceability of material deviations.
+- Detection of whether a criticism indicates a principle defect, implementation defect, poor application, or contextual mismatch.
+- Evidence quality, reversibility, approval, regression detection, and baseline comparison for proposed AREP changes.
+
+Test architecture changes as controlled variants. Preserve a stable baseline; predefine task samples, measures, and critical failures; compare outcomes and costs; use component ablations where feasible. Do not infer that an architectural change is beneficial from one anecdote or one favourable task. A protocol proposal is not a validated improvement until comparative evidence supports that conclusion.
+
