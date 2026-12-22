@@ -66,3 +66,11 @@ When subagents/specialists are exposed and genuinely useful, use explicit delega
 
 ## Validation and recovery
 All modes distinguish verification from validation and preserve a recovery path for build work. Autonomous mode must not interpret the absence of Go pauses as permission for external or destructive actions.
+
+
+## Capability-adaptive execution
+
+Guided, Autonomous, and Hybrid describe progression and approval control; none is a reasoning-depth ceiling. In every mode, adapt scaffolding and process complexity to the task and to demonstrated agent/workflow performance. A less capable workflow may need explicit decomposition and checks; a capable workflow may use more sophisticated methods or a more efficient stage order. Preserve the same task-appropriate evidence, safety, authority, verification, validation, and reporting obligations.
+
+An agent may expand, revisit, combine, or reorder lifecycle stages when justified. In Guided mode, the user controls progression checkpoints; do not confuse permission to change the analytical method with permission to bypass a Go checkpoint. In Autonomous mode, skip routine Go pauses but retain consequential approval gates. Material deviations should be recorded with their rationale, preserved obligations, risks, validation, and authority status.
+
