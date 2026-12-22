@@ -23,6 +23,18 @@
 - Stopping conditions:
 - Deferred work and impact:
 
+## Assurance profile and canonical records
+- Research assurance: Exploratory / Structured / Systematic / Not research-led
+- Record profile: Lightweight / Standard / Deep / Critical
+- Requirements register (canonical):
+- Evidence/research matrix (canonical):
+- Search log (canonical, if required):
+- Investigation register (canonical, if required):
+- Traceability matrix (canonical, if required):
+- Independent review record (canonical, if required):
+- Decision log (canonical, if separate):
+- Canonical owners / stale snapshots to reconcile:
+
 ## Requirements and traceability
 - Matrix location:
 - Critical requirements unresolved:
@@ -34,6 +46,14 @@
 - Workstream:
 - Gate status:
 - Completed / implemented / tested / verified / validated / released:
+
+## Investigation closure and review assurance
+- Decision-critical investigation dispositions:
+- Deferred/blocked questions and accepted-risk authority:
+- Evidence-sufficiency gaps:
+- Review type(s): blind framing / adversarial conclusion / independent verification
+- Independence dimensions shared/correlated:
+- Claims not independently examined:
 
 ## Decisions and evidence
 | ID/claim | Decision or claim | Status/evidence class | Rationale/source/method | Confidence | Limitation |
