@@ -61,3 +61,23 @@ Do not invent limits. Mark unavailable when the host does not expose them.
 - Why deferred:
 - Impact on assurance:
 - Next highest-value task:
+
+
+## Multi-agent allocation (complete when delegation is used)
+- Root coordinator:
+- Selected topology: SINGLE / FLAT / SEQUENTIAL / HIERARCHICAL / HYBRID
+- Why this topology is justified:
+- Overall agent/concurrency/depth/fan-out/retry limits (only if known or explicitly set):
+- Integration, verification, recovery, and reporting reserve:
+
+| Assignment / agent | Parent ID | Workstream | Time/context/compute/tool budget | Permission scope | Child delegation allowed? | Usage / status |
+|---|---|---|---|---|---|---|
+| | | | | | | |
+
+- Aggregate descendant usage (known / approximate / unavailable):
+- Coordination/context-transfer overhead:
+- Duplicate or overlapping assignments:
+- Budget exhaustion and branch disposition:
+- Resource visibility limitations:
+
+**Rule:** each sub-coordinator may distribute only its authorised share. Aggregate work across the delegation tree; do not hide child costs or treat per-branch limits as permission to exceed the overall envelope. Reserve capacity for integration and independent checks.
