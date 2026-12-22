@@ -14,7 +14,7 @@ Use when the user wants to learn, investigate, compare explanations, or control 
 - Revisions stay in the current stage unless the user redirects.
 - Never treat a partial output as a passed stage.
 
-Stage 2 research defaults to up to three related investigations per batch when depth permits. Use one investigation at a time for tightly dependent, exceptionally technical, or evidence-heavy work, or when requested.
+Investigation batch size is adaptive: choose it from dependency, parallelisability, evidence volume, technical coupling, context capacity, reviewer capacity, and the need to preserve independent analysis. Do not impose an arbitrary fixed number of investigations per batch.
 
 Go authorises only the next declared research phase/batch. It does not approve external publication, deployment, destructive changes, purchases, communications, or other separately controlled actions.
 
@@ -63,6 +63,10 @@ At task start, use the resource policy to select Standard, Deep, or Critical dep
 
 ## Delegation
 When subagents/specialists are exposed and genuinely useful, use explicit delegation contracts, single-writer rules for shared resources, and coordinator acceptance before integration. The primary agent remains accountable. See [agent-orchestration.md](agent-orchestration.md).
+
+## Research assurance and records
+
+Select an Exploratory, Structured, or Systematic research assurance profile according to consequence and intended use. Use proportional records with canonical ownership; Guided mode does not require every template for every task. See [research assurance](research-assurance-and-provenance.md) and [proportional records](proportional-records-and-canonical-ownership.md).
 
 ## Research assurance and records
 
