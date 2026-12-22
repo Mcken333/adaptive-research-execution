@@ -8,10 +8,10 @@ The eight stages govern the whole task. The five-stage deep-research cycle is em
 | 2. Planning and decomposition | Converts discovery into plan | Resource profile, tool plan, delegation contracts, traceability |
 | 3. Investigation and knowledge acquisition | Research 2 — Investigation | Value-of-information and stopping rules |
 | 4. Execution and solution development | Applies evidence; investigates new unknowns | Baseline, reversible increments, requirement linkage |
-| 5. Synthesis and integration | Research 3 — Synthesis | Whole-system traceability and interface checks |
+| 5. Evidence synthesis and solution integration | Research 3 — Synthesis | Whole-system traceability and interface checks |
 | 6. Independent red-team and coverage review | Research 4 — Red Team | Omission audit, failure modes, misuse, validation risks |
 | 7. Correction, recovery, and iteration | Reinvestigate/re-synthesise as needed | Root-cause correction, recovery, rollback, change impact |
-| 8. Final verification, validation, and delivery | Research 5 — Final Synthesis | Conformance verification and fitness-for-purpose validation |
+| 8. Final assurance, conclusion, and delivery | Research 5 — Final Synthesis | Conformance verification and fitness-for-purpose validation |
 
 ## Stage 1 — Discovery and Requirements
 **Objective:** understand the real problem and define success.
@@ -40,9 +40,9 @@ Decompose into workstreams, dependencies, interfaces, sequence constraints, crit
 
 Apply value-of-information reasoning. Investigate questions that could change scope, architecture, feasibility, safety, cost, or acceptance. Stop when additional evidence is unlikely to change a decision and residual uncertainty is acceptable, or when constraints/blockers require a partial result. Do not lower evidence standards silently.
 
-**Deliverables:** evidence register, investigation findings, alternatives, calculations, confidence/gap assessment, updated risks and requirements.
+**Deliverables:** evidence register, search log where warranted, investigation register, findings, alternatives, calculations, confidence/gap assessment, updated risks and requirements.
 
-**Gate:** decision-critical inputs have adequate evidence or bounded uncertainty. An unresolved question that could reverse a material decision requires more research, escalation, or explicit deferral.
+**Gate:** each material investigation has an explicit disposition. Decision-critical inputs have adequate evidence or bounded uncertainty; unresolved questions that could reverse a material decision require completion, authorised deferral with accepted risk, escalation, or a blocker. See [investigation closure and evidence sufficiency](investigation-closure-and-evidence-sufficiency.md).
 
 ## Stage 4 — Execution and Solution Development
 **Objective:** create the solution, not merely describe it.
@@ -55,7 +55,7 @@ If implementation reveals a decision-critical unknown, return to Stage 3. Do not
 
 **Gate:** solution is traceable to requirements and plausible within evidence/resources; changes are reviewable and recoverable.
 
-## Stage 5 — Synthesis and Integration
+## Stage 5 — Evidence Synthesis and Solution Integration
 **Objective:** integrate components into a coherent system.
 
 **Research 3 — Synthesis:** connect findings across investigations, compare explanations, distinguish evidence from interpretation, identify recurring mechanisms, reconcile conflicts where possible, and explain implications.
@@ -69,13 +69,13 @@ Check interfaces, definitions, units, assumptions, dependencies, feedback loops,
 ## Stage 6 — Independent Red-Team and Deep Coverage Review
 **Objective:** try to disprove the framing, evidence, reasoning, coverage, and solution.
 
-**Research 4 — Red Team:** independently challenge source quality, assumptions, explanations, hidden variables, omitted disciplines, counterfactuals, boundaries, dependencies, cascading failures, and second-order effects.
+**Research 4 — Red Team:** select and accurately label blind framing review, adversarial conclusion review, and/or independent verification. State what the reviewer saw and independently examined. Challenge source quality, search coverage, assumptions, causal identification, explanations, hidden variables, omitted disciplines, counterfactuals, boundaries, dependencies, cascading failures, and second-order effects. Use lightweight challenge at material decisions during earlier stages as well.
 
 Challenge both technical conformity and fitness for purpose: are the requirements themselves right? Would intended users accept/use the result? Are operating conditions realistic? What could make a technically passing solution fail in practice?
 
 Use distinct methods/sources or specialists where practical. A separate same-model session is not fully independent.
 
-**Deliverables:** red-team register, coverage audit, ranked findings, validation concerns, evidence needed to resolve disputes.
+**Deliverables:** red-team register, review-type/independence record, coverage audit, ranked findings, validation concerns, evidence needed to resolve disputes.
 
 **Gate:** critical findings corrected, escalated, or explicitly accepted by appropriate authority. Never silently leave them open.
 
@@ -90,7 +90,7 @@ Use stopping/escalation rules to avoid infinite retries.
 
 **Gate:** critical/high findings resolved, mitigated, escalated, or explicitly accepted by the proper authority. No issue is marked resolved without evidence.
 
-## Stage 8 — Final Verification, Validation, and Delivery
+## Stage 8 — Final Assurance, Conclusion, and Delivery
 **Objective:** establish whether the solution was built right and whether it is the right solution.
 
 **Research 5 — Final Synthesis:** deliver the evidence-based answer, explain confidence, reconcile red-team findings, and report unresolved contradictions and coverage debt.
