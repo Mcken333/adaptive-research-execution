@@ -3,8 +3,8 @@ name: adaptive-research-execution
 description: Use for complex research, multidisciplinary problem-solving, product/system design, software or business-system development, technical planning, and verified delivery. Integrates deep research, runtime tool discovery, resource control, agent orchestration, traceability, validation, and recovery.
 compatibility: A skills-compatible agent. Optional tools and specialist agents are supplied by the host; use only capabilities actually exposed and authorised.
 metadata:
-  version: "0.4.0"
-  status: "capability-adaptive-architecture-evolution"
+  version: "0.5.0"
+  status: "adaptive-multi-agent-orchestration"
 ---
 
 # AREP — Adaptive Research and Execution Protocol
@@ -18,7 +18,7 @@ It combines:
 - A **five-stage deep-research cycle** providing rigorous investigation and synthesis inside that lifecycle.
 - Runtime **tool intelligence** for discovering and using capabilities exposed by the host.
 - **Resource control** to allocate depth and stop responsibly.
-- **Agent orchestration** when bounded delegation is valuable.
+- **Adaptive multi-agent orchestration** across single-agent, flat, sequential, hierarchical, and hybrid topologies when the runtime supports them.
 - **Requirements traceability and change control** to preserve alignment.
 - **Verification and validation** to test both conformity and fitness for purpose.
 - **Recovery and rollback** to manage failure safely.
@@ -109,13 +109,13 @@ Review relevant disciplines, hidden variables, constraints, alternative framewor
 
 Read [references/deep-reasoning-coverage.md](references/deep-reasoning-coverage.md).
 
-## 5. Delegate with explicit contracts when useful
+## 5. Orchestrate agents adaptively when useful
 
-Use one primary agent by default. Delegate bounded, separable work only when specialisation, parallelism, or independence justifies coordination cost. The primary agent retains accountability for integration and final acceptance.
+Choose the smallest effective topology: single-agent, flat parallel, sequential pipeline, hierarchical/nested team, or a hybrid dependency graph. Frontier-capable models may coordinate subagents; smaller and specialist agents may also coordinate bounded subteams when capable and authorised. Do not assume the host exposes agent creation, nesting, communication, or persistence—inspect actual runtime capabilities.
 
-Every assignment needs scope, inputs, permissions, output format, acceptance criteria, evidence, dependencies, and handoff requirements. Protect shared resources from conflicting concurrent writes. Do not assume different sessions/models are independent.
+Assign agents by demonstrated task fit, domain expertise, tools, access, reliability, cost, and required independence rather than model prestige. Maintain one root coordinator accountable for the whole task; each parent reviews its own children. A child may sub-delegate only when explicitly authorised by its contract. Allocate and aggregate resource budgets across the tree, reserve integration/verification capacity, share minimum necessary context, and apply least privilege at every level. Distinguish model/session diversity from independent methods and evidence. Review, integrate, and verify outputs before acceptance; diagnose and recover failed branches without silently losing requirements or duplicating side effects.
 
-Read [references/agent-orchestration.md](references/agent-orchestration.md) and use [templates/delegation-contract.md](templates/delegation-contract.md).
+Read [references/agent-orchestration.md](references/agent-orchestration.md), the detailed [adaptive multi-agent orchestration architecture](references/adaptive-multi-agent-orchestration.md), and use [templates/delegation-contract.md](templates/delegation-contract.md).
 
 ## 6. Preserve requirements traceability and control change
 
