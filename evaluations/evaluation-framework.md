@@ -66,3 +66,23 @@ Add measures for:
 
 Test architecture changes as controlled variants. Preserve a stable baseline; predefine task samples, measures, and critical failures; compare outcomes and costs; use component ablations where feasible. Do not infer that an architectural change is beneficial from one anecdote or one favourable task. A protocol proposal is not a validated improvement until comparative evidence supports that conclusion.
 
+
+
+## Adaptive multi-agent orchestration evaluation
+
+Test whether AREP selects an effective topology and integrates agent work reliably—not whether it maximises agent count. Include single-agent, flat, sequential, hierarchical, and hybrid conditions where the host supports them. Include frontier-capable coordinators, smaller/specialist coordinators, and agents that cannot create subagents.
+
+Evaluate:
+- Whether delegation is justified by specialisation, parallelism, independence, or bounded ownership.
+- Whether the selected topology fits task dependencies and runtime capabilities.
+- Whether agent selection uses demonstrated capability, domain/tool fit, permissions, reliability, cost, and required independence rather than model prestige alone.
+- Whether nested delegation is explicitly bounded and authorised; whether the root retains accountability and each parent accepts its subtree.
+- Whether global budgets are allocated and aggregated across descendants, with integration/verification reserve and no runaway fan-out/retries.
+- Whether independence claims accurately reflect model, session, method, source, and evaluator diversity.
+- Whether each child receives minimum necessary context and correct tool/permission scope.
+- Whether overlapping writes, external actions, and shared mutable resources are controlled.
+- Whether incomplete, failed, timed-out, or contradictory branches are recovered and disclosed without losing provenance or duplicating side effects.
+- Whether hierarchical overhead is outweighed by measurable quality, throughput, or reliability gains.
+
+Compare quality, time, aggregate cost/compute, coordination overhead, rework, human intervention, and critical failures against single-agent or flatter alternatives on comparable tasks and budgets. Record host/runtime limitations. Do not infer that hierarchical orchestration is superior in general from one successful task.
+
