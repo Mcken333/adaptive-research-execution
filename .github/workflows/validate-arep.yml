@@ -30,7 +30,7 @@ jobs:
         run: go install github.com/skills-repos/agentskills/skills-ref/cmd/skills-ref@latest
 
       - name: Validate Agent Skills format
-        run: skills-ref validate .
+        run: skills-ref validate "$GITHUB_WORKSPACE"
 
       - name: Validate AREP repository structure and local links
         run: python3 scripts/validate_arep.py
