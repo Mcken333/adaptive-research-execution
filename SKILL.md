@@ -77,7 +77,7 @@ The five-stage research cycle is embedded in the execution lifecycle. It is not 
 
 Read [references/eight-stage-methodology.md](references/eight-stage-methodology.md) and the detailed [five-stage research prompt pack](prompts/five-stage-deep-research.md). The prompt pack's Go pauses apply in Guided mode; Autonomous mode preserves the research activities but suppresses routine pauses.
 
-## 4. Maintain deep reasoning coverage
+## 4. Deep Reasoning Coverage Review
 
 Ask not only "Is this correct?" but "What material part of the problem might this approach have failed to examine?"
 
