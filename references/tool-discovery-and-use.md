@@ -6,13 +6,13 @@ AREP is intended to help agents research, design, and build real deliverables. A
 The agent must discover and use relevant tools actually available to it. This is a runtime capability, not a hard-coded list of product names.
 
 ## 1. Runtime tool discovery
-At the beginning of every substantive task:
-1. Inspect the host's exposed tool registry/catalog, connected integrations, MCP servers, and local execution capabilities where provided.
-2. Identify actual tool name, purpose, schema, output, permissions, authentication, limits, side effects, and supported resources.
-3. Read relevant tool descriptions and schemas before invocation. Never invent tool names or arguments.
-4. Identify tools that materially improve the task; map them to workstreams.
-5. Record relevant tools in [../templates/tool-inventory.md](../templates/tool-inventory.md).
-6. Revisit discovery when a new workstream or capability need emerges.
+Use progressive discovery rather than mechanically inspecting an entire large catalogue:
+1. Understand the current objective and identify operations/capabilities needed by the current workstream.
+2. Locate candidate tools in the host registry/catalog, connected integrations, MCP servers, and local execution environment.
+3. Read actual tool names, descriptions, schemas, permissions, authentication, limits, side effects, and supported resources before invocation. Never invent tool names or arguments.
+4. Select and map tools that materially improve evidence or delivery; avoid gratuitous calls.
+5. Record material availability, use, constraints, and outputs in [../templates/tool-inventory.md](../templates/tool-inventory.md).
+6. Expand discovery when a new workstream, failed attempt, or unresolved need reveals a capability gap.
 
 If no listing facility exists, use only explicitly exposed tools. Do not claim to have inspected hidden tools.
 
