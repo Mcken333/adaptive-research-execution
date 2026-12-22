@@ -19,7 +19,9 @@
     "limitations": [
       "No repository write access",
       "No external communication authority"
-    ]
+    ],
+    "identity_evidence_status": "host_assigned_unverified",
+    "identity_evidence_reference": null
   },
   "topology_position": "direct_child",
   "status": "PLANNED",
