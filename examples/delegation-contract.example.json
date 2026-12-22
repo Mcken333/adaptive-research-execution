@@ -152,5 +152,6 @@
     "parent_review_required": true,
     "child_assignment_ids": [],
     "artifact_references": []
-  }
+  },
+  "approval_records": []
 }
