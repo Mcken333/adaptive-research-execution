@@ -90,3 +90,18 @@ A recovered system is not automatically validated. Report:
 - Whether there is residual risk or data uncertainty.
 
 If recovery cannot be demonstrated, mark BLOCKED or PARTIALLY PASSED.
+
+
+## 9. Recovery and continuity for AREP evolution
+
+When changing AREP's own prompts, principles, templates, or lifecycle:
+
+- Preserve the previous stable version and its evaluation evidence before material changes.
+- Test material alternatives on an isolated branch or version; do not silently overwrite the stable baseline.
+- Record the hypothesis, affected components, dependencies, expected gains, regression risks, and promotion/rollback criteria.
+- Compare the candidate against the baseline using relevant tasks and quality measures. Include overhead and failure cases.
+- Do not promote a material or foundational change until impact analysis, testing, and required owner approval are complete.
+- If a candidate regresses, preserve the evidence, revert or revise the candidate, and keep the last stable version available.
+
+Criticism or a failed application is a diagnostic signal, not by itself proof that a foundational principle should be removed. Distinguish a defective principle from a defective implementation, poor application, or different operating context. See [capability adaptation and architecture evolution](capability-adaptation-and-architecture-evolution.md).
+
