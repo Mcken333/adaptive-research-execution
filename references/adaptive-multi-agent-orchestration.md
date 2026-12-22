@@ -289,3 +289,57 @@ For material multi-agent tasks, report:
 - Unresolved dependencies, risks, and completion status.
 
 The number of agents is not a quality metric. The quality of the integrated result, evidence, validation, and resource trade-off is.
+
+
+## 16. Select delegation against a single-agent baseline
+
+Single-agent execution is the default counterfactual, not an assumption that one agent always performs best. Before delegating, define the likely solo path, identify the specific bottleneck delegation should address, estimate expected marginal benefit, and compare it with coordination, integration, context-transfer, resource, security, correlated-error, and recovery costs.
+
+Prefer one agent when the work is tightly coupled, shared context is essential, the solo route is reliable, or the benefit of delegation is speculative. Start with one bounded branch when uncertainty is high; expand only when evidence from decomposition or the pilot justifies it. A required independent check is an assurance obligation, not proof that a wider team will improve throughput.
+
+Do not use a fixed numeric delegation threshold unless it has been supported by task-specific evaluation. Reassess topology as dependencies and observed performance change. The detailed decision gate is in [orchestration-decision-and-runtime-governance.md](orchestration-decision-and-runtime-governance.md).
+
+## 17. Describe topology across separate axes
+
+The topology labels in Section 2 are patterns and summaries, not mutually exclusive dimensions. A hierarchical team can contain parallel work, sequential handoffs, and feedback loops simultaneously.
+
+For non-trivial designs, separately record:
+- **Control hierarchy:** root, parent, child, and nested coordinator relationships.
+- **Task dependencies:** DAG edges, fan-out/fan-in, serial dependencies, and bounded feedback loops.
+- **Execution/concurrency:** serial, parallel, or mixed.
+- **Communication/state:** parent-mediated messages, shared versioned store, peer communication, or isolated artifact handoffs.
+- **Authority:** who may read, write, approve, delegate, or perform external actions.
+
+Use a directed dependency graph where practical. Any iterative cycle needs a defined trigger, owner, retry/attempt bound, and exit condition. See [orchestration decision and runtime governance](orchestration-decision-and-runtime-governance.md).
+
+## 18. Distinguish declared, verified, enforced, and audited controls
+
+A delegation contract or instruction can DECLARE a permission or budget boundary; it does not enforce it. Record control evidence precisely:
+
+- **DECLARED:** described in a prompt, plan, or contract.
+- **VERIFIED:** relevant runtime identity, capability, scope, configuration, or telemetry was inspected.
+- **ENFORCED:** an external runtime mechanism actually blocks requests outside the scope or configured limit.
+- **AUDITED:** execution records were inspected.
+
+These labels are distinct. An audit does not itself prevent a violation; observed usage does not impose a hard cap. If the host cannot enforce a boundary, call it advisory, reduce available tools/data, use read-only or human-mediated work, and block actions that cannot be safely authorised. A child’s scope must be attenuated from the parent’s own authority and the runtime grant; it cannot expand inherited permissions.
+
+## 19. Separate planned, observed, and enforced resource use
+
+At root and branch level, record:
+- **Planned:** target allocation or estimate.
+- **Observed:** measured or agent-reported consumption, identifying source and reliability.
+- **Enforced:** a runtime control that prevents crossing a limit.
+
+Unknown telemetry is UNKNOWN, not zero or proof of compliance. Aggregate visible descendant usage, allocate branch budgets from the authorised root envelope, reserve integration/verification/recovery capacity, and report unobservable costs. Fan-out, nesting, concurrency, and retries should be bounded where the host supports enforcement; otherwise mark limits as planned/manual rather than enforced.
+
+## 20. Durable task state, retries, and recovery
+
+For sustained or consequential orchestration, maintain a versioned authoritative state or explicit checkpoint/handoff artifacts. Record stable task, assignment, parent, and attempt IDs; input versions/hashes where practical; dependencies; state version and timestamps; checkpoint and output references; owner/lease/epoch where supported; permissions/approvals; resource levels; and external side effects.
+
+A timeout or cancellation request does not prove that an agent stopped. Before retry/reassignment, inspect the prior attempt, confirm cancellation or fencing where supported, reconcile partial outputs and side effects, then use a new attempt ID. Use idempotency keys or deduplication when available; otherwise reconcile before repeating mutating actions. Do not claim exactly-once execution unless the end-to-end runtime/target semantics establish it.
+
+A child cannot automatically promote itself to root after coordinator failure. Root replacement must be authorised. Handover requires the latest state/checkpoint, task tree, accepted and partial outputs, dependencies, permissions, approvals, budget status, attempts, side effects, and next safe actions. Prevent stale coordinators from writing where possible; otherwise pause conflicting mutations. See [orchestration decision and runtime governance](orchestration-decision-and-runtime-governance.md) and [recovery and rollback](recovery-and-rollback.md).
+
+## 21. Machine-readable contract and its limits
+
+The JSON Schema at [../schemas/delegation-contract.schema.json](../schemas/delegation-contract.schema.json) defines a machine-readable assignment contract; [../examples/delegation-contract.example.json](../examples/delegation-contract.example.json) shows an illustrative instance. The human-readable template remains available. Schema validity confirms document shape only—it does not authenticate an agent, grant access, enforce budgets, inspect runtime behaviour, or authorise external actions.
