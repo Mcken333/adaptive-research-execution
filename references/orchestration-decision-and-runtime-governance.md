@@ -213,3 +213,17 @@ For material orchestration, report:
 - Integration, verification, validation, and unresolved risks.
 
 Never claim that a runtime capability, permission boundary, resource cap, cancellation, idempotency guarantee, or benchmark improvement exists unless evidence from the actual environment supports the claim.
+
+
+### 4.4 Identity is not a name supplied in a prompt
+
+An agent ID written in a prompt, message, or contract is only a label unless the host binds it to an authenticated runtime principal. Record whether identity is runtime-authenticated, host-assigned but unverified, merely declared, or unknown, and cite the evidence. Attribute actions to the authenticated runtime actor where available. If attribution is unavailable, do not claim that an action is reliably attributable to a particular agent.
+
+A machine-readable contract can carry an agent ID and identity-evidence status; it cannot authenticate that identity. Authentication and action attribution remain host/runtime responsibilities.
+
+
+## Assignment state transitions
+
+Use the assignment states in the orchestration-state template as explicit lifecycle states, not free-form labels. At minimum, record the actor, timestamp, prior state, new state, state version, and supporting evidence for each transition.
+
+A normal path is PLANNED → ASSIGNED → IN_PROGRESS → SUBMITTED → REVIEWED → ACCEPTED or REJECTED. BLOCKED, FAILED, PARTIAL, TIMED_OUT, CANCELLED, and REASSIGNED capture exceptional outcomes. Treat ACCEPTED as terminal for that delivered attempt. A retry or reassignment creates a new execution/attempt ID and references the prior attempt; do not erase or overwrite its history. Host-specific workflows may add states, but must preserve these distinctions.
