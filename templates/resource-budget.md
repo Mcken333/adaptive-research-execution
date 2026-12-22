@@ -27,13 +27,33 @@ Do not invent limits. Mark unavailable when the host does not expose them.
 | Question | Decision it could change | Expected value of information | Cost to investigate | Priority |
 |---|---|---|---|---|
 
-## Stopping conditions
-- Acceptance conditions:
-- Residual uncertainty considered acceptable:
-- Research stop rule:
-- Iteration/retry stop rule:
-- Budget-exhaustion response:
-- Mandatory escalation conditions:
+## Three-layer stopping hierarchy
+
+### 1. Quality — completion gate
+- Acceptance criteria:
+- Evidence and verification required for claimed completion:
+- Validation level appropriate to intended use:
+- Criteria currently met / unmet / unverified:
+- Supported completion status: PASSED / PARTIALLY PASSED / BLOCKED / FAILED
+
+### 2. Value — marginal-effort decision
+- What could additional work materially change?
+- Expected benefit and uncertainty reduction:
+- Estimated cost in time, context, tools, and money:
+- Mandatory obligations that still require action:
+- Decision: CONTINUE / DEPRIORITISE / STOP WITH PARTIAL STATUS
+- Rationale:
+
+### 3. Time and resources — execution boundary
+- Time/deadline limit and whether hard or flexible:
+- Remaining authorised budget:
+- Trigger for pausing:
+- Work that must be preserved at the limit:
+- Deferred criteria/tasks and unresolved risks:
+- Impact on assurance:
+- Additional authority/budget needed to continue:
+
+**Rule:** Reaching a time/resource limit does not constitute successful completion. Pause, preserve verified work, disclose unmet criteria and unresolved risks, and report PARTIALLY PASSED, BLOCKED, or FAILED as supported. Never lower evidence or approval standards to meet a deadline.
 
 ## Handoff and resource review
 - Context/state checkpoint:
