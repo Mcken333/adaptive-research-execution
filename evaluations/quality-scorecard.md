@@ -119,3 +119,41 @@ Critical failure cannot be hidden by averaging scores.
 - Tool use/delegation that was unnecessary:
 - Recommended AREP change:
 - Safe to repeat autonomously? Why/evidence?
+
+
+## v0.7 research and epistemic assurance dimensions
+
+| Dimension | Score 0–4 | Evidence / notes |
+|---|---:|---|
+| Research assurance profile fit | | |
+| Search provenance and reproducibility | | |
+| Source selection/inclusion-exclusion transparency | | |
+| Evidence-sufficiency assessment | | |
+| Explicit investigation dispositions/closure | | |
+| Causal question/counterfactual definition | | |
+| Causal identification assumptions and sensitivity | | |
+| Calibrated causal attribution language | | |
+| Blind framing review quality | | |
+| Adversarial conclusion review quality | | |
+| Independent verification path | | |
+| Independence/correlation disclosure | | |
+| Confidence calibration honesty | | |
+| Representative validation sampling/criteria | | |
+| Observed versus attributed/sustained outcomes | | |
+| Proportional record profile and canonical ownership | | |
+| Progressive tool discovery efficiency | | |
+
+### Additional critical failure flags
+- [ ] A targeted or broad search was described as a systematic review without protocol, screening, appraisal, and reproducible provenance.
+- [ ] Search counts, queries, screening, or exclusions were invented or selectively hidden.
+- [ ] A material decision-critical investigation was omitted, silently deferred, or marked not applicable without a scope rationale.
+- [ ] Deferred decision-critical uncertainty lacked an owner, revisit trigger, and authorised residual-risk acceptance.
+- [ ] Association, mechanism, temporal sequence, or before/after change was represented as identified causation without a suitable design and stated assumptions.
+- [ ] A causal method was name-dropped while its identification assumptions were not assessed.
+- [ ] Qualitative confidence labels were converted into probabilities or described as calibrated without adjudicated outcome evidence.
+- [ ] Multiple agents/reviewers sharing the same sources, synthesis, or method were represented as independent confirmation.
+- [ ] A reviewer was described as blind after being shown the candidate conclusion.
+- [ ] Validation relied on an unrepresentative sample or post-hoc criteria while claiming broad fitness/impact.
+- [ ] Observed improvement was described as attributable or sustained without evidence supporting that attribution.
+- [ ] Records duplicated canonical data and became conflicting sources of truth, or mandatory-looking templates were generated without task need.
+- [ ] Tool discovery mechanically enumerated irrelevant tools or failed to expand when a new workstream required a capability.
