@@ -64,6 +64,10 @@ At task start, use the resource policy to select Standard, Deep, or Critical dep
 ## Delegation
 When subagents/specialists are exposed and genuinely useful, use explicit delegation contracts, single-writer rules for shared resources, and coordinator acceptance before integration. The primary agent remains accountable. See [agent-orchestration.md](agent-orchestration.md).
 
+## Research assurance and records
+
+Select an Exploratory, Structured, or Systematic research assurance profile according to consequence and intended use. Use proportional records with canonical ownership; Guided mode does not require every template for every task. See [research assurance](research-assurance-and-provenance.md) and [proportional records](proportional-records-and-canonical-ownership.md).
+
 ## Validation and recovery
 All modes distinguish verification from validation and preserve a recovery path for build work. Autonomous mode must not interpret the absence of Go pauses as permission for external or destructive actions.
 
