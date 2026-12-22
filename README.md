@@ -48,6 +48,7 @@ references/
   resource-and-stopping-policy.md
   capability-adaptation-and-architecture-evolution.md
   adaptive-multi-agent-orchestration.md
+  orchestration-decision-and-runtime-governance.md
   agent-orchestration.md
   traceability-and-change-control.md
   recovery-and-rollback.md
@@ -65,10 +66,14 @@ templates/
   final-delivery-report.md
   traceability-matrix.md
   delegation-contract.md
+  orchestration-state.md
   resource-budget.md
   recovery-log.md
 examples/
   integrated-build-walkthrough.md
+  delegation-contract.example.json
+schemas/
+  delegation-contract.schema.json
 scripts/
   validate_arep.py
 evaluations/
@@ -89,17 +94,21 @@ A polished output may fail any of these.
 
 ## Validation and current status
 
-**AREP v0.5.0 — Adaptive Multi-Agent Orchestration.** The workflow now supports capability-adaptive single-agent, flat, sequential, hierarchical, and hybrid orchestration where the host exposes the necessary runtime capabilities. It adds nested delegation controls, agent selection by task fit, aggregate resource accounting, independence calibration, least-privilege context/permissions, subtree acceptance, and multi-agent recovery—alongside the v0.4 capability-adaptive architecture and controlled-evolution principles.
+**AREP v0.6.0 — Orchestration Decision and Runtime Governance.** This revision adds a single-agent counterfactual before delegation, separates topology into control/dependency/concurrency/communication/authority dimensions, distinguishes declared/verified/enforced/audited permission controls and planned/observed/enforced resource limits, and specifies durable orchestration state, safe retries, idempotency/reconciliation, and authorised coordinator handover. It adds a JSON Schema delegation contract and illustrative instance, alongside v0.5's adaptive multi-agent architecture.
 
-CI checks repository structure and local links using the bundled validator, and runs the Agent Skills reference validator (`skills-ref`) against the root skill. The reference CLI is intended for demonstration/reference use; it validates the portable skill format, not the quality of work produced by the skill.
+CI checks Agent Skills format and repository structure/local Markdown links. The project-specific validator also parses the delegation schema/example JSON and checks their required-field structure; this is not a full JSON Schema conformance test. The Agent Skills reference CLI validates the portable skill format, not the quality of work produced by the skill.
 
-Empirical validation of AREP's effect on model performance remains outstanding. The evaluation framework defines experiments; it is not evidence that AREP has already improved outcomes.
+AREP remains an Agent Skill and policy/contract specification, not a standalone orchestration runtime. Agent launching, identity, permission enforcement, budget enforcement, durable state, cancellation, idempotency, and auditability depend on host/runtime capabilities. The skill requires these to be inspected and accurately reported; it cannot create them.
+
+Empirical validation of AREP's effect on model performance and multi-agent orchestration remains outstanding. The evaluation framework defines proposed comparisons; it is not evidence that AREP has already improved outcomes.
 
 ## Limitations
 
 - Structured workflow cannot create underlying intelligence or guarantee frontier-equivalent performance; it is designed not to impose an artificial ceiling on capabilities an agent actually has.
 - Separate sessions and agents may share model, source, method, or assumption blind spots; agent count is not independence.
 - Nested orchestration depends on host/runtime support and is not granted by the skill itself.
+- A delegation contract declares scope; it does not by itself enforce authorization or budgets.
+- Resource telemetry, cancellation, fencing, durable state, idempotency and audit support vary by host; unknown capabilities must not be represented as guarantees.
 - Self-critique is not independent verification.
 - Tools only validate within their actual scope, inputs, assumptions, and environment.
 - Simulation is not physical testing; a concept is not manufacturing validation or certification.
