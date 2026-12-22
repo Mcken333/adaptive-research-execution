@@ -62,7 +62,9 @@
         "agent_id",
         "role",
         "capability_fit",
-        "runtime_capabilities_status"
+        "runtime_capabilities_status",
+        "identity_evidence_status",
+        "identity_evidence_reference"
       ],
       "properties": {
         "agent_id": {
@@ -102,6 +104,20 @@
           "items": {
             "type": "string"
           }
+        },
+        "identity_evidence_status": {
+          "enum": [
+            "runtime_authenticated",
+            "host_assigned_unverified",
+            "declared_only",
+            "unknown"
+          ]
+        },
+        "identity_evidence_reference": {
+          "type": [
+            "string",
+            "null"
+          ]
         }
       }
     },
@@ -869,6 +885,124 @@
                 }
               }
             ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "permissions": {
+            "properties": {
+              "access_mode": {
+                "const": "read_only"
+              }
+            },
+            "required": [
+              "access_mode"
+            ]
+          }
+        },
+        "required": [
+          "permissions"
+        ]
+      },
+      "then": {
+        "properties": {
+          "permissions": {
+            "properties": {
+              "resource_scopes": {
+                "items": {
+                  "properties": {
+                    "operations": {
+                      "items": {
+                        "const": "read"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "permissions": {
+            "properties": {
+              "access_mode": {
+                "const": "none"
+              }
+            },
+            "required": [
+              "access_mode"
+            ]
+          }
+        },
+        "required": [
+          "permissions"
+        ]
+      },
+      "then": {
+        "properties": {
+          "permissions": {
+            "properties": {
+              "resource_scopes": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "budget": {
+            "properties": {
+              "enforced": {
+                "properties": {
+                  "enforcement_status": {
+                    "const": "runtime_enforced"
+                  }
+                },
+                "required": [
+                  "enforcement_status"
+                ]
+              }
+            },
+            "required": [
+              "enforced"
+            ]
+          }
+        },
+        "required": [
+          "budget"
+        ]
+      },
+      "then": {
+        "properties": {
+          "budget": {
+            "properties": {
+              "enforced": {
+                "required": [
+                  "mechanism",
+                  "evidence"
+                ],
+                "properties": {
+                  "mechanism": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "evidence": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
           }
         }
       }
