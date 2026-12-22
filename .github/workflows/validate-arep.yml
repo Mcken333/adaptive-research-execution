@@ -27,7 +27,7 @@ jobs:
           check-latest: false
 
       - name: Install Agent Skills reference validator
-        run: go install github.com/skills-repos/agentskills/skills-ref/cmd/skills-ref@latest
+        run: go install github.com/skills-repos/agentskills/skills-ref/cmd/skills-ref@v0.0.1
 
       - name: Validate Agent Skills format
         run: skills-ref validate "$GITHUB_WORKSPACE"
