@@ -1,111 +1,118 @@
 # Integrated Eight-Stage Execution Lifecycle
 
-The eight stages govern the full task. The five-stage deep-research cycle is embedded within them; it is not an optional side workflow.
+The eight stages govern the whole task. The five-stage deep-research cycle is embedded within them, not treated as an optional companion.
 
-| Research phase | Primary execution-stage location |
-|---|---|
-| Research 1 — Discovery | Stage 1 |
-| Research 2 — Investigation | Stage 3 |
-| Research 3 — Synthesis | Stage 5 |
-| Research 4 — Red Team | Stage 6 |
-| Research 5 — Final Synthesis | Stage 8 |
-
-Stages 2, 4, and 7 connect evidence to planning, actual creation, and correction. The research cycle may be repeated for a new material unknown discovered during execution.
+| Execution stage | Deep-research phase | Additional operational controls |
+|---|---|---|
+| 1. Discovery and requirements | Research 1 — Discovery | Problem validation; stable requirement IDs |
+| 2. Planning and decomposition | Converts discovery into plan | Resource profile, tool plan, delegation contracts, traceability |
+| 3. Investigation and knowledge acquisition | Research 2 — Investigation | Value-of-information and stopping rules |
+| 4. Execution and solution development | Applies evidence; investigates new unknowns | Baseline, reversible increments, requirement linkage |
+| 5. Synthesis and integration | Research 3 — Synthesis | Whole-system traceability and interface checks |
+| 6. Independent red-team and coverage review | Research 4 — Red Team | Omission audit, failure modes, misuse, validation risks |
+| 7. Correction, recovery, and iteration | Reinvestigate/re-synthesise as needed | Root-cause correction, recovery, rollback, change impact |
+| 8. Final verification, validation, and delivery | Research 5 — Final Synthesis | Conformance verification and fitness-for-purpose validation |
 
 ## Stage 1 — Discovery and Requirements
 **Objective:** understand the real problem and define success.
 
-**Integrated research work (Research 1 — Discovery):** define the question/problem; clarify terms; map relevant disciplines and systems; identify established knowledge, debated areas, unknowns, stakeholders, hidden constraints, initial hypotheses, and high-value source types. Do not begin detailed research before defining scope.
+**Research 1 — Discovery:** define the question/problem; clarify terms; map relevant disciplines and systems; identify established knowledge, debated areas, unknowns, stakeholders, hidden constraints, initial hypotheses, and source types.
 
-**Execution requirements:** identify intended users/environment, deliverables, functional/non-functional requirements, constraints, resources, assumptions, dependencies, acceptance criteria, and failure conditions. Separate the user's proposed solution from the underlying need.
+**Operational work:** identify intended users/environment, deliverables, functional/non-functional requirements, constraints, resources, assumptions, dependencies, failure conditions, and acceptance criteria. Separate the proposed solution from the underlying need. Test the problem framing with available stakeholder evidence where appropriate. Assign stable requirement IDs and record their source and priority.
 
-**Deliverables:** objective/scope, requirements register, assumptions/unknowns, initial risk/dependency map, multidisciplinary coverage map, research questions and source plan.
+**Deliverables:** objective/scope, requirements register, initial problem-validation plan, assumptions/unknowns, risk/dependency map, multidisciplinary coverage map, research questions, and source plan.
 
-**Gate:** critical ambiguity is resolved, bounded as a reversible low-risk assumption, or marked as a blocker.
+**Gate:** critical ambiguity is resolved, bounded as a reversible low-risk assumption, or marked as a blocker. Material requirements have observable acceptance criteria.
 
 ## Stage 2 — Planning and Decomposition
-**Objective:** turn discovery into an actionable plan.
+**Objective:** turn discovery into a feasible execution plan.
 
-Decompose into workstreams, dependencies, interfaces, sequence constraints, critical path, and parallel work. Convert the research map into investigation batches. Define methods, relevant tools, data, specialists, risks, decision points, acceptance criteria, and verification per workstream. Avoid unnecessary micro-task fragmentation.
+Decompose into workstreams, dependencies, interfaces, sequence constraints, critical path, and parallel work. Convert the research map into investigation batches. Select a Standard, Deep, or Critical resource profile and record known time/context/compute/tool/agent limits. Define stop and escalation rules. Inspect the actual runtime tool catalogue and schemas; map relevant tools to workstreams. Delegate only bounded work with explicit contracts. Define ownership/locking for shared files and resources. Create a requirements traceability matrix linking needs to planned evidence, design, implementation, tests, and validation.
 
-**Tool gate:** inspect the runtime's actual tools and permissions before choosing an execution plan. Record relevant tools and fallbacks.
+**Deliverables:** work breakdown, dependency map, resource budget, tool inventory/plan, delegation plan, risk/verification/validation plan, traceability matrix.
 
-**Deliverables:** work breakdown, dependency map, investigation/execution plan, tool plan, risk and verification plan.
-
-**Gate:** workstreams have purpose, output, dependency, and success criteria; missing resources are explicit.
+**Gate:** each workstream has a purpose, output, dependencies, acceptance criteria, resource envelope, and accountable owner. Shared-resource conflicts and unavailable capabilities are explicit.
 
 ## Stage 3 — Investigation and Knowledge Acquisition
-**Objective:** acquire the knowledge needed for defensible design and execution decisions.
+**Objective:** acquire knowledge needed for defensible decisions.
 
-**Integrated research work (Research 2 — Investigation):** investigate the planned questions in batches; use primary and authoritative sources where appropriate; inspect methods, dates, versions, jurisdiction, scope, and limitations; compare explanations; explain mechanisms; examine confounders; quantify carefully; record provenance; search for contradictory and omitted evidence.
+**Research 2 — Investigation:** investigate planned questions in dependency-aware batches; use primary/authoritative sources; inspect methods, dates, versions, jurisdiction, scope, and limitations; compare explanations; explain mechanisms; examine confounders; quantify carefully; record provenance; seek contradictory and omitted evidence.
 
-Research should be iterative. If a finding creates a new decision-critical question, add it to the investigation plan rather than ignoring it.
+Apply value-of-information reasoning. Investigate questions that could change scope, architecture, feasibility, safety, cost, or acceptance. Stop when additional evidence is unlikely to change a decision and residual uncertainty is acceptable, or when constraints/blockers require a partial result. Do not lower evidence standards silently.
 
-**Deliverables:** evidence register, investigation findings, competing explanations, calculations, confidence/gap assessment, updated risks and requirements.
+**Deliverables:** evidence register, investigation findings, alternatives, calculations, confidence/gap assessment, updated risks and requirements.
 
-**Gate:** decision-critical inputs have sufficient evidence or bounded uncertainty. If evidence could reverse the chosen direction, continue investigating or pause.
+**Gate:** decision-critical inputs have adequate evidence or bounded uncertainty. An unresolved question that could reverse a material decision requires more research, escalation, or explicit deferral.
 
 ## Stage 4 — Execution and Solution Development
-**Objective:** create the solution rather than merely describe it.
+**Objective:** create the solution, not merely describe it.
 
-Develop candidates and compare meaningful alternatives. Use suitable tools to create artifacts, prototypes, code, models, designs, workflows, or plans. Make choices and trade-offs traceable to requirements and evidence. Work in testable increments, preserve reversibility, and record assumptions, interfaces, and dependencies.
+Develop candidates and compare meaningful alternatives. Use suitable tools to create artifacts, prototypes, code, models, designs, workflows, or plans. Link material design and implementation choices to requirement IDs and evidence. Establish a baseline before modifying existing work. Preserve user changes; prefer branches, snapshots, isolated worktrees, sandboxes, or copies for risky work. Make incremental changes and inspect diffs. Record versions, dependencies, configurations, and assumptions.
 
-When implementation reveals new unknowns, return to Stage 3 for a focused investigation. Do not make an unverified guess merely to maintain momentum.
+If implementation reveals a decision-critical unknown, return to Stage 3. Do not guess merely to maintain momentum.
 
-**Deliverables:** selected solution, actual artifacts/implementation, decision records, increments, known limitations.
+**Deliverables:** selected solution, actual artifacts/implementation, decision records, change log, testable increments, known limitations.
 
-**Gate:** solution is traceable to requirements and plausible within evidence/resources; unsupported assumptions remain visible.
+**Gate:** solution is traceable to requirements and plausible within evidence/resources; changes are reviewable and recoverable.
 
 ## Stage 5 — Synthesis and Integration
 **Objective:** integrate components into a coherent system.
 
-**Integrated research work (Research 3 — Synthesis):** connect evidence across investigations, compare competing explanations, distinguish findings from interpretation, identify recurring mechanisms, reconcile conflicts where possible, and explain implications.
+**Research 3 — Synthesis:** connect findings across investigations, compare explanations, distinguish evidence from interpretation, identify recurring mechanisms, reconcile conflicts where possible, and explain implications.
 
-**Execution requirements:** check interfaces, definitions, units, assumptions, dependencies, feedback loops, bottlenecks, incompatibilities, duplication, omissions, local/global trade-offs, cross-domain effects, lifecycle effects, and second-order consequences.
+Check interfaces, definitions, units, assumptions, dependencies, feedback loops, bottlenecks, incompatibilities, duplication, omissions, local/global trade-offs, cross-domain effects, lifecycle effects, and second-order consequences. Review traceability: no critical need should disappear between requirements and implementation.
 
-**Deliverables:** integrated solution, synthesis, interface review, interaction map, updated risks and coverage debt.
+**Deliverables:** integrated solution/synthesis, interface review, interaction map, updated traceability and coverage debt.
 
-**Gate:** the whole system is coherent, or unresolved interface risks are explicitly tested, mitigated, or disclosed.
+**Gate:** the whole system is coherent or unresolved interface risks are tested, mitigated, or disclosed.
 
 ## Stage 6 — Independent Red-Team and Deep Coverage Review
-**Objective:** try to disprove the framing, reasoning, coverage, and solution.
+**Objective:** try to disprove the framing, evidence, reasoning, coverage, and solution.
 
-**Integrated research work (Research 4 — Red Team):** independently challenge the synthesis, source quality, assumptions, alternative explanations, hidden variables, omitted disciplines, counterfactuals, boundary conditions, dependencies, cascading failures, and second-order effects.
+**Research 4 — Red Team:** independently challenge source quality, assumptions, explanations, hidden variables, omitted disciplines, counterfactuals, boundaries, dependencies, cascading failures, and second-order effects.
 
-Also inspect real implementation risks: failure modes, misuse, security/privacy, operational constraints, maintenance, and recovery.
+Challenge both technical conformity and fitness for purpose: are the requirements themselves right? Would intended users accept/use the result? Are operating conditions realistic? What could make a technically passing solution fail in practice?
 
-Use a reviewer or method with meaningful independence where practical. A separate prompt/session with the same model is not fully independent.
+Use distinct methods/sources or specialists where practical. A separate same-model session is not fully independent.
 
-**Deliverables:** red-team register, coverage audit, ranked findings, evidence needed to resolve disputes.
+**Deliverables:** red-team register, coverage audit, ranked findings, validation concerns, evidence needed to resolve disputes.
 
-**Gate:** critical findings are corrected, escalated, or explicitly accepted by the proper authority; never silently left open.
+**Gate:** critical findings corrected, escalated, or explicitly accepted by appropriate authority. Never silently leave them open.
 
-## Stage 7 — Correction and Iteration
-**Objective:** fix root causes and demonstrate corrections.
+## Stage 7 — Correction, Recovery, and Iteration
+**Objective:** fix root causes and recover safely from failure.
 
-Trace findings to their origin; revisit requirements, research, design, integration, or tests as needed. Update artifacts and decisions, rerun affected tests, check regressions and interactions, and record residual risk. Research newly exposed questions as necessary. Escalate repeated failure.
+Trace each finding to its origin. Reopen requirements, research, design, integration, or tests as needed. Preserve logs, diffs, and last-known-good state. Classify failure. Decide between rollback, roll-forward, restore, or contain-and-pause based on evidence and risk. Obtain approval before destructive restoration, production rollback, data migration reversal, or externally visible action. Update traceability, decision records, and project state. Rerun affected tests and validation; check regressions and interaction effects.
 
-**Deliverables:** corrected solution, finding-to-fix trace, retest results, updated project state.
+Use stopping/escalation rules to avoid infinite retries.
 
-**Gate:** critical/high findings are resolved, mitigated, escalated, or appropriately accepted. No finding is marked resolved without evidence.
+**Deliverables:** corrected/recovered solution, finding-to-fix trace, recovery record, retest/revalidation results, updated state and residual risks.
 
-## Stage 8 — Final Verification and Delivery
-**Objective:** establish exactly what has been achieved.
+**Gate:** critical/high findings resolved, mitigated, escalated, or explicitly accepted by the proper authority. No issue is marked resolved without evidence.
 
-**Integrated research work (Research 5 — Final Synthesis):** deliver the final evidence-based answer, explain confidence, reconcile red-team findings, and report unresolved contradictions and knowledge gaps.
+## Stage 8 — Final Verification, Validation, and Delivery
+**Objective:** establish whether the solution was built right and whether it is the right solution.
 
-**Execution verification:** check acceptance criteria, run appropriate independent checks, confirm artifacts exist and are usable, and distinguish implemented/tested/verified/released states. Provide handover instructions where useful.
+**Research 5 — Final Synthesis:** deliver the evidence-based answer, explain confidence, reconcile red-team findings, and report unresolved contradictions and coverage debt.
 
-**Deliverables:** final artifact(s), integrated final synthesis, acceptance results, verification report, limitations, coverage debt, next actions.
+**Verification:** test conformance with requirements and specifications. Report exact checks, environments, scope, failures, and untested areas.
 
-**Gate:** assign PASSED / PARTIALLY PASSED / BLOCKED / FAILED with scope and evidence. Do not claim production readiness, certification, safety, or real-world success without supporting evidence.
+**Validation:** assess fitness for intended use through appropriate user/stakeholder acceptance, prototype/pilot, realistic scenario, operational evaluation, field evidence, or outcome measurement. Validation may be not applicable for some research-only deliverables, but the reason must be explicit.
 
-## Re-entry and research loops
-- New material unknown during design/build → Stage 3 investigation.
-- Contradiction in evidence → Stage 3, then Stage 5 synthesis.
-- New omission or failure mode → Stage 6 review, then Stage 7 correction.
-- Correction invalidates an assumption → return to Stage 1 or Stage 3.
-- Final check fails → Stage 7, then repeat affected Stage 8 checks.
+**Traceability:** confirm each critical requirement links to evidence/decision, implementation, verification, and validation or a justified non-applicable status.
+
+**Deliverables:** final artifact(s), synthesis, acceptance results, verification report, validation report, tool/agent/resource record, limitations, coverage debt, next actions.
+
+**Gate:** assign PASSED / PARTIALLY PASSED / BLOCKED / FAILED and state separate verification and validation status. Do not claim production readiness, certification, safety, user acceptance, or real-world success without evidence.
+
+## Re-entry loops
+- New material unknown during build → Stage 3 investigation.
+- User/operating feedback invalidates requirements → Stage 1 and Stage 2.
+- Contradiction → Stage 3 then Stage 5.
+- New omission/failure → Stage 6 then Stage 7.
+- Requirement change → traceability impact analysis and rerun affected checks.
+- Recovery → repeat affected verification and validation.
+- Final check fails → Stage 7 then Stage 8.
 
 ## Lightweight path
-For simple low-risk tasks, compress stages proportionately. Preserve objective/criteria, relevant tool check, material evidence, omission review, proportionate verification, and honest limitations.
+Compress stages for low-risk tasks, but preserve objective/acceptance criteria, useful tool discovery, proportionate resource allocation, traceability for material requirements, evidence, omission review, verification, validation where applicable, and honest limitations.

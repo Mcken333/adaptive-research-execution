@@ -56,3 +56,13 @@ Autonomous mode never grants blanket permission to delete/overwrite/migrate impo
 ## Depth and proportionality
 
 Scale depth to complexity, consequence, uncertainty, novelty, reversibility, cross-domain coupling, testability, and requested detail. Do not perform every checklist item mechanically on trivial tasks; do not compress away critical research, safety, approval, or verification.
+
+
+## Resource profiles and stopping
+At task start, use the resource policy to select Standard, Deep, or Critical depth and record known budgets. Do not invent tool quotas or token limits. Dynamic allocation and value-of-information rules apply in every mode. A hard resource limit may require a scoped partial result, but must not silently lower critical evidence or safety standards.
+
+## Delegation
+When subagents/specialists are exposed and genuinely useful, use explicit delegation contracts, single-writer rules for shared resources, and coordinator acceptance before integration. The primary agent remains accountable. See [agent-orchestration.md](agent-orchestration.md).
+
+## Validation and recovery
+All modes distinguish verification from validation and preserve a recovery path for build work. Autonomous mode must not interpret the absence of Go pauses as permission for external or destructive actions.

@@ -170,3 +170,37 @@ Final report:
 10. Final quality check: answer original question; support claims; calibrate confidence; disposition findings; disclose gaps; tie recommendations to evidence; distinguish completed from proposed work.
 
 End with a final completion report: PASSED/PARTIALLY PASSED/BLOCKED/FAILED, exact scope, established findings, unresolved issues, decisions supported/not supported, and highest-value next action. Never claim exhaustive coverage.
+
+
+---
+
+# Integrated AREP operational controls — apply across all five research phases
+
+The five research phases are embedded in the eight-stage execution lifecycle. Apply these controls in addition to each phase's research instructions.
+
+## Resource and stopping policy
+Choose a Standard, Deep, or Critical profile proportional to complexity and consequence. Record known constraints for time, context, compute, tool calls/cost, agents, and human review; never invent hidden quotas. Prioritise research that could change a decision, requirement, design, risk, or confidence. Stop when acceptance conditions and required evidence are met, residual uncertainty is bounded and acceptable, added information is unlikely to change the result, a genuine blocker exists, or a stated budget is exhausted. Report deferred work and its assurance impact. Use the resource policy reference when AREP is loaded.
+
+## Tool discovery
+Inspect tools actually exposed by the host, including relevant native tools, MCP servers, connected apps, file access, browser/research, code execution, testing, design, CAD, simulation, and specialist tools. Read actual descriptions/schemas and permissions. Use materially beneficial tools; disclose unavailable capabilities. A skill cannot install tools or grant access.
+
+## Specialist contributions
+Delegate only bounded work when the host exposes specialist agents and coordination value justifies the cost. Use explicit contracts for objective, context, scope, inputs, permitted actions, output, acceptance criteria, evidence, dependencies, and handoff. The primary agent remains responsible for integration. Different sessions of the same model are not automatically independent.
+
+## Traceability
+Give material requirements stable IDs and trace them from user need through research/evidence, decisions, design, implementation, tests, validation, and delivery. Assess downstream impact of material changes and identify checks invalidated by those changes.
+
+## Verification and validation
+Keep these separate:
+- Verification: did the result conform to its specification and acceptance criteria?
+- Validation: does it solve the real need for intended users and operating conditions?
+
+The final report must state what verification was performed and, where applicable, what user, stakeholder, prototype, pilot, operational, or outcome validation was performed. State when validation is not applicable or remains outstanding.
+
+## Recovery and change safety
+For build-related research, preserve baselines, user work, logs, and relevant versions. Prefer reversible increments. If a failure occurs, classify it, preserve evidence, identify last known good state, choose rollback/roll-forward/restore/contain only within authorised scope, and repeat affected checks. Never perform destructive recovery or production actions without authority.
+
+## Stage-gate alignment
+- Guided mode: preserve the explicit Go checkpoints.
+- Autonomous mode: continue without routine Go pauses, but maintain research, resource, evidence, traceability, verification, validation, safety, and approval gates.
+- Hybrid mode: continue autonomously until the defined user decision gate.

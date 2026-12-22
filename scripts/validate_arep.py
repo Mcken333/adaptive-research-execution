@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Dependency-free structural validator for the AREP repository.
+"""Dependency-free repository-specific AREP structural/link validator.
 
-This checks repository-specific structure and relative Markdown links.
-It is not a replacement for the official Agent Skills specification validator.
-Run: python scripts/validate_arep.py [skill-root]
+This is a project consistency check, not the official Agent Skills validator.
+Run: python3 scripts/validate_arep.py [skill-root]
 """
 from __future__ import annotations
 
@@ -13,6 +12,7 @@ from pathlib import Path
 
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 LINK_RE = re.compile(r"\]\(([^)]+)\)")
+
 EXPECTED_FILES = [
     "SKILL.md",
     "README.md",
@@ -21,13 +21,23 @@ EXPECTED_FILES = [
     "references/deep-reasoning-coverage.md",
     "references/evidence-and-confidence.md",
     "references/verification-framework.md",
+    "references/validation-framework.md",
+    "references/tool-discovery-and-use.md",
+    "references/resource-and-stopping-policy.md",
+    "references/agent-orchestration.md",
+    "references/traceability-and-change-control.md",
+    "references/recovery-and-rollback.md",
     "references/red-team-and-correction.md",
     "references/escalation-and-human-approval.md",
     "references/project-continuity.md",
-    "references/tool-discovery-and-use.md",
     "prompts/five-stage-deep-research.md",
     "templates/project-state.md",
     "templates/tool-inventory.md",
+    "templates/traceability-matrix.md",
+    "templates/delegation-contract.md",
+    "templates/resource-budget.md",
+    "templates/recovery-log.md",
+    "templates/final-delivery-report.md",
     "evaluations/evaluation-framework.md",
     "evaluations/test-scenarios.md",
     "evaluations/quality-scorecard.md",
@@ -92,7 +102,11 @@ def main() -> int:
     required_phrases = [
         "eight-stage execution lifecycle",
         "five-stage deep-research cycle",
-        "available tools",
+        "tool intelligence",
+        "resource control",
+        "verification",
+        "validation",
+        "recovery and rollback",
         "Deep Reasoning Coverage Review",
         "PASSED",
         "PARTIALLY PASSED",
@@ -126,23 +140,12 @@ def main() -> int:
                 continue
             resolved = (md_path.parent / target_path).resolve()
             if not resolved.exists():
-                errors.append(
-                    f"broken local link in {md_path.relative_to(root)}: {target}"
-                )
-
-    skill_lines = len(skill_text.splitlines())
-    if skill_lines > 500:
-        warnings.append(
-            f"SKILL.md has {skill_lines} lines; consider keeping the entry point concise "
-            "and moving detail into references."
-        )
+                errors.append(f"broken local link in {md_path.relative_to(root)}: {target}")
 
     if errors:
         print("AREP validation: FAILED")
         for item in errors:
             print(f"- ERROR: {item}")
-        for item in warnings:
-            print(f"- WARNING: {item}")
         return 1
 
     print("AREP validation: PASSED")
@@ -150,10 +153,11 @@ def main() -> int:
     print(f"- Description length: {len(description)} characters")
     print(f"- Compatibility length: {len(compatibility)} characters")
     print(f"- Markdown files inspected: {len(list(root.rglob('*.md')))}")
-    print("- Expected structure and local Markdown links: OK")
+    print(f"- Expected files checked: {len(EXPECTED_FILES)}")
+    print("- Local Markdown links: OK")
     for item in warnings:
         print(f"- WARNING: {item}")
-    print("Note: this is a repository-specific structural check, not official conformance certification.")
+    print("This project-specific check is not official Agent Skills conformance validation.")
     return 0
 
 

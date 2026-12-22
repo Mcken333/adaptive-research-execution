@@ -35,3 +35,15 @@ Keep state concise; link large artifacts. Preserve caveats/open issues. Record e
 
 ## Memory integrity
 Assumptions remain assumptions until verified. Disputed claims remain disputed. Rejected options do not silently become selected. Revalidate stale information. Never store secrets in project-state files.
+
+
+## Extended continuity records
+For substantive builds, also preserve:
+- Resource profile, known limits, stopping rules, deferred work, and assurance impact.
+- Requirement traceability matrix and change-impact records.
+- Tool inventory and execution log.
+- Delegation contracts, assignment states, and accepted/rejected outputs.
+- Baseline branch/commit/environment, backup/snapshot/recovery plan, and recovery log.
+- Separate verification and validation status.
+
+Use the dedicated templates in `templates/` rather than copying large logs into the project-state summary.

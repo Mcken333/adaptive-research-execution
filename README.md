@@ -1,38 +1,37 @@
 # AREP — Adaptive Research and Execution Protocol
 
-A model-agnostic Agent Skill for rigorous research, multidisciplinary reasoning, product/system design, software and business-system development, implementation, red-team review, and verified delivery.
+A model-agnostic Agent Skill for rigorous research, multidisciplinary reasoning, product/system design, software and business-system development, implementation, red-team review, recovery, and verified delivery.
 
-## One integrated system — two complementary layers
+## One integrated system
 
-AREP is not an eight-stage workflow with an optional five-stage prompt pack sitting beside it. The two methods are integrated:
+AREP combines:
+- An **eight-stage execution lifecycle** governing the complete task.
+- A **five-stage deep-research cycle** embedded at discovery, investigation, synthesis, red-team, and final delivery.
+- **Tool intelligence** to discover and use capabilities actually exposed by the host.
+- **Resource control** to allocate depth, manage context/cost, and stop responsibly.
+- **Agent orchestration** with explicit delegation contracts.
+- **Requirements traceability and change control**.
+- Separate **verification** (did we build it right?) and **validation** (did we build the right thing?).
+- **Recovery and rollback** for safe iterative building.
 
-- The **eight-stage execution lifecycle** governs the whole job, from discovery to final delivery.
-- The **five-stage deep-research cycle** supplies the deeper investigation method inside that lifecycle.
+Guided, Autonomous, and Hybrid modes control progression and approvals, not whether deep research occurs.
 
-Research 1 (Discovery) enriches execution Stage 1; Research 2 (Investigation) powers Stage 3; Research 3 (Synthesis) informs Stage 5; Research 4 (Red Team) powers Stage 6; Research 5 (Final Synthesis) is incorporated into Stage 8. Planning, building, correction, and verification connect the research phases into actual execution.
+## Tool discovery
 
-The interaction mode only determines who controls progression:
-- **Guided:** user approves progression with Go checkpoints.
-- **Autonomous:** the agent progresses without routine Go checkpoints but retains quality and approval gates.
-- **Hybrid:** autonomous preparation with a user decision gate.
+The skill inspects available native tools, MCP servers, connected apps, file/browser access, terminal/code execution, test runners, design/CAD/simulation, and specialist tools where exposed. It uses tools that materially benefit the task while respecting actual permissions and security boundaries.
 
-## Runtime tool discovery
-
-AREP requires the agent to inspect the capabilities actually exposed by its host before substantive research, design, or build work. It should consider native tools, MCP servers, connected apps, file and browser tools, terminal/code execution, test runners, and relevant specialist tools. It should use tools that materially improve the task, while observing actual permissions and security boundaries.
-
-A skill does not itself install tools, authenticate accounts, or grant permissions. The host/client supplies tools. Read [references/tool-discovery-and-use.md](references/tool-discovery-and-use.md).
+A skill does not install tools, authenticate accounts, or grant permissions; the host/client supplies capabilities. See [tool discovery](references/tool-discovery-and-use.md).
 
 ## Quick start
 
 1. Load [SKILL.md](SKILL.md) in a compatible agent.
-2. State the objective and the intended deliverable.
-3. Let AREP select Guided, Autonomous, or Hybrid mode; explicitly request a mode when you have a preference.
-4. The agent applies the integrated eight-stage lifecycle and invokes the five-stage research method wherever evidence and depth are needed.
-5. For long-running work, keep [templates/project-state.md](templates/project-state.md) current, including relevant tool inventory and verification state.
+2. State the objective and intended deliverable; specify Guided, Autonomous, or Hybrid if you have a preference.
+3. AREP applies the integrated lifecycle and deep-research phases proportionately.
+4. For sustained work, maintain [project state](templates/project-state.md), plus the resource, tool, traceability, delegation, and recovery templates as relevant.
 
-The complete copy-ready research prompts remain available in [prompts/five-stage-deep-research.md](prompts/five-stage-deep-research.md). They are reusable detailed prompt forms, not a separate competing architecture. When used in Autonomous mode, suppress their Go pauses and follow the top-level mode.
+The full copy-ready research prompts remain in [five-stage-deep-research.md](prompts/five-stage-deep-research.md). They are detailed prompt forms for the embedded research phases, not a competing workflow. Their Go pauses apply in Guided mode; Autonomous mode preserves the method but does not pause routinely.
 
-## Repository layout
+## Repository structure
 
 ```text
 SKILL.md
@@ -42,10 +41,15 @@ references/
   deep-reasoning-coverage.md
   evidence-and-confidence.md
   verification-framework.md
+  validation-framework.md
+  tool-discovery-and-use.md
+  resource-and-stopping-policy.md
+  agent-orchestration.md
+  traceability-and-change-control.md
+  recovery-and-rollback.md
   red-team-and-correction.md
   escalation-and-human-approval.md
   project-continuity.md
-  tool-discovery-and-use.md
 prompts/
   five-stage-deep-research.md
 templates/
@@ -55,6 +59,10 @@ templates/
   research-matrix.md
   stage-report.md
   final-delivery-report.md
+  traceability-matrix.md
+  delegation-contract.md
+  resource-budget.md
+  recovery-log.md
 examples/
   integrated-build-walkthrough.md
 scripts/
@@ -63,32 +71,35 @@ evaluations/
   evaluation-framework.md
   test-scenarios.md
   quality-scorecard.md
+.github/workflows/
+  validate-arep.yml
 ```
 
-## What quality means
+## Quality dimensions
 
-AREP checks three distinct dimensions:
 1. **Reasoning quality:** are claims and decisions defensible?
 2. **Coverage quality:** were material dimensions and alternatives examined?
-3. **Outcome quality:** does the result work and meet acceptance criteria?
+3. **Outcome quality:** does the result solve the real problem and meet acceptance criteria?
 
 A polished output may fail any of these.
 
-## Validation and status
+## Validation and current status
 
-**Foundation / v0.2.0.** The methodology and structure are drafted. The included validator checks repository-specific structure and local links; use the official Agent Skills reference validator as an additional format check where available. Neither validator proves task quality.
+**AREP v0.3.0 — Operational Intelligence Foundation.** The workflow now includes resource/stopping rules, specialist orchestration, traceability/change control, separate verification and validation, and recovery/rollback.
 
-Empirical validation remains outstanding. The evaluation framework defines how to compare baseline prompting against AREP; it is not evidence that AREP has already improved performance.
+CI checks repository structure and local links using the bundled validator, and runs the Agent Skills reference validator (`skills-ref`) against the root skill. The reference CLI is intended for demonstration/reference use; it validates the portable skill format, not the quality of work produced by the skill.
 
-## Important limitations
+Empirical validation of AREP's effect on model performance remains outstanding. The evaluation framework defines experiments; it is not evidence that AREP has already improved outcomes.
+
+## Limitations
 
 - Structured workflow cannot guarantee frontier-level reasoning.
 - Separate sessions may share model blind spots.
 - Self-critique is not independent verification.
-- Tool results are only as reliable as their inputs, methods, permissions, and scope.
+- Tools only validate within their actual scope, inputs, assumptions, and environment.
 - Simulation is not physical testing; a concept is not manufacturing validation or certification.
 - Autonomous progression is not blanket permission for irreversible or external actions.
 
 ## License
 
-No open-source license has been selected. Treat this repository as all rights reserved until a license is added.
+No open-source license has been selected. Treat the repository as all rights reserved until a license is added.

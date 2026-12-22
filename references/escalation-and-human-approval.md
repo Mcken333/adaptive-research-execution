@@ -21,3 +21,13 @@ Require explicit approval before irreversible/destructive changes; external publ
 
 ## Pause report
 State task, precise blocker, why it matters, completed/verified work, unverified items, options/trade-offs, exact evidence/decision/approval needed, and safe work that can continue. Continue independent reversible low-risk work where useful; mark dependencies clearly.
+
+
+## Resource exhaustion and stopping
+Use [resource-and-stopping-policy.md](resource-and-stopping-policy.md). Reaching a budget/deadline means disclose what remains, rank deferred work, and deliver a scoped partial result where possible. It is not permission to omit critical safeguards or fabricate completion.
+
+## Delegation boundaries
+Use [agent-orchestration.md](agent-orchestration.md). A specialist's access and authority are not inherited from the coordinator. Bound read/write scopes; inspect outputs; require coordinator acceptance. Never delegate consequential actions without explicit authority.
+
+## Recovery boundaries
+Use [recovery-and-rollback.md](recovery-and-rollback.md). Preserve evidence and the last known good state. Get approval before destructive restoration, external rollback, data changes, or production actions. If recovery is uncertain, contain and pause rather than guessing.

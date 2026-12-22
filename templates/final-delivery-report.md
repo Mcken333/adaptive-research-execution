@@ -10,13 +10,13 @@
 | Deliverable | Location/format | Status |
 |---|---|---|
 
-## 4. Acceptance results
-| Requirement | Criterion | Result | Evidence | Limitation |
-|---|---|---|---|---|
+## 4. Requirement traceability and acceptance
+| Requirement | User need | Design/implementation | Verification | Validation | Result |
+|---|---|---|---|---|---|
 
 ## 5. Key decisions and rationale summaries
 
-## 6. Evidence and confidence
+## 6. Research evidence and confidence
 | Conclusion | Evidence | Confidence | Caveat |
 |---|---|---|---|
 
@@ -32,24 +32,39 @@
 - Second-order effects:
 - Coverage debt:
 
-## 8. Red-team findings
-| Finding | Severity | Accepted/rejected/mitigated/unresolved | Evidence/rationale |
+## 8. Red-team findings and correction
+| Finding | Severity | Disposition | Evidence/rationale |
 |---|---|---|---|
 
-## 9. Verification
+## 9. Verification — did we build it right?
 - Checks performed/results:
 - Checks not performed:
 - Independent verification:
-- Physical/field/professional validation still required:
+- Physical/field/professional checks still required:
 
-## 10. Risks and limitations
+## 10. Validation — did we build the right thing?
+- Intended users/stakeholders consulted:
+- Prototype/pilot/acceptance/operational tests:
+- Objective outcome measured:
+- Baseline and success criteria:
+- Evidence and limitations:
+- Validation status: NOT VALIDATED / CONCEPT VALIDATED / USER ACCEPTED / PILOT VALIDATED / OPERATIONALLY VALIDATED
 
-## 11. Recommendations
+## 11. Tools, agents, and resources
+- Relevant tools discovered/used:
+- Specialist agents/delegation:
+- Resource profile and constraints:
+- Unavailable capabilities:
+- Tool/agent outputs independently checked:
+
+## 12. Risks, limitations, and recovery events
+
+## 13. Recommendations
 ### Immediate
 ### Later
 ### Further investigation
 
-## 12. Remaining approvals and actions
+## 14. Remaining approvals and actions
 
-## 13. Completion status
+## 15. Completion status
 PASSED / PARTIALLY PASSED / BLOCKED / FAILED — state exact scope and justify.

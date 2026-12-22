@@ -108,3 +108,25 @@ The output might be a **preliminary design package**, not a production-ready cer
 
 ## What this example demonstrates
 The research phases are not parked beside the build. Discovery shapes requirements; investigation informs decisions; synthesis integrates domains; red teaming finds omissions; final synthesis communicates the verified state. The tool layer helps the agent retrieve, calculate, create, and test—but the availability and validity of each tool must be checked at runtime.
+
+
+---
+
+## Additional operational controls demonstrated
+
+### Resource profile
+Before deep work, classify this as **Deep** because it spans mechanical, electrical, manufacturing, and user-safety dimensions. Record known time/tool limits; do not invent hidden limits. Focus research on uncertainties that can alter geometry, stability, thermal design, materials, cost, and safety. Defer low-impact aesthetic refinements if the budget is constrained, and disclose that trade-off.
+
+### Requirements traceability
+Give requirements stable IDs (for example R-001 for stability, R-002 for adjustability, R-003 for illumination, R-004 for serviceability). Link each to evidence, design decisions, CAD/analysis artifacts, verification tests, and user/operational validation.
+
+### Specialist delegation
+If the environment exposes specialists, a coordinator may delegate a bounded materials review or thermal review. Each assignment has defined inputs, read/write permissions, output, evidence, acceptance criteria, and handoff. The coordinator reconciles conflicts and integrates only accepted work. If specialist agents are unavailable, the primary agent completes the work or records a gap.
+
+### Verification versus validation
+Verification might check dimensions, calculated stability margins, thermal limits, assembly interfaces, and specified electrical behaviour. Validation asks whether intended users can position, use, clean, maintain, and safely operate the lamp in representative workshop conditions. Passing one does not establish the other.
+
+### Recovery
+Before modifying existing CAD or source files, record a baseline and preserve the prior version. Work in a separate branch or versioned copy. If a change breaks fit or stability, stop compounding changes, preserve the failing state, return to the last known good model or make a controlled correction, and rerun affected calculations/tests. Production or destructive actions require explicit authority.
+
+This remains an illustrative workflow, not a validated engineering design.

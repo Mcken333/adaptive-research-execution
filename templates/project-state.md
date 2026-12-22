@@ -16,20 +16,24 @@
 - Checkpoint rule:
 - Approval boundaries:
 
-## Requirements
-| ID | Requirement | Priority | Acceptance criterion | Status | Evidence |
-|---|---|---|---|---|---|
+## Resource profile
+- Profile: STANDARD / DEEP / CRITICAL
+- Known limits:
+- Budget/deadline source:
+- Stopping conditions:
+- Deferred work and impact:
+
+## Requirements and traceability
+- Matrix location:
+- Critical requirements unresolved:
+- Material scope changes:
 
 ## Current position
 - Execution stage:
 - Deep-research phase:
 - Workstream:
 - Gate status:
-- Completed:
-- Implemented:
-- Tested:
-- Verified:
-- Released/deployed:
+- Completed / implemented / tested / verified / validated / released:
 
 ## Decisions and evidence
 | ID/claim | Decision or claim | Status/evidence class | Rationale/source/method | Confidence | Limitation |
@@ -43,12 +47,19 @@
 - Tool registry inspected:
 - Relevant MCP/connectors:
 - Local execution capabilities:
-- Tool plan/inventory file:
-- Unavailable/rejected capabilities:
-- Permissions/approval constraints:
+- Tool inventory location:
+- Unavailable capabilities:
+- Permission/approval constraints:
 
-## Risks and red-team findings
-| Finding | Severity | Evidence | Disposition | Retest |
+## Agents and delegation
+- Agent orchestration plan:
+- Active assignments:
+- Conflicts:
+- Shared-resource/ownership rules:
+- Delegation contracts location:
+
+## Risks, red-team, and recovery
+| Finding/incident | Severity | Evidence | Disposition/recovery | Retest |
 |---|---|---|---|---|
 
 ## Coverage debt
@@ -66,8 +77,8 @@
 ## Completion
 - Status: PASSED / PARTIALLY PASSED / BLOCKED / FAILED
 - Exact scope:
-- Criteria met/not met:
-- Verification evidence:
+- Verification status:
+- Validation status:
 - Remaining limitations:
 
 ## Change log
