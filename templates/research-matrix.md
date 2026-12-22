@@ -28,3 +28,20 @@ Evidence classes: observed, sourced, calculated, inferred, assumption, hypothesi
 |---|---|---|---|---|---|
 
 Record source provenance, dates/versions, jurisdiction, definitions, methods, sample, assumptions, conflicts, limitations, and whether it directly supports the claim.
+
+
+## Search provenance and assurance
+- Assurance profile: Exploratory / Structured / Systematic
+- Search log location: [canonical search and selection record](research-search-log.md)
+- Search cutoff/retrieval date:
+- Source/database coverage limits:
+- Inclusion/exclusion approach:
+- Reproducibility limitations:
+
+## Investigation closure
+- Investigation register location: [canonical investigation register](investigation-register.md)
+- Decision-critical unresolved questions:
+- Deferred items / accepted residual risk:
+
+## Ownership
+This matrix is the canonical record for evidence claims, source appraisal, confidence, contradictions, and gaps. Search query provenance belongs in the search log; investigation disposition and closure evidence belong in the investigation register; current status/pointers belong in project state.
