@@ -12,7 +12,7 @@ import re
 import sys
 from pathlib import Path
 
-from jsonschema import Draft202012Validator
+from jsonschema import Draft202012Validator, FormatChecker
 
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 LINK_RE = re.compile(r"\]\(([^)]+)\)")
@@ -172,7 +172,7 @@ def main() -> int:
                 errors.extend(check_required_fields(example_doc, schema_doc, "$example"))
                 try:
                     Draft202012Validator.check_schema(schema_doc)
-                    Draft202012Validator(schema_doc).validate(example_doc)
+                    Draft202012Validator(schema_doc, format_checker=FormatChecker()).validate(example_doc)
                 except Exception as exc:
                     errors.append(f"delegation schema/example validation failed: {exc}")
         except (json.JSONDecodeError, UnicodeDecodeError) as exc:
