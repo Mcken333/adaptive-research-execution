@@ -65,19 +65,26 @@ Do not invent limits. Mark unavailable when the host does not expose them.
 
 ## Multi-agent allocation (complete when delegation is used)
 - Root coordinator:
-- Selected topology: SINGLE / FLAT / SEQUENTIAL / HIERARCHICAL / HYBRID
-- Why this topology is justified:
-- Overall agent/concurrency/depth/fan-out/retry limits (only if known or explicitly set):
+- Single-agent counterfactual and why delegation is justified:
+- Selected topology pattern(s):
+- Control hierarchy reference:
+- Task dependency graph reference:
+- Execution/concurrency model:
+- Communication/state model:
+- Authority model:
+- Overall authorised budget:
 - Integration, verification, recovery, and reporting reserve:
 
-| Assignment / agent | Parent ID | Workstream | Time/context/compute/tool budget | Permission scope | Child delegation allowed? | Usage / status |
-|---|---|---|---|---|---|---|
-| | | | | | | |
+| Assignment / agent | Parent ID | Workstream | PLANNED allocation | OBSERVED usage/source | ENFORCED cap/evidence | Permission scope | Child delegation allowed? | Status |
+|---|---|---|---|---|---|---|---|---|
+| | | | | | | | | |
 
 - Aggregate descendant usage (known / approximate / unavailable):
+- Planned vs observed vs enforced variance:
 - Coordination/context-transfer overhead:
+- Fan-out, nesting, concurrency, retry limits and enforcement:
 - Duplicate or overlapping assignments:
 - Budget exhaustion and branch disposition:
 - Resource visibility limitations:
 
-**Rule:** each sub-coordinator may distribute only its authorised share. Aggregate work across the delegation tree; do not hide child costs or treat per-branch limits as permission to exceed the overall envelope. Reserve capacity for integration and independent checks.
+**Rule:** a planned allocation is not observed usage; observed usage is not an enforced cap. A child coordinator may distribute only its authorised share. Aggregate visible descendant usage, disclose missing telemetry, and reserve integration/review capacity. Unknown is not zero or proof of compliance.
