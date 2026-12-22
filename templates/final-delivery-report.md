@@ -68,3 +68,26 @@
 
 ## 15. Completion status
 PASSED / PARTIALLY PASSED / BLOCKED / FAILED — state exact scope and justify.
+
+
+## 16. Research assurance, causal claims, and closure
+- Assurance profile: EXPLORATORY / STRUCTURED / SYSTEMATIC / NOT RESEARCH-LED
+- Search log/protocol location and retrieval cutoff:
+- Source-selection/inclusion-exclusion approach and coverage limitations:
+- Investigation register location and disposition summary:
+- Decision-critical deferred/blocked investigations and authorised risk/impact:
+- Material causal claims: estimand/counterfactual, design, assumptions, attribution wording:
+- Confidence calibration: qualitative/un-calibrated / outcome-calibrated with evidence:
+
+## 17. Independent review assurance
+- Review form(s): BLIND FRAMING / ADVERSARIAL CONCLUSION / INDEPENDENT VERIFICATION
+- Reviewer inputs provided and information withheld:
+- Evidence/method/tools independently examined or reproduced:
+- Shared/correlated dimensions and independence limitations:
+- Findings/residual uncertainty and resolution evidence:
+
+## 18. Proportional records and ownership
+- Record profile: LIGHTWEIGHT / STANDARD / DEEP / CRITICAL
+- Canonical records and owners:
+- Temporary snapshots/stale copies reconciled:
+- Records omitted as unnecessary and rationale:
