@@ -3,8 +3,8 @@ name: adaptive-research-execution
 description: Use for complex research, multidisciplinary problem-solving, product/system design, software or business-system development, technical planning, and verified delivery. Integrates deep research, runtime tool discovery, resource control, agent orchestration, traceability, validation, and recovery.
 compatibility: A skills-compatible agent. Optional tools and specialist agents are supplied by the host; use only capabilities actually exposed and authorised.
 metadata:
-  version: "0.5.0"
-  status: "adaptive-multi-agent-orchestration"
+  version: "0.6.0"
+  status: "orchestration-decision-and-runtime-governance"
 ---
 
 # AREP — Adaptive Research and Execution Protocol
@@ -64,6 +64,7 @@ Read [references/operating-modes.md](references/operating-modes.md).
 Before substantive research, design, or build work:
 - Inspect the tool catalogue actually exposed by the host: native tools, MCP servers, connected apps, files, browser/research, shell/code execution, testing, design, simulation, and domain tools where available.
 - Read the actual descriptions and schemas of relevant tools. Verify access, permissions, side effects, cost/limits, and supported resources.
+- For agent runtimes, inspect whether agent creation, nesting, communication, persistence, cancellation, per-agent access, usage telemetry, and external enforcement are actually supported.
 - Map useful tools to workstreams. Use relevant available tools when they materially improve evidence, creation, or verification; do not invoke tools gratuitously.
 - Inspect an existing repository/workspace before changing it.
 - Record tool availability, use, limitations, and outputs. A skill cannot install tools, authenticate, or grant permissions.
@@ -111,11 +112,13 @@ Read [references/deep-reasoning-coverage.md](references/deep-reasoning-coverage.
 
 ## 5. Orchestrate agents adaptively when useful
 
-Choose the smallest effective topology: single-agent, flat parallel, sequential pipeline, hierarchical/nested team, or a hybrid dependency graph. Frontier-capable models may coordinate subagents; smaller and specialist agents may also coordinate bounded subteams when capable and authorised. Do not assume the host exposes agent creation, nesting, communication, or persistence—inspect actual runtime capabilities.
+Treat single-agent execution as the default counterfactual, not a universal answer. Before delegation, identify the specific bottleneck or assurance need, expected marginal benefit, and coordination, integration, resource, security, and recovery costs. Prefer one bounded pilot when benefit is uncertain. Choose the smallest effective arrangement and reassess as evidence changes.
 
-Assign agents by demonstrated task fit, domain expertise, tools, access, reliability, cost, and required independence rather than model prestige. Maintain one root coordinator accountable for the whole task; each parent reviews its own children. A child may sub-delegate only when explicitly authorised by its contract. Allocate and aggregate resource budgets across the tree, reserve integration/verification capacity, share minimum necessary context, and apply least privilege at every level. Distinguish model/session diversity from independent methods and evidence. Review, integrate, and verify outputs before acceptance; diagnose and recover failed branches without silently losing requirements or duplicating side effects.
+Describe non-trivial systems across separate dimensions: control hierarchy, task dependencies, execution/concurrency, communication/state, and authority. The labels flat, sequential, hierarchical, and hybrid are overlapping patterns, not mutually exclusive dimensions.
 
-Read [references/agent-orchestration.md](references/agent-orchestration.md), the detailed [adaptive multi-agent orchestration architecture](references/adaptive-multi-agent-orchestration.md), and use [templates/delegation-contract.md](templates/delegation-contract.md).
+Assign agents by demonstrated task fit, domain expertise, tools, access, reliability, cost, and required independence rather than model prestige. Maintain one root coordinator accountable for the whole task; each parent reviews its own children. A child may sub-delegate only when explicitly authorised by its contract. Apply least privilege at every level. A contract declares a boundary; it does not enforce it. Distinguish DECLARED, VERIFIED, ENFORCED, and AUDITED controls. Likewise, distinguish PLANNED, OBSERVED, and ENFORCED resource limits. Do not claim runtime enforcement without evidence from the actual host. Preserve versioned task state, execution/attempt IDs, checkpoints, and side-effect records; reconcile timeouts/partial writes before retries and never assume exactly-once execution. Review, integrate, and verify outputs before acceptance.
+
+Read [references/agent-orchestration.md](references/agent-orchestration.md), the detailed [adaptive multi-agent orchestration architecture](references/adaptive-multi-agent-orchestration.md), [orchestration decision and runtime governance](references/orchestration-decision-and-runtime-governance.md), and use [templates/delegation-contract.md](templates/delegation-contract.md). The machine-readable [delegation schema](schemas/delegation-contract.schema.json) defines contract shape only; the host must independently authenticate, authorise, enforce, and audit runtime actions.
 
 ## 6. Preserve requirements traceability and control change
 
