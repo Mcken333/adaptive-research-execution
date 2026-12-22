@@ -10,6 +10,8 @@
 - Root coordinator:
 - Assigned agent/session/runtime:
 - Agent role/capability fit:
+- Agent identity evidence: RUNTIME_AUTHENTICATED / HOST_ASSIGNED_UNVERIFIED / DECLARED_ONLY / UNKNOWN
+- Identity evidence reference:
 - Topology position: ROOT / DIRECT CHILD / NESTED CHILD
 - Control hierarchy / parent-child graph reference:
 - Dependency graph / handoff conditions:
@@ -17,6 +19,8 @@
 - Communication and state model:
 - Authority model:
 - Status: PLANNED / ASSIGNED / IN PROGRESS / SUBMITTED / REVIEWED / ACCEPTED / REJECTED / PARTIAL / BLOCKED / FAILED / TIMED OUT / CANCELLED / REASSIGNED
+- Execution/attempt ID:
+- State version / checkpoint reference:
 
 ## Objective
 - Exact question or deliverable:
@@ -111,3 +115,7 @@
 - Partial-write and external-side-effect reconciliation:
 - Retry safety / idempotency evidence:
 - Root handover authority (if applicable):
+
+
+### Status-transition discipline
+Record each state transition with actor, timestamp, previous/new state, and evidence. A new retry or reassignment receives a new execution/attempt ID; preserve the previous attempt instead of rewriting its history. A timeout or cancellation request is not a confirmed stop.
