@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Dependency-free repository-specific AREP structural/link validator.
+"""Repository-specific AREP structure, link, and delegation-schema validator.
 
+Requires the 'jsonschema' Python package for full Draft 2020-12 validation.
 This is a project consistency check, not the official Agent Skills validator.
 Run: python3 scripts/validate_arep.py [skill-root]
 """
@@ -10,6 +11,8 @@ import json
 import re
 import sys
 from pathlib import Path
+
+from jsonschema import Draft202012Validator
 
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 LINK_RE = re.compile(r"\]\(([^)]+)\)")
@@ -167,6 +170,11 @@ def main() -> int:
                 errors.append("delegation schema must define a root object and required fields")
             else:
                 errors.extend(check_required_fields(example_doc, schema_doc, "$example"))
+                try:
+                    Draft202012Validator.check_schema(schema_doc)
+                    Draft202012Validator(schema_doc).validate(example_doc)
+                except Exception as exc:
+                    errors.append(f"delegation schema/example validation failed: {exc}")
         except (json.JSONDecodeError, UnicodeDecodeError) as exc:
             errors.append(f"invalid delegation schema/example JSON: {exc}")
 
@@ -201,7 +209,7 @@ def main() -> int:
     print(f"- Markdown files inspected: {len(list(root.rglob('*.md')))}")
     print(f"- Expected files checked: {len(EXPECTED_FILES)}")
     print("- Local Markdown links: OK")
-    print("- Delegation schema/example JSON parse and required-field structure: OK (not full JSON Schema validation)")
+    print("- Delegation schema/example: Draft 2020-12 schema and example validation OK")
     for item in warnings:
         print(f"- WARNING: {item}")
     print("This project-specific check is not official Agent Skills conformance validation.")
