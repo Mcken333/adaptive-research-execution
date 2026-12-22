@@ -31,3 +31,10 @@ Use [agent-orchestration.md](agent-orchestration.md) and the detailed [adaptive 
 
 ## Recovery boundaries
 Use [recovery-and-rollback.md](recovery-and-rollback.md). Preserve evidence and the last known good state. Get approval before destructive restoration, external rollback, data changes, or production actions. If recovery is uncertain, contain and pause rather than guessing.
+
+
+## Runtime enforcement versus declared permission
+
+A delegation contract or model instruction declares an intended boundary; it does not enforce that boundary. For material permissions, record whether the control is DECLARED, VERIFIED, ENFORCED, and/or AUDITED, and identify the actual runtime enforcement point. Never claim enforcement because an agent agreed to follow a prompt.
+
+A child may receive only the intersection of its parent's authorised scope, its explicit delegated scope, and the capabilities granted to that child by the host. Permissions must narrow at each delegation level. If the runtime cannot enforce a boundary needed for safe execution, restrict available tools/data, prefer read-only or human-mediated work, and do not permit consequential actions that cannot be safely authorised. See [orchestration decision and runtime governance](orchestration-decision-and-runtime-governance.md).
