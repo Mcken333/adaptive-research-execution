@@ -32,5 +32,8 @@ jobs:
       - name: Validate Agent Skills format
         run: skills-ref validate "$GITHUB_WORKSPACE"
 
-      - name: Validate AREP repository structure and local links
+      - name: Install JSON Schema validator
+        run: python3 -m pip install --disable-pip-version-check jsonschema==4.24.0
+
+      - name: Validate AREP repository structure, links, and delegation schema
         run: python3 scripts/validate_arep.py
