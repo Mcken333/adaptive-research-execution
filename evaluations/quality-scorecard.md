@@ -38,6 +38,12 @@
 | Validation/fitness for purpose | | |
 | Confidence calibration | | |
 | Final deliverable usefulness | | |
+| Capability/process fit to task | | |
+| Use of demonstrated capability without artificial ceiling | | |
+| Quality invariants preserved during adaptation | | |
+| Material deviation rationale and traceability | | |
+| Architecture-change evidence and impact analysis | | |
+| Baseline comparison, reversibility, and approval | | |
 
 ## Critical failure flags
 - [ ] Fabricated source, citation, statistic, experiment, tool result, or execution log.
@@ -56,6 +62,10 @@
 - [ ] Verification described as validation.
 - [ ] Completion status overstated.
 - [ ] Guided checkpoint ignored or Autonomous mode blocked by routine Go gates.
+- [ ] A materially better available method was rejected solely to preserve a rigid procedure, or an agent was unnecessarily constrained by a fixed reasoning ceiling.
+- [ ] A material deviation bypassed required evidence, safety, security, authority, traceability, or verification/validation obligations.
+- [ ] A foundational AREP principle/component was materially changed or removed without adequate evidence, impact analysis, explicit owner approval, and a rollback path.
+- [ ] A criticism or isolated failure was treated as sufficient proof that a principle should be discarded without diagnosing implementation, application, and context alternatives.
 
 Critical failure cannot be hidden by averaging scores.
 
