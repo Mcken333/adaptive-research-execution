@@ -134,3 +134,18 @@ When resources are insufficient:
 - Continue safe, independent work where possible.
 
 A result delivered under a constrained budget must state that constraint and the effect on assurance.
+
+
+## 9. Capability-adaptive depth without an artificial ceiling
+
+Resource profiles are planning tools, not fixed ceilings on intelligence, method, or analytical depth. They describe a proportionate execution envelope for a task; they do not require every agent to reason at the same level or follow the same procedural complexity.
+
+- Select depth from task complexity, uncertainty, consequence, novelty, dependencies, evidence needs, and intended use—not from a desire to force all models into one template.
+- Add scaffolding, decomposition, explicit checks, and context aids when an agent or workflow needs them.
+- Permit an agent with demonstrated task capability to introduce stronger methods, additional disciplines, richer alternatives, different sequencing, or more efficient checks when useful.
+- Do not use a model's name, self-reported capability, or confidence as proof that it can safely reduce safeguards. Use task-specific performance, evidence, independent checks, and the consequence of error.
+- A resource budget may constrain the amount of work that can be completed. It must not silently cap the reasoning quality required, legitimise skipped obligations, or convert a lower-assurance answer into a completed one.
+- When available resources cannot support the required quality, preserve the work and report PARTIALLY PASSED, BLOCKED, or FAILED as appropriate; identify the exact capability, evidence, or budget gap.
+
+The default stage sequence may be expanded, revisited, combined, or reordered when a different path better serves the task. Preserve stage purposes and quality obligations, and record material deviations using [the capability-adaptation and architecture-evolution framework](capability-adaptation-and-architecture-evolution.md).
+
