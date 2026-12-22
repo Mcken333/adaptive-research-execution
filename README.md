@@ -13,8 +13,10 @@ AREP combines:
 - **Requirements traceability and change control**.
 - Separate **verification** (did we build it right?) and **validation** (did we build the right thing?).
 - **Recovery and rollback** for safe iterative building.
+- **Capability-adaptive execution**: scaffolding where needed, no artificial ceiling on stronger agents.
+- **Architectural integrity and controlled evolution**: criticism is investigated; material changes are tested against a preserved baseline.
 
-Guided, Autonomous, and Hybrid modes control progression and approvals, not whether deep research occurs.
+AREP standardises quality obligations, not a fixed reasoning ceiling or rigid route through every task. Guided, Autonomous, and Hybrid modes control progression and approvals, not whether deep research occurs.
 
 ## Tool discovery
 
@@ -44,6 +46,7 @@ references/
   validation-framework.md
   tool-discovery-and-use.md
   resource-and-stopping-policy.md
+  capability-adaptation-and-architecture-evolution.md
   agent-orchestration.md
   traceability-and-change-control.md
   recovery-and-rollback.md
@@ -85,7 +88,7 @@ A polished output may fail any of these.
 
 ## Validation and current status
 
-**AREP v0.3.0 — Operational Intelligence Foundation.** The workflow now includes resource/stopping rules, specialist orchestration, traceability/change control, separate verification and validation, and recovery/rollback.
+**AREP v0.4.0 — Capability-Adaptive Architecture and Controlled Evolution.** The workflow now explicitly supports capability-sensitive scaffolding, advanced-method freedom, justified deviations, stable-core/adaptive-periphery design, and evidence-governed protocol changes, alongside the v0.3 operational controls.
 
 CI checks repository structure and local links using the bundled validator, and runs the Agent Skills reference validator (`skills-ref`) against the root skill. The reference CLI is intended for demonstration/reference use; it validates the portable skill format, not the quality of work produced by the skill.
 
@@ -93,7 +96,7 @@ Empirical validation of AREP's effect on model performance remains outstanding. 
 
 ## Limitations
 
-- Structured workflow cannot guarantee frontier-level reasoning.
+- Structured workflow cannot create underlying intelligence or guarantee frontier-equivalent performance; it is designed not to impose an artificial ceiling on capabilities an agent actually has.
 - Separate sessions may share model blind spots.
 - Self-critique is not independent verification.
 - Tools only validate within their actual scope, inputs, assumptions, and environment.
