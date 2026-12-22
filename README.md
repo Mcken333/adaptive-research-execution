@@ -117,3 +117,6 @@ Empirical validation of AREP's effect on model performance and multi-agent orche
 ## License
 
 No open-source license has been selected. Treat the repository as all rights reserved until a license is added.
+
+
+<!-- AREP v0.7 research assurance work in progress. -->
