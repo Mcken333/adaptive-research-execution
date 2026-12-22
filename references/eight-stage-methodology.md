@@ -14,6 +14,8 @@
 
 ## 3 — Investigation and Knowledge Acquisition
 **Objective:** acquire evidence for defensible decisions.
+
+For a bounded, evidence-heavy question, the five-stage deep-research prompt pack may be used as a subworkflow. In Autonomous Execution, it must not silently change the top-level interaction mode or introduce routine Go checkpoints; apply its investigation, synthesis, and red-team methods while continuing autonomous progression.
 **Work:** seek primary, authoritative, current, applicable sources; check publication date separately from event/data date, jurisdiction, version, methods, definitions, samples, assumptions, limitations. Compare hypotheses; explain mechanisms; assess confounders; quantify carefully; record provenance and unavailable evidence. Use calculation/code/data/tools where helpful.
 **Deliver:** evidence register, investigation results, alternatives, confidence/gap assessment, updated risks/requirements.
 **Gate:** critical inputs have evidence or bounded uncertainty; potentially decision-reversing gaps trigger investigation/pause.
