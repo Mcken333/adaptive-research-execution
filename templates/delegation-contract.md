@@ -119,3 +119,11 @@
 
 ### Status-transition discipline
 Record each state transition with actor, timestamp, previous/new state, and evidence. A new retry or reassignment receives a new execution/attempt ID; preserve the previous attempt instead of rewriting its history. A timeout or cancellation request is not a confirmed stop.
+
+
+## Approval records
+| Action | Scope | Approver ID | Status: PENDING / APPROVED / REJECTED / EXPIRED / NOT_REQUIRED | Approval reference | Approved at / expiry |
+|---|---|---|---|---|---|
+| | | | | | |
+
+An action requiring approval remains unauthorised until a valid approval covers the specific action and scope. A parent or child agent cannot approve on behalf of the user unless that authority was explicitly granted.
