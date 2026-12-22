@@ -53,3 +53,11 @@ For software/design/build tasks, record relevant branch, commit, file path, sche
 ## Change-control states
 
 Use PROPOSED, APPROVED, IMPLEMENTED, VERIFIED, VALIDATED, RELEASED, or SUPERSEDED as appropriate. These states are distinct. A change can be implemented but not verified, or verified but not user-validated.
+
+
+## Traceability for adaptations and architecture changes
+
+For a material task-level deviation, record the reason, changed sequence/method, requirements and quality obligations preserved, affected checks, risks, validation, and approval status. Reassess downstream traceability whenever the deviation changes evidence, design, implementation, or acceptance.
+
+When changing AREP itself, trace the proposal from the observed problem and supporting evidence through the affected principle/component, dependent references/prompts/templates/evaluations, experiment, review, approval, implementation, verification, and promotion status. Classify the change as execution adaptation, local refinement, reversible experiment, material component change, or foundational change. Preserve a stable baseline and record the route to revert. See [capability adaptation and architecture evolution](capability-adaptation-and-architecture-evolution.md).
+
