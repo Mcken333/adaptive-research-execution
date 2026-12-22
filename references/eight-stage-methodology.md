@@ -116,3 +116,18 @@ Use stopping/escalation rules to avoid infinite retries.
 
 ## Lightweight path
 Compress stages for low-risk tasks, but preserve objective/acceptance criteria, useful tool discovery, proportionate resource allocation, traceability for material requirements, evidence, omission review, verification, validation where applicable, and honest limitations.
+
+
+## Adaptive use of the lifecycle
+
+The eight stages are a coverage and accountability model, not a compulsory one-way sequence or a ceiling on analytical sophistication.
+
+- Expand a stage when the problem warrants deeper investigation, multiple methods, additional disciplines, prototypes, or more review.
+- Revisit earlier stages when new evidence changes the problem framing, requirements, assumptions, or acceptance criteria.
+- Combine or reorder work when dependencies, parallelism, or a more reliable method justify it.
+- Mark a stage or activity not applicable only with a scope-based reason; ensure its underlying responsibility is either covered elsewhere or genuinely unnecessary.
+- Add task-specific steps, specialist disciplines, independent checks, or evaluation methods when the default lifecycle is insufficient.
+- Do not omit evidence integrity, material requirements, safety/security, authority, verification, validation where applicable, or honest completion reporting merely to preserve a neat sequence.
+
+For every material deviation, state the trigger, changed path, rationale, preserved requirements/quality obligations, risks and trade-offs, validation method, and whether approval is required. This is a task-level execution adaptation, not an unreviewed change to AREP's architecture. See [capability adaptation and architecture evolution](capability-adaptation-and-architecture-evolution.md).
+
