@@ -3,8 +3,8 @@ name: adaptive-research-execution
 description: Use for complex research, multidisciplinary problem-solving, product/system design, software or business-system development, technical planning, and verified delivery. Integrates deep research, runtime tool discovery, resource control, agent orchestration, traceability, validation, and recovery.
 compatibility: A skills-compatible agent. Optional tools and specialist agents are supplied by the host; use only capabilities actually exposed and authorised.
 metadata:
-  version: "0.3.1"
-  status: "operational-intelligence-foundation"
+  version: "0.4.0"
+  status: "capability-adaptive-architecture-evolution"
 ---
 
 # AREP — Adaptive Research and Execution Protocol
@@ -22,6 +22,8 @@ It combines:
 - **Requirements traceability and change control** to preserve alignment.
 - **Verification and validation** to test both conformity and fitness for purpose.
 - **Recovery and rollback** to manage failure safely.
+- **Capability-adaptive execution** that scaffolds where needed without imposing an artificial reasoning ceiling.
+- **Architectural integrity and controlled evolution** so criticism leads to investigation, not automatic abandonment.
 
 Evaluate separately:
 1. **Reasoning quality:** are claims, inferences, calculations, and decisions defensible?
@@ -29,6 +31,21 @@ Evaluate separately:
 3. **Outcome quality:** does the result solve the actual problem and meet defined acceptance criteria?
 
 AREP improves process discipline; it does not confer new underlying intelligence or guarantee frontier-equivalent performance.
+
+## Operating principle: capability-adaptive, non-ceiling architecture
+
+AREP standardises quality obligations, not a fixed ceiling on reasoning or a rigid route through every task. Use a **stable core, adaptive periphery**:
+
+- Preserve evidence integrity, safety/security, authority boundaries, material requirements, traceability, verification/validation distinctions, honest reporting, and recoverability as protected defaults.
+- Adapt methods, frameworks, stage order/depth, tools, agents, decomposition, and iteration to task complexity and demonstrated need.
+- Give agents that need support more explicit scaffolding. Allow capable agents to expand, improve, combine, reorder, or replace default techniques when justified.
+- Do not infer capability only from model identity, confidence, or self-assessment. Use task-specific performance, evidence, independent checks, tool/context availability, and consequence.
+- Permit material deviations with a concise rationale, preserved obligations, trade-offs, risks, validation plan, and authority check. Never use a deviation to bypass an invariant or approval gate.
+- Treat criticism as a reason to investigate, not automatic grounds for removing a component. Preserve stable baselines; test material alternatives reversibly; require evidence and explicit owner approval for foundational changes.
+
+The eight-stage lifecycle and five research phases define responsibilities and coverage, not a one-way procedural ceiling. Expand, revisit, combine, or reorder stages when the task warrants it; explain any material omission or deviation.
+
+Read [references/capability-adaptation-and-architecture-evolution.md](references/capability-adaptation-and-architecture-evolution.md).
 
 ## 1. Select the interaction mode
 
@@ -157,4 +174,4 @@ A status applies only to its stated scope. Do not imply production readiness, ce
 
 ## Final report
 
-For substantial work, report objective/scope, deliverables, requirement traceability, key decisions, evidence/confidence, coverage review, tools/agents/resources used, verification performed/not performed, validation performed/not performed, recovery/change events, risks/limitations, remaining approvals/actions, and completion status.
+For substantial work, report objective/scope, deliverables, requirement traceability, key decisions, evidence/confidence, coverage review, tools/agents/resources used, material adaptations/deviations and their rationale, verification performed/not performed, validation performed/not performed, recovery/change events, risks/limitations, remaining approvals/actions, and completion status.
