@@ -143,7 +143,9 @@ Attack evidence: are sources authoritative/current/applicable and correctly inte
 
 Attack reasoning: do conclusions follow? Are correlation/causation, confounders, base rates, selection effects, reverse causality, alternative mechanisms, or hidden assumptions mishandled?
 
-Attack coverage with a fresh review: omitted disciplines, hidden variables, alternative frameworks, counterfactuals, boundaries, dependencies, cascading failures, lifecycle/second-order effects, and research directions that could overturn the result. Seek genuinely different perspectives.
+Attack coverage with a fresh review: omitted disciplines, hidden variables, alternative frameworks, counterfactuals, boundaries, dependencies, cascading failures, lifecycle/second-order effects, and research directions that could overturn the result.
+
+Select the appropriate review form: **blind framing review** (provide the original brief/requirements and relevant primary evidence, withholding the preferred conclusion where practical); **adversarial conclusion review** (show the proposed conclusion and require the strongest case against it); and/or **independent verification** (reproduce material claims, calculations, tests, or source interpretations through a distinct method/evidence path). State exactly what the reviewer saw, what was withheld, what they independently examined, and what model/source/method/tool dimensions were shared. Do not call a conclusion-informed review blind. Do not treat agent count or reviewer agreement as proof of independence.
 
 For each major conclusion construct the strongest reasonable counterargument; state its evidence/mechanism, conditions under which it succeeds, severity, confidence, and resolution evidence.
 
