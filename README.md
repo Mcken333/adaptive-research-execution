@@ -96,7 +96,7 @@ A polished output may fail any of these.
 
 **AREP v0.6.0 — Orchestration Decision and Runtime Governance.** This revision adds a single-agent counterfactual before delegation, separates topology into control/dependency/concurrency/communication/authority dimensions, distinguishes declared/verified/enforced/audited permission controls and planned/observed/enforced resource limits, and specifies durable orchestration state, safe retries, idempotency/reconciliation, and authorised coordinator handover. It adds a JSON Schema delegation contract and illustrative instance, alongside v0.5's adaptive multi-agent architecture.
 
-CI checks Agent Skills format and repository structure/local Markdown links. The project-specific validator also parses the delegation schema/example JSON and checks their required-field structure; this is not a full JSON Schema conformance test. The Agent Skills reference CLI validates the portable skill format, not the quality of work produced by the skill.
+CI checks Agent Skills format, repository structure/local Markdown links, and validates the example delegation contract against its Draft 2020-12 JSON Schema using a pinned `jsonschema` validator. The Agent Skills reference CLI validates the portable skill format, not the quality of work produced by the skill.
 
 AREP remains an Agent Skill and policy/contract specification, not a standalone orchestration runtime. Agent launching, identity, permission enforcement, budget enforcement, durable state, cancellation, idempotency, and auditability depend on host/runtime capabilities. The skill requires these to be inspected and accurately reported; it cannot create them.
 
