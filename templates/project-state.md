@@ -1,30 +1,29 @@
 # AREP Project State
-> Authoritative continuity record. Do not store credentials/secrets.
+> Authoritative continuity record. Never store credentials or secrets.
 
-## Identity
+## Identity and objective
 - Project:
 - Last updated:
 - Version / branch / environment:
-
-## Objective and scope
 - User objective:
-- Intended outcome:
-- Deliverables:
+- Intended outcome/deliverables:
 - Stakeholders:
-- In scope / out of scope:
+- Scope/exclusions:
 
 ## Mode and authority
 - Mode: Guided / Autonomous / Hybrid
-- Reason:
-- Approval boundaries:
+- Rationale:
 - Checkpoint rule:
+- Approval boundaries:
 
 ## Requirements
 | ID | Requirement | Priority | Acceptance criterion | Status | Evidence |
 |---|---|---|---|---|---|
 
 ## Current position
-- Stage/workstream:
+- Execution stage:
+- Deep-research phase:
+- Workstream:
 - Gate status:
 - Completed:
 - Implemented:
@@ -32,38 +31,36 @@
 - Verified:
 - Released/deployed:
 
-## Decisions
-| ID | Decision | Proposed/selected/approved/superseded | Rationale | Evidence | Reversal condition |
+## Decisions and evidence
+| ID/claim | Decision or claim | Status/evidence class | Rationale/source/method | Confidence | Limitation |
 |---|---|---|---|---|---|
 
-## Evidence and confidence
-| Claim | Evidence class | Source/method | Confidence | Limitation |
+## Assumptions and dependencies
+| Item | Why needed | Confidence/status | Impact if wrong | Validation/resolution |
 |---|---|---|---|---|
 
-## Assumptions
-| Assumption | Why needed | Confidence | Impact if wrong | Validation |
-|---|---|---|---|---|
+## Tool discovery and use
+- Tool registry inspected:
+- Relevant MCP/connectors:
+- Local execution capabilities:
+- Tool plan/inventory file:
+- Unavailable/rejected capabilities:
+- Permissions/approval constraints:
 
-## Dependencies/interfaces
-| Dependency | Depends on | Owner/source | Status | Failure impact |
-|---|---|---|---|---|
-
-## Risks/red-team findings
+## Risks and red-team findings
 | Finding | Severity | Evidence | Disposition | Retest |
 |---|---|---|---|---|
 
 ## Coverage debt
-| Domain/omission | Why relevant | Status | Impact if ignored | Resolution |
+| Domain/omission | Why relevant | Status | Impact | Resolution |
 |---|---|---|---|---|
 
-Coverage statuses: adequate / partial / not investigated / unresolved / not relevant (reason) / blocked.
-
-## Open questions/blockers
-| Question | Why material | What is needed | Can other work continue? |
+## Open questions and blockers
+| Question | Why material | What is needed | Can work continue? |
 |---|---|---|---|
 
 ## Next actions
-| Order | Action | Dependency | Acceptance criterion | Approval required |
+| Order | Action | Dependency | Acceptance criterion | Approval needed |
 |---|---|---|---|---|
 
 ## Completion
@@ -71,7 +68,7 @@ Coverage statuses: adequate / partial / not investigated / unresolved / not rele
 - Exact scope:
 - Criteria met/not met:
 - Verification evidence:
-- Limitations:
+- Remaining limitations:
 
 ## Change log
 | Date | Change | Reason | Affected area |

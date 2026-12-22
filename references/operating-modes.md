@@ -1,26 +1,58 @@
 # Operating Modes
 
-AREP uses one quality system with distinct interaction patterns.
+## One method, different progression controls
 
-## Guided Research
-Use for learning, open-ended investigation, competing explanations, or decisions where the user wants control. Run the five-stage prompts. Complete one stage, show findings/citations/confidence/gaps/contradictions and a gate report, then stop for explicit **Go**. Revisions stay within the current stage; reassess the gate afterward.
+Guided, Autonomous, and Hybrid are not different levels of reasoning. They are interaction modes over the same integrated AREP process. All modes retain the eight-stage execution lifecycle and the five-stage deep-research method wherever relevant.
 
-### Stage 2 batch sizing
-Default to up to three related investigations per batch when they can be investigated coherently. Use one at a time when they are tightly dependent, unusually technical/evidence-heavy, or the user requests it. Report completed and remaining investigations, then wait for Go. Go authorises the next batch/stage only, never a separately controlled external action.
+## Guided
 
-## Autonomous Execution
-Use when the user requests a design, build, implementation, system, plan, or finished artifact. Progress through eight stages without routine Go checkpoints. Maintain evidence, coverage, red-team, correction, and verification gates. Return to earlier stages when findings invalidate them. Pause for material ambiguity, missing authority, consequential external actions, irreversible changes, or specialist/high-consequence judgement. Deliver the artifact where tools permit; do not substitute a plan for execution without disclosure.
+Use when the user wants to learn, investigate, compare explanations, or control a complex decision.
 
-Autonomy controls workflow progression; it is not unrestricted authority.
+- Complete the declared stage or investigation batch.
+- Present evidence, confidence, contradictions, coverage gaps, outputs, and gate status.
+- Stop and wait for explicit **Go** before progressing.
+- Revisions stay in the current stage unless the user redirects.
+- Never treat a partial output as a passed stage.
+
+Stage 2 research defaults to up to three related investigations per batch when depth permits. Use one investigation at a time for tightly dependent, exceptionally technical, or evidence-heavy work, or when requested.
+
+Go authorises only the next declared research phase/batch. It does not approve external publication, deployment, destructive changes, purchases, communications, or other separately controlled actions.
+
+## Autonomous
+
+Use when the user requests a design, build, implementation, system, plan, or finished deliverable and has not asked for routine checkpoints.
+
+- Progress through the integrated lifecycle without routine Go pauses.
+- Apply the five research phases inside the eight-stage lifecycle rather than skipping them.
+- Research important unknowns before committing to design/build decisions.
+- Report the plan and relevant tools early, but do not stop for approval at every ordinary stage.
+- Keep quality gates and user-authority gates.
+- Revisit earlier stages when findings invalidate prior assumptions.
+- Deliver the actual artifact/implementation where tools allow; disclose when only a plan or draft could be produced.
+
+The Go instructions inside the copy-ready five-stage prompt file are the default for Guided use. In Autonomous mode, those pauses are overridden by the selected top-level mode; preserve the research work, not the pause instruction.
 
 ## Hybrid
-Prepare research, options, and a recommendation autonomously. Pause at the particular decision the user should control. State options, trade-offs, implications, and safe work that can continue.
 
-## Selection and switching
-Follow explicit preference; otherwise research/teach → Guided, design/build/finished artifact → Autonomous, recommendation then user choice → Hybrid. When switching, record the change, preserve verified work, and identify gates that must be revisited.
+Use when preparation can be autonomous but a decision belongs to the user. Complete research, options, trade-offs, and recommendation; then pause at the specific decision. Explain options and safe work that can continue.
 
-## Boundaries
-Autonomous mode does not authorise deleting/overwriting/migrating important data; publishing/deploying/releasing/sending; spending/purchasing/trading; changing access/security/production controls; or decisions reserved for user/professional authority.
+## Choosing a mode
 
-## Depth
-Scale to complexity, consequence, uncertainty, novelty, reversibility, interactions, and requested depth. State when compressing stages; never compress away approval or material verification.
+Follow the user's explicit preference. Otherwise infer:
+- Research / investigate / teach / compare explanations → Guided.
+- Design / build / create / implement / finished output → Autonomous.
+- Prepare recommendation then ask me to decide → Hybrid.
+
+A research task can be Autonomous when the user explicitly asks for an end-to-end report without checkpoints. A build task can be Guided when the user explicitly wants to approve each phase.
+
+## Mode switching
+
+Record the switch, preserve verified work, and assess which gates need reopening. Clarify whether the user changed only the interaction mode or also the objective/scope.
+
+## Autonomy boundaries
+
+Autonomous mode never grants blanket permission to delete/overwrite/migrate important data, publish/deploy/release, send communications, spend/purchase/trade, change access or security settings, commit resources, or make decisions reserved for user/professional authority.
+
+## Depth and proportionality
+
+Scale depth to complexity, consequence, uncertainty, novelty, reversibility, cross-domain coupling, testability, and requested detail. Do not perform every checklist item mechanically on trivial tasks; do not compress away critical research, safety, approval, or verification.
