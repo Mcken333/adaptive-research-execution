@@ -12,9 +12,9 @@ These five research phases are the **depth engine inside the eight-stage executi
 |---|---|
 | 1. Discovery and research mapping | Execution Stage 1 |
 | 2. Investigation | Execution Stage 3 |
-| 3. Synthesis and integration | Execution Stage 5 |
+| 3. Evidence synthesis and solution integration | Execution Stage 5 |
 | 4. Independent red-team review | Execution Stage 6 |
-| 5. Final synthesis and delivery | Execution Stage 8 |
+| 5. Final assurance, conclusion, and delivery | Execution Stage 8 |
 
 Execution Stage 2 turns the research map into the work/tool plan; Stage 4 uses the evidence to design/build; Stage 7 corrects defects and reopens research where needed.
 
@@ -110,7 +110,7 @@ In Guided mode stop and wait for Go. In Autonomous mode continue without routine
 
 ---
 
-# Research Phase 3 — Synthesis and Integration
+# Research Phase 3 — Evidence Synthesis and Integration
 Use during execution Stage 5.
 
 ## Copy/paste prompt
@@ -163,7 +163,7 @@ State conclusions that survived, should be weakened/withdrawn, need evidence, ma
 
 ---
 
-# Research Phase 5 — Final Synthesis and Delivery
+# Research Phase 5 — Final Assurance, Conclusion, and Delivery
 Use during execution Stage 8.
 
 ## Copy/paste prompt
