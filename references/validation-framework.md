@@ -7,11 +7,11 @@ Validation is distinct from verification.
 - **Verification:** does the artifact conform to its specification, design, or stated requirements? "Did we build it right?"
 - **Validation:** does the artifact solve the actual user/problem need in its intended context? "Did we build the right thing?"
 
-A result can pass technical tests and still fail the user's real objective. AREP must assess both. Neither an agent's confidence nor a completed checklist substitutes for evidence from intended users, stakeholders, realistic operating conditions, or qualified experts when those are needed.
+A result can pass technical tests and still fail the user's real objective. Neither agent confidence nor a completed checklist substitutes for evidence from intended users, stakeholders, realistic operating conditions, or qualified experts when those are needed.
 
-## Validation levels
+## Validation evidence dimensions, not maturity levels
 
-Select levels proportionate to the task:
+Select only dimensions relevant to the objective and intended context. These are not a universal maturity ladder and do not imply that every project must progress through all seven.
 
 1. **Problem validation:** confirm the problem is real, correctly framed, material, and worth solving.
 2. **Requirement validation:** confirm requirements represent user/stakeholder needs and important operating constraints.
@@ -21,24 +21,26 @@ Select levels proportionate to the task:
 6. **Operational validation:** evaluate in a representative environment, workflow, load, or pilot.
 7. **Outcome validation:** measure whether the real-world outcome or objective improved against a defined baseline.
 
-Not every project needs all levels. A research report may need expert/reader review rather than a production pilot. A physical product may require prototype, environmental, manufacturing, and field validation. A software change may need user acceptance, staging, and operational telemetry.
+Not every project needs all dimensions. A research report may need expert/reader review rather than a production pilot. A physical product may require prototype, environmental, manufacturing, and field validation. A software change may need user acceptance, staging, and operational telemetry. State why a dimension is not applicable or is deferred.
 
 ## Validation plan
 
 For each important objective or user need, record:
 - Who needs the result and in what context?
+- What population, users, stakeholders, or operational environment is intended?
 - What problem/outcome must change?
 - What observable evidence would demonstrate suitability?
 - What baseline or comparison will be used?
-- Which users/stakeholders should evaluate it?
+- Which users/stakeholders should evaluate it, and why are they representative?
 - What scenario, prototype, pilot, field test, or expert review is suitable?
-- What are pass/fail/adjust criteria?
-- What limitations or biases affect the evaluation?
+- What are predefined pass/fail/adjust criteria and decision thresholds?
+- What adverse outcomes, dropouts, failures, or non-adoption will be captured?
+- What limitations, selection effects, missing perspectives, or biases affect representativeness?
 - What decision follows from each possible result?
 
-Define validation criteria before seeing the result where practical. Avoid choosing success metrics after the fact to make the solution look successful.
+Prefer realistic tasks and observed behaviour to stated preference alone. Record sample selection, recruitment, context, task success, assistance required, failure modes, and adverse/negative outcomes where relevant. Define criteria before seeing results where practical; avoid choosing success metrics after the fact.
 
-## Validation evidence
+## Validation evidence and outcome attribution
 
 Distinguish:
 - User opinion or preference.
@@ -51,7 +53,14 @@ Distinguish:
 
 These evidence types answer different questions. A positive user reaction does not prove technical safety. A benchmark does not prove that a workflow improves the business. A successful pilot does not prove long-term reliability.
 
-For quantitative outcomes, define baseline, population, timeframe, denominator, measurement method, confounders, and uncertainty. Use controlled comparisons where practical.
+For impact/outcome claims distinguish:
+1. **Observed change:** metric changed during/after implementation.
+2. **Association:** exposure/adoption is associated with the change.
+3. **Effect supported under assumptions:** an appropriate comparison/design identifies an effect conditional on stated assumptions.
+4. **Sustained impact:** effect persists over defined follow-up and operating conditions.
+5. **Generalisable impact:** evidence supports wider contexts/populations beyond the evaluated sample.
+
+A before/after change alone does not establish attribution. Consider secular trends, seasonality, selection, regression to the mean, concurrent changes, implementation fidelity, and measurement drift. Use [causal reasoning](causal-reasoning.md) for consequential attribution claims.
 
 ## Feedback and iteration
 
@@ -73,4 +82,4 @@ Report separately:
 - **Operationally validated:** outcomes observed in actual operation over a stated period.
 - **Not validated:** validation was not performed or evidence is inadequate.
 
-Never imply a higher level than the evidence supports.
+Never imply a higher level than the evidence supports. Record the size and selection of the validation sample, representativeness, decision thresholds, adverse results, outcome attribution, and follow-up period where material.
