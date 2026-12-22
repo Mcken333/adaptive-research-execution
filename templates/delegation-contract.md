@@ -3,7 +3,7 @@
 ## Assignment
 - Work item ID:
 - Role/specialty:
-- Assigned agent/tool:
+- Agent or specialist tool (if no agent is assigned):
 - Parent assignment ID:
 - Parent/coordinator agent:
 - Root task ID:
@@ -11,7 +11,7 @@
 - Assigned agent/session/runtime:
 - Agent role/capability fit:
 - Topology position: ROOT / DIRECT CHILD / NESTED CHILD
-- Status: PLANNED / ASSIGNED / IN PROGRESS / SUBMITTED / REVIEWED / ACCEPTED / REJECTED
+- Status: PLANNED / ASSIGNED / IN PROGRESS / SUBMITTED / REVIEWED / ACCEPTED / REJECTED / PARTIAL / BLOCKED / FAILED / TIMED OUT / CANCELLED / REASSIGNED
 
 ## Objective
 - Exact question or deliverable:
