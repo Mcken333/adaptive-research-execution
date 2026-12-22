@@ -207,7 +207,8 @@ Keep these separate:
 
 The final report must state what verification was performed and, where applicable, what representative user, stakeholder, prototype, pilot, operational, or outcome validation was performed. Record sample/context, representativeness, predefined thresholds, adverse outcomes, and follow-up where material. Distinguish observed change from causal attribution and sustained impact. State when validation is not applicable or remains outstanding.
 
-## Proportional records\nChoose Lightweight, Standard, Deep, or Critical record profiles. Keep one canonical owner for requirements, evidence, search provenance, investigation dispositions, traceability, review findings, and current project state. Stage reports are historical activity records and should point to canonical records, not duplicate them. Use templates only when they prevent a material failure; no template is mandatory for every simple task.
+## Proportional records
+Choose Lightweight, Standard, Deep, or Critical record profiles. Keep one canonical owner for requirements, evidence, search provenance, investigation dispositions, traceability, review findings, and current project state. Stage reports are historical activity records and should point to canonical records, not duplicate them. Use templates only when they prevent a material failure; no template is mandatory for every simple task.
 
 ## Recovery and change safety
 For build-related research, preserve baselines, user work, logs, and relevant versions. Prefer reversible increments. If a failure occurs, classify it, preserve evidence, identify last known good state, choose rollback/roll-forward/restore/contain only within authorised scope, and repeat affected checks. Never perform destructive recovery or production actions without authority.
