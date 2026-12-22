@@ -29,11 +29,13 @@ These prompts are written with Guided Research Go checkpoints by default. When A
 - Prefer primary/authoritative sources where appropriate: original research, official datasets/documents, standards, legislation, technical documentation, filings, direct records, and expert work.
 - Check publication date separately from event/data date; inspect version, jurisdiction, methods, definitions, samples, assumptions, scope, and applicability.
 - Distinguish observed, sourced, calculated, inferred, assumed, hypothesised, estimated, simulated, predicted, and verified results.
-- Explain mechanisms, not labels or correlations.
+- Explain mechanisms, not labels or correlations. For causal claims, define exposure/cause, outcome, population, timeframe, counterfactual, confounders, identification assumptions, and limits; distinguish association, plausible mechanism, and causal effects supported under assumptions.
 - Develop competing explanations where meaningful; identify supporting/weakening evidence.
 - Identify confounders, omitted variables, selection effects, boundary conditions, and measurement limitations.
 - Quantify only when defensible; state units, denominators, baselines, assumptions, uncertainty, and method.
-- Use confidence labels: Established; Strongly supported; Plausible; Tentative; Speculative.
+- Use confidence labels: Established; Strongly supported; Plausible; Tentative; Speculative. These are qualitative judgements, not probabilities; do not average or numerically calibrate them without adjudicated outcome data.
+- Select Exploratory, Structured, or Systematic research assurance according to consequence and intended use. Do not claim a systematic review without a predefined protocol, reproducible searches, screening, appraisal, and reporting.
+- Give every material investigation an explicit disposition: Completed, Partially completed, Blocked, Deferred, Superseded, Cancelled, or Not applicable. A decision-critical question cannot be silently omitted.
 - Cite material claims when tools support citations; ensure sources support adjacent claims.
 - If tools are unavailable, disclose that; do not pretend research occurred.
 - Do not expose private hidden chain-of-thought; provide rationale summaries, evidence, assumptions, calculations, and uncertainty.
@@ -60,11 +62,11 @@ Identify mechanisms and causal questions; variables and confounders; domain depe
 ### Classify the questions
 Separate established, strongly supported but incomplete, debated, weakly evidenced, conflicting, unknown, and outside-resource questions.
 
-### Build numbered investigations
-For each investigation state question, importance, disciplines, competing hypotheses, evidence needed, source types, method, confounders/limitations, evidence that would support/weaken explanations, and priority. Group dependent questions into batches.
+### Select research assurance and build numbered investigations
+Choose Exploratory, Structured, or Systematic assurance and explain why it fits consequence, uncertainty, and intended use. For each investigation state question, importance, disciplines, competing hypotheses, evidence needed, source types, method, confounders/limitations, evidence that would support/weaken explanations, and priority. Group investigations adaptively by dependency, parallelisability, evidence volume, context capacity, and reviewer capacity; there is no fixed batch-size default.
 
 ### Discovery coverage audit
-Search for adjacent disciplines, stakeholders, hidden variables, incentives, boundary conditions, second-order effects, and unexplored directions. Rank by materiality.
+Search for adjacent disciplines, stakeholders, hidden variables, incentives, boundary conditions, second-order effects, and unexplored directions. Rank by materiality. Identify retrieval routes/databases, likely query patterns, date/jurisdiction filters, expected source types, inclusion/exclusion considerations, and known access/indexing limits at the level required by the selected assurance profile.
 
 ### Deliverable and gate
 Present refined question/scope, definitions/assumptions, knowledge map, established/disputed/unknown areas, multidisciplinary coverage, hidden-variable/framework map, numbered investigations/batches, source strategy, risk/uncertainty, and recommended sequence.
@@ -91,14 +93,18 @@ For each investigation:
 9. State evidence supporting/weakening each explanation.
 10. Assign confidence to material claims.
 
-Search beyond the initial plan for contradictions, replications/non-replications, original records, standards, technical documentation, recent material developments, adjacent disciplines, and omitted directions. Add only items that could materially change the result.
+Search beyond the initial plan for contradictions, replications/non-replications, original records, standards, technical documentation, recent material developments, adjacent disciplines, and omitted directions. Add only items that could materially change the result. Maintain a search log proportionate to the assurance profile: record source location, exact query or faithful pattern, retrieval date, filters, result counts when available, screening/inclusion/exclusion reasons, duplicate handling, supplementary search routes, and access failures. Do not invent counts or imply exhaustive retrieval.
+
+For causal claims, state the counterfactual and identification strategy (or explain why causal identification is unavailable). Test confounding, reverse causality, selection, measurement, and concurrent changes. A mechanism narrative or correlation is not sufficient to establish causal effect.
+
+Assign every material investigation one disposition from the protocol. Apply the evidence-sufficiency test to each decision-critical input: evidence criteria, evidence actually examined, missing contexts/populations, contradictions, whether plausible new evidence could change the decision, residual uncertainty, and authorised risk acceptance for any deferral.
 
 Maintain an evidence register containing claim ID, claim, source/citation, type/date, relevant passage/page/table/section, evidence class, confidence, limitations, and whether the source directly supports the claim.
 
 For contradictions, state what differs; compare definitions, samples, methods, timeframe, assumptions, and scope; resolve only where evidence permits.
 
 ### Deliverable and gate
-For every investigation provide question, evidence, competing explanations, mechanism, quantitative findings if justified, confounders/limitations, confidence, unresolved issues, and implications. Then report batch synthesis, evidence updates, contradictions, new questions, coverage gaps, completed/incomplete/blocked investigations, and next batch.
+For every investigation provide question, evidence, competing explanations, mechanism/causal identification status, quantitative findings if justified, confounders/limitations, confidence, evidence-sufficiency assessment, disposition, unresolved issues, and implications. Then report batch synthesis, evidence updates, contradictions, new questions, coverage gaps, all investigation dispositions, and next actions. Decision-critical gaps must be completed, authorised for deferral with accepted residual risk, escalated, or block dependent decisions.
 
 In Guided mode stop and wait for Go. In Autonomous mode continue without routine Go pauses, but keep all quality gates and escalate real blockers.
 
@@ -108,9 +114,9 @@ In Guided mode stop and wait for Go. In Autonomous mode continue without routine
 Use during execution Stage 5.
 
 ## Copy/paste prompt
-Integrate completed investigations; do not concatenate summaries.
+Integrate completed investigations; do not concatenate summaries. Confirm that each material investigation has an explicit disposition and that decision-critical gaps were not silently omitted.
 
-Organise findings around the original questions. Explain relationships, mechanisms, causal pathways, and evidence versus interpretation. Classify findings as consistent, complementary, contradictory, or unrelated. Reconcile conflicts only where evidence permits.
+Organise findings around the original questions. Explain relationships, mechanisms, causal pathways, and evidence versus interpretation. For every material causal conclusion, identify the counterfactual, design, identification assumptions, confounding/selection threats, and calibrated attribution language. Classify findings as consistent, complementary, contradictory, or unrelated. Reconcile conflicts only where evidence permits.
 
 Compare explanations by evidence and explanatory power. State what each explains/fails to explain, confounders, alternative causes, and what evidence would change the assessment.
 
@@ -148,7 +154,7 @@ Classify findings:
 - Low: minor issue.
 - Disagreement: preference/interpretation not established as defect.
 
-Record finding ID, affected claim, evidence, failure mechanism, severity, confidence, correction/further research, and resolution evidence.
+Record finding ID, affected claim, evidence, failure mechanism, severity, confidence, correction/further research, and resolution evidence. Record the review type and independence limitations; agreement among correlated reviewers is not proof.
 
 ### Deliverable and gate
 State conclusions that survived, should be weakened/withdrawn, need evidence, material omissions, and whether the work can proceed. In Guided mode wait for Go; Autonomous mode proceeds only after critical findings are resolved/mitigated/escalated.
@@ -199,7 +205,9 @@ Keep these separate:
 - Verification: did the result conform to its specification and acceptance criteria?
 - Validation: does it solve the real need for intended users and operating conditions?
 
-The final report must state what verification was performed and, where applicable, what user, stakeholder, prototype, pilot, operational, or outcome validation was performed. State when validation is not applicable or remains outstanding.
+The final report must state what verification was performed and, where applicable, what representative user, stakeholder, prototype, pilot, operational, or outcome validation was performed. Record sample/context, representativeness, predefined thresholds, adverse outcomes, and follow-up where material. Distinguish observed change from causal attribution and sustained impact. State when validation is not applicable or remains outstanding.
+
+## Proportional records\nChoose Lightweight, Standard, Deep, or Critical record profiles. Keep one canonical owner for requirements, evidence, search provenance, investigation dispositions, traceability, review findings, and current project state. Stage reports are historical activity records and should point to canonical records, not duplicate them. Use templates only when they prevent a material failure; no template is mandatory for every simple task.
 
 ## Recovery and change safety
 For build-related research, preserve baselines, user work, logs, and relevant versions. Prefer reversible increments. If a failure occurs, classify it, preserve evidence, identify last known good state, choose rollback/roll-forward/restore/contain only within authorised scope, and repeat affected checks. Never perform destructive recovery or production actions without authority.
