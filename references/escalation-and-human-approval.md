@@ -27,7 +27,7 @@ State task, precise blocker, why it matters, completed/verified work, unverified
 Use [resource-and-stopping-policy.md](resource-and-stopping-policy.md). Reaching a budget/deadline means disclose what remains, rank deferred work, and deliver a scoped partial result where possible. It is not permission to omit critical safeguards or fabricate completion.
 
 ## Delegation boundaries
-Use [agent-orchestration.md](agent-orchestration.md). A specialist's access and authority are not inherited from the coordinator. Bound read/write scopes; inspect outputs; require coordinator acceptance. Never delegate consequential actions without explicit authority.
+Use [agent-orchestration.md](agent-orchestration.md) and the detailed [adaptive multi-agent orchestration architecture](adaptive-multi-agent-orchestration.md). A specialist's or sub-coordinator's access and authority are not inherited from the coordinator. A child may create further agents only when its assignment explicitly permits sub-delegation and defines the allowed scope, permissions, and resource ceiling. Bound read/write scopes at every level; inspect outputs; require parent acceptance and root-level integration. Never delegate consequential actions without explicit authority.
 
 ## Recovery boundaries
 Use [recovery-and-rollback.md](recovery-and-rollback.md). Preserve evidence and the last known good state. Get approval before destructive restoration, external rollback, data changes, or production actions. If recovery is uncertain, contain and pause rather than guessing.
