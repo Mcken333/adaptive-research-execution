@@ -1,10 +1,10 @@
 ---
 name: adaptive-research-execution
-description: Use for complex research, multidisciplinary problem-solving, product/system design, software or business-system development, technical planning, and verified delivery. Integrates deep research, search provenance, causal reasoning, independent review, runtime tool discovery, resource control, agent orchestration, traceability, validation, and recovery.
+description: Use for complex research, multidisciplinary problem-solving, product/system design, software or business-system development, technical planning, multimodal evidence analysis, and verified delivery. Integrates deep research, search provenance, causal reasoning, optional multimodal inference, independent review, runtime tool discovery, resource control, agent orchestration, traceability, validation, and recovery.
 compatibility: A skills-compatible agent. Optional tools and specialist agents are supplied by the host; use only capabilities actually exposed and authorised.
 metadata:
-  version: "0.7.0"
-  status: "research-assurance-and-epistemic-controls"
+  version: "0.8.0"
+  status: "research-assurance-epistemic-controls-and-optional-multimodal-inference"
 ---
 
 # AREP — Adaptive Research and Execution Protocol
@@ -29,6 +29,7 @@ It combines:
 - **Recovery and rollback** to manage failure safely.
 - **Capability-adaptive execution** that scaffolds where needed without imposing an artificial reasoning ceiling.
 - **Architectural integrity and controlled evolution** so criticism leads to investigation, not automatic abandonment.
+- An optional **Multimodal Perception and Inference (MPI) profile** for material image, audio, video, motion, spatial, and hidden-state evidence problems.
 
 Evaluate separately:
 1. **Reasoning quality:** are claims, inferences, calculations, and decisions defensible?
@@ -94,7 +95,7 @@ The five-stage research cycle is embedded in the execution lifecycle. It is not 
 
 | Execution stage | Required work | Deep-research phase |
 |---|---|---|
-| 1. Discovery and requirements | Define the real problem, stakeholders, context, requirements, and success criteria. | Research 1 — Discovery and research mapping |
+| 1. Discovery and requirements | Define the real problem, stakeholders, context, requirements, success criteria, and screen MPI applicability when media or spatiotemporal evidence may be material. | Research 1 — Discovery and research mapping |
 | 2. Planning and decomposition | Plan workstreams, investigations, tools, resources, delegation, and traceability. | Converts discovery into an executable plan |
 | 3. Investigation and knowledge acquisition | Acquire and evaluate evidence; compare explanations and investigate uncertainty. | Research 2 — Investigation |
 | 4. Execution and solution development | Actually create the design, software, system, plan, or artifact. | Apply findings; research new decision-critical questions |
@@ -112,6 +113,16 @@ Ask not only "Is this correct?" but "What material part of the problem might thi
 Review relevant disciplines, hidden variables, constraints, alternative frameworks, counterfactuals, dependencies, interactions, lifecycle effects, and unexplored directions. Prioritise omissions that could change scope, feasibility, safety, design, cost, implementation, risk, confidence, or recommendation. Do not claim exhaustive coverage.
 
 Read [references/deep-reasoning-coverage.md](references/deep-reasoning-coverage.md).
+
+## Optional profile: Multimodal Perception and Inference (MPI)
+
+When a task's evidence or intended conclusion materially depends on images, audio, video, motion, gestures, spatial relationships, temporal sequences, sensor streams, reconstruction, or hidden-state inference, perform the brief MPI applicability screen during Stage 1. Record MPI-APPLY, MPI-LIGHT, MPI-NOT-APPLICABLE, or MPI-BLOCKED with a reason. Revisit the decision if the task or evidence changes. The screen is required when triggered; the full profile is optional and proportionate.
+
+MPI is a cross-cutting evidence method, **not a ninth stage** and not a new capability. Use native multimodal perception and reasoning without external tools when they are sufficient for the task and the result can be checked. Discover and use specialist tools only when they materially improve access, measurement, reconstruction, alignment, scale, repeatability, or verification. Do not require a tool just because MPI is relevant, and do not pretend to inspect media that the runtime cannot expose.
+
+When applied, distinguish observations and measurements from inferences, assumptions, simulations, and generated reconstructions; inspect temporal/spatial sampling and modality alignment; test competing hidden-state explanations and identifiability; and abstain or report underdetermination when the evidence cannot support a unique conclusion. Physical plausibility is not proof of accuracy. Protect privacy and do not use MPI to infer or disclose another person's credentials or bypass access controls.
+
+Use the [MPI profile](references/multimodal-perception-and-inference.md) for its workflow, task families, safeguards, and reporting. Any performance benefit remains an empirical question and requires controlled comparative evaluation. A skill can prompt and record this process but cannot enforce agent compliance or create missing perception/tool capabilities.
 
 ## 5. Orchestrate agents adaptively when useful
 
@@ -186,4 +197,4 @@ A status applies only to its stated scope. Do not imply production readiness, ce
 
 ## Final report
 
-For substantial work, report objective/scope, deliverables, requirement traceability, key decisions, search assurance/provenance, evidence/confidence, causal claim strength, coverage review, investigation dispositions, tools/agents/resources used, material adaptations/deviations and their rationale, verification performed/not performed, validation performed/not performed, independent-review type and limits, recovery/change events, risks/limitations, remaining approvals/actions, and completion status. For multi-agent work, also report the single-agent counterfactual and delegation rationale, topology dimensions, agent/parent accountability, control evidence (DECLARED/VERIFIED/ENFORCED/AUDITED), resource status (PLANNED/OBSERVED/ENFORCED), checkpoint/attempt state, partial side effects, and recovery/handover limitations.
+For substantial work, report objective/scope, deliverables, requirement traceability, key decisions, search assurance/provenance, evidence/confidence, causal claim strength, coverage review, investigation dispositions, tools/agents/resources used, material adaptations/deviations and their rationale, verification performed/not performed, validation performed/not performed, independent-review type and limits, recovery/change events, risks/limitations, remaining approvals/actions, and completion status. When the MPI screen was triggered, also report its disposition and rationale; for MPI-APPLY, include the modalities examined, native/tool capabilities used, observation-versus-inference distinctions, material sampling/alignment limits, identifiability, and verification results. For multi-agent work, also report the single-agent counterfactual and delegation rationale, topology dimensions, agent/parent accountability, control evidence (DECLARED/VERIFIED/ENFORCED/AUDITED), resource status (PLANNED/OBSERVED/ENFORCED), checkpoint/attempt state, partial side effects, and recovery/handover limitations.
