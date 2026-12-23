@@ -4,7 +4,7 @@
 
 AREP agents should use the capabilities that best serve the task, but must distinguish discovering a capability, installing software, registering an integration, receiving permission, and verifying an outcome. These are separate events.
 
-This reference governs the acquisition or activation of software and external capabilities used by any AREP workstream, including MPI. It is not an installation script, product catalogue, package allowlist, security guarantee, or grant of authority. The host environment supplies package managers, network access, tools, authentication, permission controls, and any approval interface. AREP cannot create those capabilities or bypass host controls.
+This reference governs the acquisition or activation of software and external capabilities used by any AREP workstream, including MPI. It is not an installation script, product catalogue, package allowlist, security guarantee, or grant of authority. The host environment supplies package managers, network access, tools, authentication, permission controls, and any approval interface. A compatible agent may use those host capabilities to provision software when permitted and authorised; the skill itself does not install software or bypass host controls.
 
 A candidate may be a library/package, command-line executable, desktop application, plugin/extension, MCP server, agent integration, model/runtime, model weights or other data asset, remote API, or hosted service.
 
@@ -58,7 +58,7 @@ Apply the stricter of user instructions, organisational policy, law, licence ter
 
 A user may authorise a bounded class of low-risk installations in advance—for example, project-local dependencies from specified package registries inside a disposable environment, within a stated cost/resource ceiling and without administrator rights or external data upload.
 
-Record the exact boundary, expiry or task scope, permitted sources/packages if specified, allowed destinations, network/data restrictions, and actions excluded from the authorisation. Do not stretch a narrow authorisation to cover a different package source, global installation, persistent integration, paid service, credentials, or data transfer.
+Record the exact boundary, expiry or task scope, permitted sources/packages if specified, allowed destinations, network/data restrictions, and actions excluded from the authorisation. A direct user instruction to install a named tool in a clearly scoped environment can authorise that specific installation when the planned action stays within the request; it does not authorise unrelated dependencies, elevated/system-wide changes, persistent integrations, paid services, credentials, or external data transfer. State material implementation details and obtain renewed approval when the plan exceeds or materially changes the request. Do not stretch a narrow authorisation to cover a different package source, global installation, persistent integration, paid service, credentials, or data transfer.
 
 A general instruction to research, analyse, build, or use MPI is not by itself permission to install arbitrary software. A tool being open source or hosted on GitHub is not proof of safety or authorisation. Host permission to execute a command is not user approval to make the change; user approval cannot override a host denial.
 
