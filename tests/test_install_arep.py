@@ -19,10 +19,14 @@ class InstallerTests(unittest.TestCase):
         self.source = self.root / "source"
         (self.source / "references").mkdir(parents=True)
         (self.source / "SKILL.md").write_text(
-            "---\nname: adaptive-research-execution\nmetadata:\n  version: \"0.7.0\"\n---\n",
+            "---\nname: adaptive-research-execution\nmetadata:\n  version: \"0.10.0\"\n---\n",
             encoding="utf-8",
         )
         (self.source / "README.md").write_text("AREP test\n", encoding="utf-8")
+        (self.source / "LICENSE").write_text("Apache License\nVersion 2.0\n", encoding="utf-8")
+        (self.source / "NOTICE").write_text("Copyright notice\n", encoding="utf-8")
+        (self.source / "DISCLAIMER.md").write_text("Reliance disclaimer\n", encoding="utf-8")
+        (self.source / "RESPONSIBLE_USE.md").write_text("Responsible-use guidance\n", encoding="utf-8")
         (self.source / "references" / "guide.md").write_text("guide\n", encoding="utf-8")
 
     def tearDown(self):
@@ -32,6 +36,10 @@ class InstallerTests(unittest.TestCase):
         files = [
             self.source / "SKILL.md",
             self.source / "README.md",
+            self.source / "LICENSE",
+            self.source / "NOTICE",
+            self.source / "DISCLAIMER.md",
+            self.source / "RESPONSIBLE_USE.md",
             self.source / "references" / "guide.md",
         ]
         entries = []
@@ -48,7 +56,7 @@ class InstallerTests(unittest.TestCase):
             manifest = {
                 "schema_version": 1,
                 "skill_name": install_arep.SKILL_NAME,
-                "version": "0.7.0",
+                "version": "0.10.0",
                 "files": entries,
             }
             zf.writestr(
@@ -58,20 +66,25 @@ class InstallerTests(unittest.TestCase):
 
     def test_install_from_directory(self):
         destination, version, backup = install_arep.install(self.source, self.root / "skills")
-        self.assertEqual(version, "0.7.0")
+        self.assertEqual(version, "0.10.0")
         self.assertIsNone(backup)
         self.assertTrue((destination / "SKILL.md").is_file())
         self.assertTrue((destination / "references" / "guide.md").is_file())
+        self.assertTrue((destination / "LICENSE").is_file())
+        self.assertTrue((destination / "DISCLAIMER.md").is_file())
+        self.assertTrue((destination / "RESPONSIBLE_USE.md").is_file())
 
     def test_install_verified_bundle(self):
         archive = self.root / "arep.zip"
         self.make_bundle(archive)
         destination, version, _ = install_arep.install(archive, self.root / "skills")
-        self.assertEqual(version, "0.7.0")
+        self.assertEqual(version, "0.10.0")
         self.assertEqual(
             (destination / "README.md").read_text(encoding="utf-8"),
             "AREP test\n",
         )
+        self.assertTrue((destination / "LICENSE").is_file())
+        self.assertTrue((destination / "DISCLAIMER.md").is_file())
 
     def test_checksum_mismatch_is_rejected(self):
         archive = self.root / "arep.zip"
@@ -87,6 +100,11 @@ class InstallerTests(unittest.TestCase):
                 changed.writestr(info.filename, data)
         with self.assertRaisesRegex(install_arep.InstallError, "Checksum/size verification failed"):
             install_arep.install(tampered, self.root / "skills")
+
+    def test_missing_required_legal_notice_is_rejected(self):
+        (self.source / "DISCLAIMER.md").unlink()
+        with self.assertRaisesRegex(install_arep.InstallError, "missing a required legal/safety notice"):
+            install_arep.install(self.source, self.root / "skills")
 
     def test_zip_slip_is_rejected(self):
         archive = self.root / "unsafe.zip"

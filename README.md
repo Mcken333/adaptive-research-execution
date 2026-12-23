@@ -60,6 +60,12 @@ The default destination is ~/.agents/skills/adaptive-research-execution. Use --t
 
 ## Repository structure
 
+    LICENSE
+    NOTICE
+    DISCLAIMER.md
+    RESPONSIBLE_USE.md
+    SECURITY.md
+    CONTRIBUTING.md
     SKILL.md
     references/
       operating-modes.md
@@ -118,9 +124,17 @@ The default destination is ~/.agents/skills/adaptive-research-execution. Use --t
 
 A polished output may fail any of these.
 
+## Licence, safety, and responsibility
+
+AREP is licensed under the [Apache License, Version 2.0](LICENSE). The licence permits use, modification, and redistribution subject to its terms, including preservation of required notices. The repository also includes a [NOTICE](NOTICE), [disclaimer and reliance boundaries](DISCLAIMER.md), [responsible-use guidance](RESPONSIBLE_USE.md), [security reporting policy](SECURITY.md), and [contribution guidance](CONTRIBUTING.md).
+
+Apache 2.0 includes warranty and liability provisions in Sections 7 and 8, subject to applicable law. No open-source licence or disclaimer guarantees that a maintainer can never be sued or held responsible. Mandatory local law and the facts of a particular incident may affect whether a limitation is enforceable. The responsible-use document is safety guidance, not an additional field-of-use restriction on the Apache licence; this distinction preserves the project's open-source licensing approach.
+
+The licence does not grant permission to access third-party systems, accounts, private data, or property, and it does not endorse unlawful or intentionally harmful conduct. AREP is not a runtime enforcement layer. Deployers remain responsible for permissions, safeguards, independent verification, qualified review, and actions taken with outputs. Read the linked notices before using or redistributing the project.
+
 ## Validation and current status
 
-**AREP v0.9.0 — Research Assurance, Open-Ended MPI, and Governed Tool Provisioning.** This version refines MPI applicability and task description, connects specialist-tool selection to an explicit installation/approval policy, and distinguishes packages, executables, applications, persistent integrations and hosted services. These are process controls, not runtime enforcement or proof of improved model performance.
+**AREP v0.10.0 — Research Assurance, Open-Ended MPI, Governed Tool Provisioning, and Safety/Reliance Boundaries.** This version refines MPI applicability and task description, connects specialist-tool selection to an explicit installation/approval policy, and distinguishes packages, executables, applications, persistent integrations and hosted services. These are process controls, not runtime enforcement or proof of improved model performance.
 
 CI checks Agent Skills format, repository structure/local Markdown links, and validates the delegation example against its Draft 2020-12 JSON Schema. These checks do not validate AREP methodology or outcomes. The Agent Skills reference CLI is a demonstration validator; CI pins its module version rather than using a moving latest version.
 
@@ -140,4 +154,5 @@ Empirical validation of AREP's effects on model performance, research quality, c
 - Tools only validate within their actual scope, inputs, assumptions, and environment.
 - Simulation is not physical testing; a concept is not manufacturing validation or certification.
 - Autonomous progression is not blanket permission for irreversible or external actions.
-- No open-source license has been selected. Treat the repository as all rights reserved until a license is added.
+- A written safety policy cannot technically enforce an agent's permissions or prevent all misuse; enforcement depends on the host and deployment.
+- Apache 2.0 and the accompanying notices do not override non-waivable legal duties or guarantee immunity from claims. Obtain jurisdiction-specific legal advice before commercial distribution or paid services.

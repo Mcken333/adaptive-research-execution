@@ -2,6 +2,10 @@
 
 AREP is an Agent Skill, not a standalone runtime. Installing it places the skill files where a compatible agent client can discover them; the client still supplies tools, permissions, authentication, and agent orchestration capabilities.
 
+## Licence and safety notices
+
+The installed skill package includes the Apache License 2.0 and the project's NOTICE, disclaimer, and responsible-use guidance. Keep these files with redistributed copies of the skill. The installer only copies and verifies files; it does not certify the safety, correctness, or legal suitability of any agent deployment. Read [DISCLAIMER.md](../DISCLAIMER.md) and [RESPONSIBLE_USE.md](../RESPONSIBLE_USE.md) before high-consequence use.
+
 ## Option 1 — Install from a GitHub checkout or downloaded source ZIP
 
 1. Download the repository ZIP from GitHub, or clone the repository.
@@ -30,7 +34,7 @@ From the repository root:
 
 ```bash
 python3 scripts/package_arep.py
-python3 install_arep.py --source dist/adaptive-research-execution-v0.9.0.zip
+python3 install_arep.py --source dist/adaptive-research-execution-v0.10.0.zip
 ```
 
 The installer validates the archive layout, manifest inventory, file sizes, and SHA-256 checksums before installing. Substitute the actual versioned ZIP filename if the version changes. You can build to a custom path with `--output`.
