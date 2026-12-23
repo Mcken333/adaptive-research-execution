@@ -95,7 +95,7 @@ The five-stage research cycle is embedded in the execution lifecycle. It is not 
 
 | Execution stage | Required work | Deep-research phase |
 |---|---|---|
-| 1. Discovery and requirements | Define the real problem, stakeholders, context, requirements, and success criteria. | Research 1 — Discovery and research mapping |
+| 1. Discovery and requirements | Define the real problem, stakeholders, context, requirements, success criteria, and screen MPI applicability when media or spatiotemporal evidence may be material. | Research 1 — Discovery and research mapping |
 | 2. Planning and decomposition | Plan workstreams, investigations, tools, resources, delegation, and traceability. | Converts discovery into an executable plan |
 | 3. Investigation and knowledge acquisition | Acquire and evaluate evidence; compare explanations and investigate uncertainty. | Research 2 — Investigation |
 | 4. Execution and solution development | Actually create the design, software, system, plan, or artifact. | Apply findings; research new decision-critical questions |
