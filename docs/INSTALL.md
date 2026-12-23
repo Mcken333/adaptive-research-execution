@@ -47,7 +47,7 @@ The previous installation is moved to a timestamped backup beside the replacemen
 
 ## Requirements and troubleshooting
 
-- Python 3.9 or newer; no third-party Python packages are required.
+- Python 3.10 or newer; no third-party Python packages are required.
 - The source must contain a valid root `SKILL.md` whose skill name is `adaptive-research-execution`.
 - A verified AREP bundle must be built by `scripts/package_arep.py`; arbitrary ZIP files are rejected.
 - If the client does not discover the skill, confirm that the chosen target is the client's supported skills directory, that the installed folder contains `SKILL.md` at its root, and restart/refresh the client.
