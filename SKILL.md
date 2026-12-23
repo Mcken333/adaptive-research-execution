@@ -1,10 +1,10 @@
 ---
 name: adaptive-research-execution
-description: Use for complex research, multidisciplinary problem-solving, product/system design, software or business-system development, technical planning, and verified delivery. Integrates deep research, search provenance, causal reasoning, independent review, runtime tool discovery, resource control, agent orchestration, traceability, validation, and recovery.
+description: Use for complex research, multidisciplinary problem-solving, product/system design, software or business-system development, technical planning, multimodal evidence analysis, and verified delivery. Integrates deep research, search provenance, causal reasoning, optional multimodal inference, independent review, runtime tool discovery, resource control, agent orchestration, traceability, validation, and recovery.
 compatibility: A skills-compatible agent. Optional tools and specialist agents are supplied by the host; use only capabilities actually exposed and authorised.
 metadata:
-  version: "0.7.0"
-  status: "research-assurance-and-epistemic-controls"
+  version: "0.8.0"
+  status: "research-assurance-epistemic-controls-and-optional-multimodal-inference"
 ---
 
 # AREP — Adaptive Research and Execution Protocol
@@ -29,6 +29,7 @@ It combines:
 - **Recovery and rollback** to manage failure safely.
 - **Capability-adaptive execution** that scaffolds where needed without imposing an artificial reasoning ceiling.
 - **Architectural integrity and controlled evolution** so criticism leads to investigation, not automatic abandonment.
+- An optional **Multimodal Perception and Inference (MPI) profile** for material image, audio, video, motion, spatial, and hidden-state evidence problems.
 
 Evaluate separately:
 1. **Reasoning quality:** are claims, inferences, calculations, and decisions defensible?
@@ -113,6 +114,16 @@ Review relevant disciplines, hidden variables, constraints, alternative framewor
 
 Read [references/deep-reasoning-coverage.md](references/deep-reasoning-coverage.md).
 
+## Optional profile: Multimodal Perception and Inference (MPI)
+
+When a task's evidence or intended conclusion materially depends on images, audio, video, motion, gestures, spatial relationships, temporal sequences, sensor streams, reconstruction, or hidden-state inference, perform the brief MPI applicability screen during Stage 1. Record MPI-APPLY, MPI-LIGHT, MPI-NOT-APPLICABLE, or MPI-BLOCKED with a reason. Revisit the decision if the task or evidence changes. The screen is required when triggered; the full profile is optional and proportionate.
+
+MPI is a cross-cutting evidence method, **not a ninth stage** and not a new capability. Use native multimodal perception and reasoning without external tools when they are sufficient for the task and the result can be checked. Discover and use specialist tools only when they materially improve access, measurement, reconstruction, alignment, scale, repeatability, or verification. Do not require a tool just because MPI is relevant, and do not pretend to inspect media that the runtime cannot expose.
+
+When applied, distinguish observations and measurements from inferences, assumptions, simulations, and generated reconstructions; inspect temporal/spatial sampling and modality alignment; test competing hidden-state explanations and identifiability; and abstain or report underdetermination when the evidence cannot support a unique conclusion. Physical plausibility is not proof of accuracy. Protect privacy and do not use MPI to infer or disclose another person's credentials or bypass access controls.
+
+Use the [MPI profile](references/multimodal-perception-and-inference.md) for its workflow, task families, safeguards, and reporting. Any performance benefit remains an empirical question; see the [proposed MPI evaluation protocol](evaluations/mpi-profile-evaluation.md). A skill can prompt and record this process but cannot enforce agent compliance or create missing perception/tool capabilities.
+
 ## 5. Orchestrate agents adaptively when useful
 
 Treat single-agent execution as the default counterfactual, not a universal answer. Before delegation, identify the specific bottleneck or assurance need, expected marginal benefit, and coordination, integration, resource, security, and recovery costs. Prefer one bounded pilot when benefit is uncertain. Choose the smallest effective arrangement and reassess as evidence changes.
@@ -186,4 +197,4 @@ A status applies only to its stated scope. Do not imply production readiness, ce
 
 ## Final report
 
-For substantial work, report objective/scope, deliverables, requirement traceability, key decisions, search assurance/provenance, evidence/confidence, causal claim strength, coverage review, investigation dispositions, tools/agents/resources used, material adaptations/deviations and their rationale, verification performed/not performed, validation performed/not performed, independent-review type and limits, recovery/change events, risks/limitations, remaining approvals/actions, and completion status. For multi-agent work, also report the single-agent counterfactual and delegation rationale, topology dimensions, agent/parent accountability, control evidence (DECLARED/VERIFIED/ENFORCED/AUDITED), resource status (PLANNED/OBSERVED/ENFORCED), checkpoint/attempt state, partial side effects, and recovery/handover limitations.
+For substantial work, report objective/scope, deliverables, requirement traceability, key decisions, search assurance/provenance, evidence/confidence, causal claim strength, coverage review, investigation dispositions, tools/agents/resources used, material adaptations/deviations and their rationale, verification performed/not performed, validation performed/not performed, independent-review type and limits, recovery/change events, risks/limitations, remaining approvals/actions, and completion status. When the MPI screen was triggered, also report its disposition and rationale; for MPI-APPLY, include the modalities examined, native/tool capabilities used, observation-versus-inference distinctions, material sampling/alignment limits, identifiability, and verification results. For multi-agent work, also report the single-agent counterfactual and delegation rationale, topology dimensions, agent/parent accountability, control evidence (DECLARED/VERIFIED/ENFORCED/AUDITED), resource status (PLANNED/OBSERVED/ENFORCED), checkpoint/attempt state, partial side effects, and recovery/handover limitations.
