@@ -35,7 +35,7 @@ Discover tools progressively: understand the current workstream, identify needed
 
 ## Optional multimodal profile
 
-When media, motion, timing, spatial relationships, or hidden-state inference materially affect the answer, agents screen MPI applicability during discovery. The full MPI workflow is optional and task-proportionate: a capable model may use its native multimodal perception without external tools when that is sufficient; specialist tools are selected only when they materially improve measurement, reconstruction, alignment, or verification. See the [MPI profile](references/multimodal-perception-and-inference.md) and its [proposed evaluation protocol](evaluations/mpi-profile-evaluation.md). The profile does not create perceptual capability, and its incremental benefit has not yet been empirically established.
+When media, motion, timing, spatial relationships, or hidden-state inference materially affect the answer, agents screen MPI applicability during discovery. The full MPI workflow is optional and task-proportionate: a capable model may use its native multimodal perception without external tools when that is sufficient; specialist tools are selected only when they materially improve measurement, reconstruction, alignment, or verification. See the [MPI profile](references/multimodal-perception-and-inference.md). A proposed comparative evaluation protocol is maintained separately in the repository's evaluations/ directory and is not included in the installed runtime bundle. The profile does not create perceptual capability, and its incremental benefit has not yet been empirically established.
 
 ## Proportional documentation
 
