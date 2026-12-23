@@ -3,8 +3,8 @@ name: adaptive-research-execution
 description: Use for complex research, multidisciplinary problem-solving, product/system design, software or business-system development, technical planning, multimodal evidence analysis, and verified delivery. Integrates deep research, search provenance, causal reasoning, optional MPI, governed tool provisioning, independent review, runtime tool discovery, resource control, agent orchestration, traceability, validation, and recovery.
 compatibility: A skills-compatible agent. Optional tools and specialist agents are supplied by the host; use only capabilities actually exposed and authorised.
 metadata:
-  version: "0.9.0"
-  status: "research-assurance-open-ended-mpi-and-governed-tool-provisioning"
+  version: "0.10.0"
+  status: "research-assurance-open-ended-mpi-governed-tool-provisioning-and-safety-reliance"
 ---
 
 # AREP — Adaptive Research and Execution Protocol
@@ -52,6 +52,19 @@ AREP standardises quality obligations, not a fixed ceiling on reasoning or a rig
 The eight-stage lifecycle and five research phases define responsibilities and coverage, not a one-way procedural ceiling. Expand, revisit, combine, or reorder stages when the task warrants it; explain any material omission or deviation.
 
 Read [references/capability-adaptation-and-architecture-evolution.md](references/capability-adaptation-and-architecture-evolution.md).
+
+## Safety, reliance, and authority boundaries
+
+AREP is a written methodology and agent skill, not a safety certification, professional service, runtime sandbox, permission system, or enforcement layer. Its presence does not prove that a model, agent, tool, conclusion, design, or action is correct or safe. A prompt or instruction cannot create legal authority or enforce a boundary the host does not technically control.
+
+- Assess foreseeable harm to users, third parties, property, systems, data, and the environment when defining requirements and risks.
+- Match verification and validation to the consequence of error. For consequential work, require independent evidence and checks; do not treat agent agreement, confidence, citations, simulations, or a passing process checklist as proof of safety.
+- Do not use AREP outputs as the sole basis for safety-critical, regulated, or high-impact decisions. Obtain qualified professional review, applicable approvals, standards compliance, and realistic testing.
+- Before external, irreversible, financial, production, or physical-world actions, verify authority and permissions, use least privilege and an appropriate test environment, preserve recovery options, and obtain the required human approval.
+- Do not use or adapt AREP to facilitate unlawful access, credential theft, fraud, coercion, non-consensual surveillance, privacy invasion, sabotage, or deliberate harm. Tool availability or a user's request does not itself establish permission to access a system, account, person, or dataset.
+- When a required safety boundary cannot be enforced by the host, narrow the available tools/data, use a human-mediated or read-only path, or stop the consequential action and report the limitation.
+
+Read [DISCLAIMER.md](DISCLAIMER.md) for reliance and warranty/liability context and [RESPONSIBLE_USE.md](RESPONSIBLE_USE.md) for safety guidance. These notices do not replace applicable law or the Apache License 2.0. AREP's written guidance is not runtime enforcement.
 
 ## 1. Select the interaction mode
 
