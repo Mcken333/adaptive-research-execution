@@ -15,6 +15,7 @@ AREP combines:
 - **Proportional records and canonical ownership** to preserve useful evidence without unnecessary administration.
 - **Adaptive multi-agent orchestration** with explicit runtime limits and authority boundaries.
 - **Recovery and rollback**, capability-adaptive execution, and controlled architecture evolution.
+- An optional **Multimodal Perception and Inference (MPI) profile** for image/audio/video, motion, spatial, temporal, and hidden-state evidence problems; tools are used only when they add material value.
 
 AREP standardises quality obligations, not a fixed reasoning ceiling or rigid route through every task. Guided, Autonomous, and Hybrid modes control progression and approvals, not whether deep research occurs.
 
@@ -31,6 +32,10 @@ Choose the review form to match the assurance question: blind framing, adversari
 ## Tool discovery
 
 Discover tools progressively: understand the current workstream, identify needed capabilities, inspect relevant tool descriptions/schemas and permissions, then expand discovery when a new need emerges. A skill does not install tools, authenticate accounts, or grant permissions; the host/client supplies capabilities. See [tool discovery](references/tool-discovery-and-use.md).
+
+## Optional multimodal profile
+
+When media, motion, timing, spatial relationships, or hidden-state inference materially affect the answer, agents screen MPI applicability during discovery. The full MPI workflow is optional and task-proportionate: a capable model may use its native multimodal perception without external tools when that is sufficient; specialist tools are selected only when they materially improve measurement, reconstruction, alignment, or verification. See the [MPI profile](references/multimodal-perception-and-inference.md) and its [proposed evaluation protocol](evaluations/mpi-profile-evaluation.md). The profile does not create perceptual capability, and its incremental benefit has not yet been empirically established.
 
 ## Proportional documentation
 
@@ -79,6 +84,7 @@ The default destination is ~/.agents/skills/adaptive-research-execution. Use --t
       red-team-and-correction.md
       escalation-and-human-approval.md
       project-continuity.md
+      multimodal-perception-and-inference.md
     prompts/
       five-stage-deep-research.md
     templates/
@@ -112,7 +118,7 @@ A polished output may fail any of these.
 
 ## Validation and current status
 
-**AREP v0.7.0 — Research Assurance and Epistemic Controls.** This version adds proportionate research assurance and search provenance, explicit causal-claim discipline, three independent-review forms, investigation dispositions/evidence-sufficiency gates, clearer validation evidence, proportional documentation/canonical ownership, progressive tool discovery, and clearer stage 5 versus stage 8 responsibilities. It retains the v0.6 orchestration runtime-governance work.
+**AREP v0.8.0 — Research Assurance, Epistemic Controls, and Optional Multimodal Inference.** This version retains the v0.7 assurance controls and adds an optional MPI profile, a triggered applicability screen, tool-optional execution guidance, hidden-state identifiability controls, multimodal evidence reporting, and a proposed comparative evaluation protocol. The profile is a process aid; it is not empirically proven to improve model performance.
 
 CI checks Agent Skills format, repository structure/local Markdown links, and validates the delegation example against its Draft 2020-12 JSON Schema. These checks do not validate AREP methodology or outcomes. The Agent Skills reference CLI is a demonstration validator; CI pins its module version rather than using a moving latest version.
 
