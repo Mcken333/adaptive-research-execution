@@ -1,6 +1,6 @@
 # Disclaimer and Reliance Boundaries
 
-Copyright 2026 Mcken333.
+Copyright 2026 Mcken.
 
 This document supplements the Apache License, Version 2.0. It is explanatory project information, not a separate licence, warranty, service agreement, or promise of support. If anything here conflicts with the LICENSE, the LICENSE governs the permissions granted for the Work. Nothing in this document is intended to exclude, restrict, or waive a right, liability, remedy, or protection that applicable law does not permit to be excluded, restricted, or waived.
 
