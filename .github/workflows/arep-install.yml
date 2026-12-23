@@ -1,0 +1,53 @@
+name: AREP installer and bundle validation
+
+on:
+  push:
+    paths:
+      - "SKILL.md"
+      - "README.md"
+      - "install_arep.py"
+      - "scripts/package_arep.py"
+      - "tests/test_install_arep.py"
+      - "references/**"
+      - "prompts/**"
+      - "templates/**"
+      - "schemas/**"
+      - "examples/**"
+      - ".github/workflows/arep-install.yml"
+  pull_request:
+    paths:
+      - "SKILL.md"
+      - "README.md"
+      - "install_arep.py"
+      - "scripts/package_arep.py"
+      - "tests/test_install_arep.py"
+      - "references/**"
+      - "prompts/**"
+      - "templates/**"
+      - "schemas/**"
+      - "examples/**"
+      - ".github/workflows/arep-install.yml"
+  workflow_dispatch:
+
+jobs:
+  installer:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Run installer regression tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Build verified AREP bundle
+        run: python scripts/package_arep.py --output "$RUNNER_TEMP/arep-bundle.zip"
+
+      - name: Install verified bundle into a clean temporary target
+        run: |
+          python install_arep.py --source "$RUNNER_TEMP/arep-bundle.zip" --target "$RUNNER_TEMP/arep-skills"
+          test -f "$RUNNER_TEMP/arep-skills/adaptive-research-execution/SKILL.md"
