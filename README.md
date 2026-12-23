@@ -106,6 +106,7 @@ The default destination is ~/.agents/skills/adaptive-research-execution. Use --t
     schemas/
     scripts/
     evaluations/
+      mpi-profile-evaluation.md
     .github/workflows/
 
 ## Quality dimensions
