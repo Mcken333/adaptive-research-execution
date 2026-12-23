@@ -40,6 +40,7 @@ These prompts are written with Guided Research Go checkpoints by default. When A
 - If tools are unavailable, disclose that; do not pretend research occurred.
 - Do not expose private hidden chain-of-thought; provide rationale summaries, evidence, assumptions, calculations, and uncertainty.
 - Search for material omissions; do not claim exhaustive coverage.
+- When images, audio, video, motion, gesture, spatial/temporal sequences, or sensor streams could materially support a claim, perform the MPI applicability screen during discovery. The screen is required when triggered; full MPI application and external tools remain optional and proportionate. A capable agent may use native perception without separate tools when sufficient; never pretend to inspect inaccessible media.
 - Report complete, incomplete, unresolved, and blocked work.
 
 ---
@@ -68,6 +69,9 @@ Choose Exploratory, Structured, or Systematic assurance and explain why it fits 
 ### Discovery coverage audit
 Search for adjacent disciplines, stakeholders, hidden variables, incentives, boundary conditions, second-order effects, and unexplored directions. Rank by materiality. Identify retrieval routes/databases, likely query patterns, date/jurisdiction filters, expected source types, inclusion/exclusion considerations, and known access/indexing limits at the level required by the selected assurance profile.
 
+### MPI applicability screen
+When supplied or expected evidence includes images, audio, video, motion, gestures, spatial relationships, temporal sequences, or sensor streams—or when the question requires reconstruction, tracking, audiovisual alignment, or hidden-state inference—record one disposition: MPI-APPLY, MPI-LIGHT, MPI-NOT-APPLICABLE, or MPI-BLOCKED. State why. Use the [MPI profile](../references/multimodal-perception-and-inference.md) when its method is materially useful. Do not invoke the full profile for a trivial media task. External tools are not mandatory: use native perception when it is available and sufficient; select specialist tools only when they add material value.
+
 ### Deliverable and gate
 Present refined question/scope, definitions/assumptions, knowledge map, established/disputed/unknown areas, multidisciplinary coverage, hidden-variable/framework map, numbered investigations/batches, source strategy, risk/uncertainty, and recommended sequence.
 
@@ -93,7 +97,9 @@ For each investigation:
 9. State evidence supporting/weakening each explanation.
 10. Assign confidence to material claims.
 
-Search beyond the initial plan for contradictions, replications/non-replications, original records, standards, technical documentation, recent material developments, adjacent disciplines, and omitted directions. Add only items that could materially change the result. Maintain a search log proportionate to the assurance profile: record source location, exact query or faithful pattern, retrieval date, filters, result counts when available, screening/inclusion/exclusion reasons, duplicate handling, supplementary search routes, and access failures. Do not invent counts or imply exhaustive retrieval.
+Search beyond the initial plan for contradictions, replications/non-replications, original records, standards, technical documentation, recent material developments, adjacent disciplines, and omitted directions. Add only items that could materially change the result.
+
+If MPI was triggered, apply only the relevant parts of its workflow: separate observations/measurements from inference and assumptions; preserve temporal order and spatial context; inspect sampling, occlusion, camera/viewpoint effects, timestamp alignment, and modality dependence as relevant; formulate competing hidden-state explanations; test identifiability; and report when the evidence is underdetermined. Use native model capabilities without external tools when sufficient. Use specialist tools only where they materially improve evidence access, measurement, reconstruction, alignment, repeatability, or verification. Do not claim to have inspected inaccessible media. Maintain a search log proportionate to the assurance profile: record source location, exact query or faithful pattern, retrieval date, filters, result counts when available, screening/inclusion/exclusion reasons, duplicate handling, supplementary search routes, and access failures. Do not invent counts or imply exhaustive retrieval.
 
 For causal claims, state the counterfactual and identification strategy (or explain why causal identification is unavailable). Test confounding, reverse causality, selection, measurement, and concurrent changes. A mechanism narrative or correlation is not sufficient to establish causal effect.
 
@@ -179,7 +185,8 @@ Final report:
 7. Implications/opportunities and decisions the research can/cannot support.
 8. Recommendations: immediate, later, further investigation, with rationale/dependencies/confidence/risk.
 9. Limitations/unknowns: evidence/tool/method limits, contradictions, unverified assumptions, omitted areas, unestablished claims.
-10. Final quality check: answer original question; support claims; calibrate confidence; disposition findings; disclose gaps; tie recommendations to evidence; distinguish completed from proposed work.
+10. Multimodal evidence (when triggered): MPI disposition; modalities and portions actually inspected; native/tool methods used; observations versus measurements/inferences/reconstructions; sampling/alignment limits; hidden-state identifiability; and verification/abstention results.
+11. Final quality check: answer original question; support claims; calibrate confidence; disposition findings; disclose gaps; tie recommendations to evidence; distinguish completed from proposed work.
 
 End with a final completion report: PASSED/PARTIALLY PASSED/BLOCKED/FAILED, exact scope, established findings, unresolved issues, decisions supported/not supported, and highest-value next action. Never claim exhaustive coverage.
 
@@ -198,6 +205,9 @@ Inspect tools actually exposed by the host, including relevant native tools, MCP
 
 ## Specialist contributions
 Delegate only bounded work when the host exposes specialist agents and coordination value justifies the cost. Use explicit contracts for objective, context, scope, inputs, permitted actions, output, acceptance criteria, evidence, dependencies, and handoff. The primary agent remains responsible for integration. Different sessions of the same model are not automatically independent.
+
+## Multimodal evidence and inference (MPI) screen
+When the task materially involves image, audio, video, motion, gesture, spatial/temporal, or sensor evidence—or reconstruction, tracking, cross-modal alignment, or hidden-state inference—screen MPI applicability and record MPI-APPLY, MPI-LIGHT, MPI-NOT-APPLICABLE, or MPI-BLOCKED with a reason. This applicability screen is required when triggered; full MPI application is optional and proportionate. Native multimodal capabilities can be sufficient without separate tools. Use tools only where they add material value. Apply the MPI reference when selected, and report observations, measurements, inference, assumptions, generated reconstruction, uncertainty, and identifiability distinctly.
 
 ## Traceability
 Give material requirements stable IDs and trace them from user need through research/evidence, decisions, design, implementation, tests, validation, and delivery. Assess downstream impact of material changes and identify checks invalidated by those changes.
