@@ -1,6 +1,6 @@
 # Proposed MPI Profile Evaluation Protocol
 
-**Status:** Proposed evaluation plan only. No empirical result is claimed by this document.
+**Status:** Proposed evaluation plan only. No empirical result is claimed by this document. The task families below are evaluation strata, not a complete definition of MPI; extend the benchmark where relevant task forms are not represented.
 
 ## Objective
 
