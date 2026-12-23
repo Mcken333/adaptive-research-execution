@@ -75,11 +75,18 @@ class InstallerTests(unittest.TestCase):
 
     def test_checksum_mismatch_is_rejected(self):
         archive = self.root / "arep.zip"
+        tampered = self.root / "tampered.zip"
         self.make_bundle(archive)
-        with zipfile.ZipFile(archive, "a") as zf:
-            zf.writestr(f"{install_arep.SKILL_NAME}/README.md", "tampered\n")
-        with self.assertRaises(install_arep.InstallError):
-            install_arep.install(archive, self.root / "skills")
+        with zipfile.ZipFile(archive, "r") as original, zipfile.ZipFile(
+            tampered, "w", compression=zipfile.ZIP_DEFLATED
+        ) as changed:
+            for info in original.infolist():
+                data = original.read(info.filename)
+                if info.filename == f"{install_arep.SKILL_NAME}/README.md":
+                    data = b"tampered\n"
+                changed.writestr(info.filename, data)
+        with self.assertRaisesRegex(install_arep.InstallError, "Checksum/size verification failed"):
+            install_arep.install(tampered, self.root / "skills")
 
     def test_zip_slip_is_rejected(self):
         archive = self.root / "unsafe.zip"
