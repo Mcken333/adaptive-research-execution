@@ -1,0 +1,157 @@
+{
+  "contract_version": "1.0",
+  "task_id": "AREP-DEMO-001",
+  "assignment_id": "AREP-DEMO-001-A02",
+  "parent_assignment_id": "AREP-DEMO-001-A01",
+  "execution_id": "AREP-DEMO-001-A02-ATTEMPT-01",
+  "root_coordinator_id": "agent-root-01",
+  "parent_coordinator_id": "agent-root-01",
+  "assigned_agent": {
+    "agent_id": "agent-research-02",
+    "role": "Independent source and evidence reviewer",
+    "model_or_provider": null,
+    "capability_fit": "Can inspect primary-source evidence and produce a bounded source-quality review",
+    "runtime_capabilities_status": "partially_verified",
+    "available_tools": [
+      "authorised browser search",
+      "read-only document access"
+    ],
+    "limitations": [
+      "No repository write access",
+      "No external communication authority"
+    ],
+    "identity_evidence_status": "host_assigned_unverified",
+    "identity_evidence_reference": null
+  },
+  "topology_position": "direct_child",
+  "status": "PLANNED",
+  "objective": "Check the provenance, dates, methods and applicability of the sources used for one defined research claim.",
+  "delegation_rationale": "Source review is separable from the lead agent's synthesis and provides a distinct evidence-checking pass.",
+  "scope": {
+    "included": [
+      "Inspect the listed sources",
+      "Check dates and methodology",
+      "Identify material contradictions and limitations"
+    ],
+    "excluded": [
+      "Do not rewrite the final report",
+      "Do not contact source owners",
+      "Do not change project files"
+    ],
+    "requirements": [
+      "R-004"
+    ],
+    "dependencies": [
+      "The lead agent supplies the claim and source list before assignment starts."
+    ]
+  },
+  "inputs": [
+    {
+      "reference": "project-state://AREP-DEMO-001/source-register",
+      "version_or_hash": "v1",
+      "description": "Approved source list and research claim",
+      "sensitivity": "internal"
+    }
+  ],
+  "expected_outputs": [
+    "Source review table with provenance, method, applicability, limitations and unresolved contradictions."
+  ],
+  "acceptance_criteria": [
+    {
+      "criterion_id": "AC-01",
+      "description": "Every supplied source has been checked for identity, date and scope.",
+      "pass_condition": "Each source has an explicit result or a documented access blocker.",
+      "required_evidence": [
+        "Source URL or identifier",
+        "Publication date",
+        "Method/scope notes"
+      ]
+    }
+  ],
+  "permissions": {
+    "access_mode": "read_only",
+    "resource_scopes": [
+      {
+        "resource": "Approved source register and public web sources",
+        "operations": [
+          "read"
+        ],
+        "scope_description": "Read only; no project repository or external account mutation."
+      }
+    ],
+    "prohibited_actions": [
+      "Write repository files",
+      "Send messages",
+      "Create new agents",
+      "Make purchases or submit forms"
+    ],
+    "external_actions_require_approval": true,
+    "control_evidence": {
+      "declared": true,
+      "verified": false,
+      "enforced": false,
+      "audited": false,
+      "enforcement_point": null,
+      "evidence_notes": "Contract declares read-only scope. Runtime enforcement has not been inspected; do not describe this as enforced."
+    }
+  },
+  "subdelegation": {
+    "allowed": false,
+    "max_depth": 0,
+    "max_children": 0,
+    "child_scope_rule": "no_subdelegation",
+    "resource_ceiling": null
+  },
+  "budget": {
+    "planned": {
+      "time_seconds": 1800,
+      "tokens": null,
+      "tool_calls": 20,
+      "cost_amount": null,
+      "cost_currency": null,
+      "max_concurrency": 1
+    },
+    "observed": {
+      "measurement_status": "unknown",
+      "time_seconds": null,
+      "tokens": null,
+      "tool_calls": null,
+      "cost_amount": null,
+      "cost_currency": null,
+      "source": null
+    },
+    "enforced": {
+      "enforcement_status": "unknown",
+      "mechanism": null,
+      "evidence": null
+    }
+  },
+  "state": {
+    "state_version": 1,
+    "created_at": "2026-12-22T00:00:00Z",
+    "updated_at": "2026-12-22T00:00:00Z",
+    "checkpoint_reference": null,
+    "lease_or_epoch": null
+  },
+  "idempotency": {
+    "external_mutation": false,
+    "idempotency_key": null,
+    "delivery_semantics": "not_applicable",
+    "deduplication_or_reconciliation": null
+  },
+  "handoff": {
+    "expected_format": "Markdown source review table",
+    "evidence_and_provenance": [
+      "Source URL or identifier",
+      "Access date",
+      "Publication date"
+    ],
+    "limitations_and_conflicts": [
+      "List inaccessible sources and unresolved provenance questions"
+    ],
+    "parent_review_required": true,
+    "child_assignment_ids": [],
+    "artifact_references": []
+  },
+  "approval_records": []
+}

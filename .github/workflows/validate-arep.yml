@@ -1,0 +1,39 @@
+name: Validate AREP skill
+
+on:
+  push:
+    branches:
+      - main
+      - "feat/**"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Go for skills-ref
+        uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version: "1.26.x"
+          check-latest: false
+
+      - name: Install Agent Skills reference validator
+        run: go install github.com/skills-repos/agentskills/skills-ref/cmd/skills-ref@v0.0.1
+
+      - name: Validate Agent Skills format
+        run: skills-ref validate "$GITHUB_WORKSPACE"
+
+      - name: Install JSON Schema validator
+        run: python3 -m pip install --disable-pip-version-check jsonschema==4.24.0
+
+      - name: Validate AREP repository structure, links, and delegation schema
+        run: python3 scripts/validate_arep.py
