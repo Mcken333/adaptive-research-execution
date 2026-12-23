@@ -26,7 +26,7 @@ For causal claims, define the counterfactual, confounders, identification assump
 
 ## Independent review
 
-Choose the review form to match the assurance question: blind framing, adversarial conclusion, and/or independent verification. State what was seen and independently examined; agent count or agreement does not establish independence. See [the independent review protocol](references/independent-review-protocol.md) and [review record](templates/independent-review-record.md).
+Choose the review form to match the assurance question: blind framing, adversarial review, and/or independent verification. State what was seen and independently examined; agent count or agreement does not establish independence. See [the independent review protocol](references/independent-review-protocol.md) and [review record](templates/independent-review-record.md).
 
 ## Tool discovery
 
@@ -45,56 +45,62 @@ Use Lightweight, Standard, Deep, or Critical records, with canonical ownership f
 
 The full copy-ready prompts remain in [five-stage-deep-research.md](prompts/five-stage-deep-research.md). Go pauses apply in Guided mode only.
 
+## Installation
+
+AREP can be installed directly from a repository checkout or as a checksum-verified ZIP bundle. From the repository root, run:
+
+    python3 install_arep.py
+
+The default destination is ~/.agents/skills/adaptive-research-execution. Use --target to select the parent directory required by another compatible client, and --force only when intentionally updating an existing copy (the old copy is backed up). For a verified ZIP build and client-specific notes, see [docs/INSTALL.md](docs/INSTALL.md).
+
 ## Repository structure
 
-```text
-SKILL.md
-references/
-  operating-modes.md
-  eight-stage-methodology.md
-  deep-reasoning-coverage.md
-  evidence-and-confidence.md
-  research-assurance-and-provenance.md
-  causal-reasoning.md
-  independent-review-protocol.md
-  investigation-closure-and-evidence-sufficiency.md
-  proportional-records-and-canonical-ownership.md
-  verification-framework.md
-  validation-framework.md
-  tool-discovery-and-use.md
-  resource-and-stopping-policy.md
-  capability-adaptation-and-architecture-evolution.md
-  adaptive-multi-agent-orchestration.md
-  orchestration-decision-and-runtime-governance.md
-  agent-orchestration.md
-  traceability-and-change-control.md
-  recovery-and-rollback.md
-  red-team-and-correction.md
-  escalation-and-human-approval.md
-  project-continuity.md
-prompts/
-  five-stage-deep-research.md
-templates/
-  project-state.md
-  tool-inventory.md
-  requirements-register.md
-  research-matrix.md
-  research-search-log.md
-  investigation-register.md
-  independent-review-record.md
-  stage-report.md
-  final-delivery-report.md
-  traceability-matrix.md
-  delegation-contract.md
-  orchestration-state.md
-  resource-budget.md
-  recovery-log.md
-examples/
-schemas/
-scripts/
-evaluations/
-.github/workflows/
-```
+    SKILL.md
+    references/
+      operating-modes.md
+      eight-stage-methodology.md
+      deep-reasoning-coverage.md
+      evidence-and-confidence.md
+      research-assurance-and-provenance.md
+      causal-reasoning.md
+      independent-review-protocol.md
+      investigation-closure-and-evidence-sufficiency.md
+      proportional-records-and-canonical-ownership.md
+      verification-framework.md
+      validation-framework.md
+      tool-discovery-and-use.md
+      resource-and-stopping-policy.md
+      capability-adaptation-and-architecture-evolution.md
+      adaptive-multi-agent-orchestration.md
+      orchestration-decision-and-runtime-governance.md
+      agent-orchestration.md
+      traceability-and-change-control.md
+      recovery-and-rollback.md
+      red-team-and-correction.md
+      escalation-and-human-approval.md
+      project-continuity.md
+    prompts/
+      five-stage-deep-research.md
+    templates/
+      project-state.md
+      tool-inventory.md
+      requirements-register.md
+      research-matrix.md
+      research-search-log.md
+      investigation-register.md
+      independent-review-record.md
+      stage-report.md
+      final-delivery-report.md
+      traceability-matrix.md
+      delegation-contract.md
+      orchestration-state.md
+      resource-budget.md
+      recovery-log.md
+    examples/
+    schemas/
+    scripts/
+    evaluations/
+    .github/workflows/
 
 ## Quality dimensions
 
