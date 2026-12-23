@@ -42,7 +42,7 @@ A model instruction, user prompt, skill file, tool availability, or successful A
 
 The project maintainers do not control independent users, downstream deployments, model providers, host environments, or third-party tools. Publication of the Work and the permissions granted by the Apache License do not constitute approval, direction, or endorsement of a particular deployment or a user's conduct.
 
-A person who intentionally misuses an agent, tool, or output remains responsible for their own conduct under applicable law. The licence does not grant permission to access another person's account, system, data, property, or private information, or to engage in unlawful conduct. Whether any person has legal responsibility in a particular event depends on the facts and applicable law; this document does not determine that question.
+A person who intentionally misuses an agent, tool, or output may be held responsible for their own conduct under applicable law. The licence does not grant permission to access another person's account, system, data, property, or private information, or to engage in unlawful conduct. Whether any person has legal responsibility in a particular event depends on the facts and applicable law; this document does not determine that question.
 
 ## 6. Third-party tools and materials
 
