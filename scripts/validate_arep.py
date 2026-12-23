@@ -32,6 +32,8 @@ EXPECTED_FILES = [
     "references/verification-framework.md",
     "references/validation-framework.md",
     "references/tool-discovery-and-use.md",
+    "references/tool-installation-and-approval.md",
+    "references/multimodal-perception-and-inference.md",
     "references/resource-and-stopping-policy.md",
     "references/agent-orchestration.md",
     "references/orchestration-decision-and-runtime-governance.md",
@@ -144,6 +146,7 @@ def main() -> int:
         "eight-stage execution lifecycle",
         "five-stage deep-research cycle",
         "tool intelligence",
+        "tool installation and approval",
         "resource control",
         "verification",
         "validation",
@@ -223,7 +226,7 @@ def main() -> int:
     print(f"- Expected files checked: {len(EXPECTED_FILES)}")
     print("- Local Markdown links: OK")
     print("- Delegation schema/example: Draft 2020-12 schema and example validation OK")
-    print("- AREP v0.7 research assurance controls: required references and concepts present")
+    print("- AREP core, MPI, and tool-provisioning references: required files and concepts present")
     for item in warnings:
         print(f"- WARNING: {item}")
     print("This project-specific check is not official Agent Skills conformance validation.")

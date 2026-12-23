@@ -14,7 +14,7 @@ The aim is not to make every media task complicated. The aim is to stop an agent
 
 ## 1. Applicability screen: required when the task raises a real possibility
 
-During Stage 1 (Discovery), perform a brief MPI applicability screen whenever the task or its evidence involves one or more of the following. This is a recognition aid, not a complete list; consider other perceptual or evidence-inference problem forms that are materially similar:
+During Stage 1 (Discovery), perform a brief MPI applicability screen when the answer materially depends on extracting or interpreting information from perceptual or sensor evidence, including non-text media, signals, or spatial/temporal structure. The trigger is material dependence, not the mere presence of an attachment. As a practical heuristic, ask: if the media or signal evidence were removed and only accompanying text remained, could a material claim, measurement, reconstruction, or decision change? If yes or uncertain, screen. This is a recognition aid, not a complete list; consider other perceptual or evidence-inference problem forms that are materially similar:
 
 - Images, video, audio, or other non-text media are central to a material claim or decision.
 - The answer depends on motion, sequence, timing, gestures, changing positions, event order, or relationships across frames/observations.
@@ -22,7 +22,7 @@ During Stage 1 (Discovery), perform a brief MPI applicability screen whenever th
 - The task infers an unobserved object, event, physical state, intention, or cause from observable media.
 - Different modalities may corroborate or conflict with one another.
 
-A static image caption, straightforward visual question, or routine media summary does not automatically require the full profile. Use normal AREP evidence discipline and the model's native capabilities when that is sufficient.
+A static image caption, straightforward visual question, or routine media summary does not automatically require the full profile. An attachment alone does not mandate MPI-APPLY. Use MPI-LIGHT or ordinary AREP evidence discipline where direct native inspection and a proportionate check are sufficient.
 
 Record one disposition for a material MPI screen:
 
@@ -49,7 +49,21 @@ A disposition is a record of the agent's assessment, not runtime enforcement. Th
 - If the media itself is inaccessible to the model, do not pretend to have perceived it. Request an accessible representation or state the limitation.
 - Keep tool calls proportionate. A specialist result is evidence to inspect, not unquestionable ground truth.
 
-Tool-free execution is appropriate when the model can directly inspect the material and the requested result does not require precision, scale, repeatability, or independent measurement beyond its available capabilities. For high-consequence measurements or claims, native perception alone may be insufficient even when it produces a plausible answer.
+Tool-free execution is appropriate when the model can directly inspect the material and the requested result does not require precision, scale, repeatability, or independent measurement beyond its available capabilities. Do not infer adequacy from fluent description or model confidence: assess whether the input is accessible, the operation is within demonstrated capability, the required precision is achievable, and the result can be checked. For high-consequence measurements or claims, native perception alone may be insufficient even when it produces a plausible answer.
+
+### 2.1 Capability selection and tool provisioning
+
+Identify the operation required before selecting a product or package. Examples include decoding/extracting frames, image registration, feature matching, OCR, segmentation, object/pose tracking, waveform analysis, audiovisual synchronisation, point-cloud processing, geometric reconstruction, optimisation, or simulation.
+
+Use this decision sequence:
+1. Test the model's native multimodal capability against the actual input and required output; state material limitations.
+2. Inspect the host's exposed tools and the local environment for capabilities already present. A locally installed executable that the agent cannot access is not an available capability.
+3. Select the smallest existing tool set that materially improves access, measurement, precision, scale, repeatability, or independent verification.
+4. If a material capability gap remains, consider a project-local package, standalone executable/application, model/data asset, MCP integration, or hosted service. Do not assume these are interchangeable or equally safe to install.
+5. Apply [tool installation and approval](tool-installation-and-approval.md) before provisioning. Check exact source/version, platform, dependencies, licence, integrity evidence, privileges, network/data flow, cost, persistence and rollback. Do not install a broad stack just because the task falls under MPI.
+6. After any authorised installation, verify the actual version, path, agent access and permissions; perform a safe smoke test with synthetic or non-sensitive material; then independently validate task output.
+
+Illustrative tool families—not a required stack or endorsement—include [OpenCV](https://github.com/opencv/opencv) or [scikit-image](https://github.com/scikit-image/scikit-image) for image processing; [Tesseract](https://github.com/tesseract-ocr/tesseract) for OCR; [FFmpeg](https://ffmpeg.org/download.html) for media decoding/frame extraction; [MediaPipe](https://github.com/google-ai-edge/mediapipe) for pose/landmark pipelines; [librosa](https://librosa.org/doc/latest/index.html) for audio analysis; and [Open3D](https://github.com/isl-org/Open3D) for 3D geometry/point-cloud workflows. Their packaging differs: some are libraries/packages, others are standalone executables or require native dependencies and model assets. Platform support, APIs, build options, licensing and installation steps vary by release. Consult the official project documentation and licence for the selected version rather than copying an unpinned command from a tutorial. These examples do not imply that a tool is installed, exposed by the host, compatible with the current machine, or capable of solving a particular task.
 
 ## 3. Select and compose methods for the problem
 
@@ -133,7 +147,19 @@ For material hidden-state or predictive claims, ask whether performance exceeds 
 
 The families below are examples of common problem forms within the MPI umbrella. They are neither exhaustive nor mutually exclusive. The agent must recognise additional forms, decompose mixed tasks, and select methods based on the actual evidence and intended output—not force a task into the nearest table row.
 
-A useful open-ended map includes:
+A useful open-ended map describes a task across several dimensions. These dimensions overlap and should not be mistaken for mutually exclusive categories or a mandatory pipeline:
+
+| Dimension | Diagnostic question | Illustrative values |
+|---|---|---|
+| **Evidence source** | What information is observed? | Images, video, audio, signals, sensor streams, spatial observations, derived media |
+| **Operation** | What must be done to the evidence? | Detect, recognise, classify, segment, match, track, measure, align, reconstruct, compare |
+| **Inference target** | What property or state is being estimated? | Identity, location, trajectory, event, geometry, hidden state, physical behaviour |
+| **Required output** | What must the task produce? | Description, label, measurement, correspondence, reconstruction, estimate, forecast |
+| **Verification** | What can independently check the result? | Ground truth, calibrated measurement, held-out observations, second method, controlled experiment, baseline |
+
+Describe each task using the relevant dimensions, then decompose mixed tasks and choose methods. Do not assume that one input modality dictates one algorithm, or that every operation needs a separate package.
+
+A useful open-ended map of recurring task families includes:
 
 - **Perceptual extraction:** detection, recognition, classification, description, segmentation, attribute extraction, scene understanding, and quality assessment.
 - **Correspondence and identity:** feature matching, instance association, cross-view correspondence, re-identification, and duplicate/variant comparison.
@@ -163,7 +189,7 @@ These examples guide method selection; they do not establish that any particular
 For MPI-APPLY, report proportionately:
 - MPI disposition and why the profile was selected.
 - Media/modalities actually accessible and examined.
-- Tools used, or a statement that native capabilities were sufficient and no separate tools were needed.
+- Tools used, or a statement that native capabilities were sufficient and no separate tools were needed. For material provisioning, report capability state, software/source/version, install or registration class, approval boundary, and verification result.
 - Observations versus measurements, inferences, assumptions, simulation, and generated/reconstructed material.
 - Temporal/spatial sampling, alignment, and material quality limits.
 - Competing hidden-state explanations and identifiability assessment.

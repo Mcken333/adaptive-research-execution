@@ -19,6 +19,12 @@ Use external triggers: repeated failed checks, unresolved contradictions, missin
 ## Human approval gates
 Require explicit approval before irreversible/destructive changes; external publication/deployment/release; sending communications or submissions; spending/purchasing/trading/committing resources; changing access/security/credentials/production controls; or decisions reserved for the user or qualified professional. Autonomous mode is not blanket permission.
 
+## Installation, integration, and external-service approval
+
+Tool installation is a distinct authority decision, not an automatic consequence of tool discovery or MPI applicability. Before installing packages, downloading/running executables, installing desktop/system software, changing browser extensions, registering MCP servers or agent plugins, downloading material model assets, or connecting hosted services, apply [tool installation and approval](tool-installation-and-approval.md).
+
+A bounded user/organisation pre-authorisation may permit low-risk project-local dependency installation within its exact environment, source, network, cost, and action limits. Do not infer such permission from a general request to research, analyse, or build. Explicit approval is the default for privileged/system-wide installation, persistent integrations, external data transfer, paid/metered services, or material changes to access and security. User approval does not override host denial or missing runtime capability.
+
 ## Pause report
 State task, precise blocker, why it matters, completed/verified work, unverified items, options/trade-offs, exact evidence/decision/approval needed, and safe work that can continue. Continue independent reversible low-risk work where useful; mark dependencies clearly.
 

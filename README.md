@@ -10,7 +10,7 @@ AREP combines:
 - **Causal reasoning discipline**, separating association, plausible mechanism, and effects identified under assumptions.
 - **Independent review** through blind framing, adversarial conclusion review, and distinct-method verification.
 - **Investigation closure/evidence sufficiency** with explicit dispositions for completed, partial, blocked, deferred, superseded, cancelled, and not-applicable questions.
-- **Tool intelligence** using progressive discovery of capabilities actually exposed by the host.
+- **Tool intelligence and installation governance** using progressive discovery, capability-first selection, supply-chain review, explicit approval boundaries, and post-install verification.
 - **Resource control**, traceability/change control, and separate verification and validation.
 - **Proportional records and canonical ownership** to preserve useful evidence without unnecessary administration.
 - **Adaptive multi-agent orchestration** with explicit runtime limits and authority boundaries.
@@ -31,11 +31,11 @@ Choose the review form to match the assurance question: blind framing, adversari
 
 ## Tool discovery
 
-Discover tools progressively: understand the current workstream, identify needed capabilities, inspect relevant tool descriptions/schemas and permissions, then expand discovery when a new need emerges. A skill does not install tools, authenticate accounts, or grant permissions; the host/client supplies capabilities. See [tool discovery](references/tool-discovery-and-use.md).
+Discover tools progressively: understand the current workstream, identify needed capabilities, inspect relevant tool descriptions/schemas and permissions, then expand discovery when a new need emerges. A skill does not install tools, authenticate accounts, or grant permissions; the host/client supplies capabilities. See [tool discovery](references/tool-discovery-and-use.md). When a tool is absent, use the [tool installation and approval policy](references/tool-installation-and-approval.md) to distinguish packages, executables, applications, persistent integrations and hosted services.
 
 ## Optional multimodal profile
 
-When perceptual evidence or inference materially affects the answer—including but not limited to media, motion, timing, spatial relationships, signal interpretation, reconstruction, tracking, or hidden-state inference—agents screen MPI applicability during discovery. The problem families are open-ended and are not limited to the examples in the profile. The full MPI workflow is optional and task-proportionate: a capable model may use its native multimodal perception without external tools when that is sufficient; specialist tools are selected only when they materially improve measurement, reconstruction, alignment, or verification. See the [MPI profile](references/multimodal-perception-and-inference.md). A proposed comparative evaluation protocol is maintained separately in the repository's evaluations/ directory and is not included in the installed runtime bundle. The profile does not create perceptual capability, and its incremental benefit has not yet been empirically established.
+When the answer materially depends on extracting or interpreting perceptual/sensor evidence, agents screen MPI applicability; an attachment alone does not require full MPI. The task is described across evidence source, operation, inference target, output and verification dimensions, with an open-ended task scope. Native or already available capabilities are preferred when adequate; specialist tools are selected only for material value. Any new package, executable, application, model asset, MCP integration or hosted service follows the [tool installation and approval policy](references/tool-installation-and-approval.md). See the [MPI profile](references/multimodal-perception-and-inference.md). A proposed comparative evaluation protocol is maintained separately in evaluations/ and is not included in the installed runtime bundle. MPI's incremental benefit has not yet been empirically established.
 
 ## Proportional documentation
 
@@ -74,6 +74,7 @@ The default destination is ~/.agents/skills/adaptive-research-execution. Use --t
       verification-framework.md
       validation-framework.md
       tool-discovery-and-use.md
+      tool-installation-and-approval.md
       resource-and-stopping-policy.md
       capability-adaptation-and-architecture-evolution.md
       adaptive-multi-agent-orchestration.md
@@ -119,13 +120,13 @@ A polished output may fail any of these.
 
 ## Validation and current status
 
-**AREP v0.8.1 — Research Assurance, Epistemic Controls, and Open-Ended Optional Multimodal Inference.** This version retains the v0.8.0 assurance controls and clarifies MPI as an open-ended umbrella across perceptual-evidence problem forms, rather than a finite list of modalities or task examples. It reinforces adaptive method selection and composition. The profile is a process aid; it is not empirically proven to improve model performance.
+**AREP v0.9.0 — Research Assurance, Open-Ended MPI, and Governed Tool Provisioning.** This version refines MPI applicability and task description, connects specialist-tool selection to an explicit installation/approval policy, and distinguishes packages, executables, applications, persistent integrations and hosted services. These are process controls, not runtime enforcement or proof of improved model performance.
 
 CI checks Agent Skills format, repository structure/local Markdown links, and validates the delegation example against its Draft 2020-12 JSON Schema. These checks do not validate AREP methodology or outcomes. The Agent Skills reference CLI is a demonstration validator; CI pins its module version rather than using a moving latest version.
 
 AREP remains an Agent Skill and policy/contract specification, not a standalone orchestration runtime. Agent launching, identity, permission enforcement, budget enforcement, durable state, cancellation, idempotency, and auditability depend on host/runtime capabilities. The skill requires these to be inspected and accurately reported; it cannot create them.
 
-Empirical validation of AREP's effects on model performance, research quality, causal reasoning, validation accuracy, and multi-agent orchestration remains outstanding. The evaluation framework defines proposed comparisons; it is not evidence that AREP has already improved outcomes.
+Empirical validation of AREP's effects on model performance, research quality, causal reasoning, MPI task performance, tool-selection quality, installation-governance adherence, validation accuracy, and multi-agent orchestration remains outstanding. The evaluation framework defines proposed comparisons; it is not evidence that AREP has already improved outcomes.
 
 ## Limitations
 
