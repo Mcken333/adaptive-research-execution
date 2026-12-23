@@ -18,7 +18,7 @@ MANIFEST_NAME = "arep-manifest.json"
 
 def version_from_skill() -> str:
     text = (ROOT / "SKILL.md").read_text(encoding="utf-8")
-    match = re.search(r'^\\s*version:\\s*["\\']?([0-9]+(?:\\.[0-9]+){1,3})', text, re.M)
+    match = re.search(r'^\s*version:\s*["\']?([0-9]+(?:\.[0-9]+){1,3})', text, re.M)
     if not match:
         raise SystemExit("Could not determine AREP version from SKILL.md metadata.")
     return match.group(1)
@@ -72,7 +72,7 @@ def main() -> int:
         "version": version,
         "files": manifest_entries,
     }
-    manifest_bytes = (json.dumps(manifest, indent=2, sort_keys=True) + "\\n").encode("utf-8")
+    manifest_bytes = (json.dumps(manifest, indent=2, sort_keys=True) + "\n").encode("utf-8")
 
     output = args.output or (ROOT / "dist" / f"{SKILL_NAME}-v{version}.zip")
     output = output.expanduser().resolve()
