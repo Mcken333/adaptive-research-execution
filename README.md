@@ -31,7 +31,7 @@ Choose the review form to match the assurance question: blind framing, adversari
 
 ## Tool discovery
 
-Discover tools progressively: understand the current workstream, identify needed capabilities, inspect relevant tool descriptions/schemas and permissions, then expand discovery when a new need emerges. A skill does not install tools, authenticate accounts, or grant permissions; the host/client supplies capabilities. When a tool is absent, use the [tool installation and approval policy](references/tool-installation-and-approval.md) to distinguish packages, executables, applications, persistent integrations and hosted services.
+Discover tools progressively: understand the current workstream, identify needed capabilities, inspect relevant tool descriptions/schemas and permissions, then expand discovery when a new need emerges. A skill does not install tools, authenticate accounts, or grant permissions; the host/client supplies capabilities. See [tool discovery](references/tool-discovery-and-use.md). When a tool is absent, use the [tool installation and approval policy](references/tool-installation-and-approval.md) to distinguish packages, executables, applications, persistent integrations and hosted services.
 
 ## Optional multimodal profile
 
