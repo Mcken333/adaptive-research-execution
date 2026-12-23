@@ -86,7 +86,6 @@ The default destination is ~/.agents/skills/adaptive-research-execution. Use --t
       escalation-and-human-approval.md
       project-continuity.md
       multimodal-perception-and-inference.md
-      tool-installation-and-approval.md
     prompts/
       five-stage-deep-research.md
     templates/
