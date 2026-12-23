@@ -17,7 +17,8 @@ Use the same model/version, media, task wording, context allowance, reasoning/co
 | A | Base model, no AREP | Baseline model performance |
 | B | AREP core, MPI not invoked | Incremental value of MPI over current AREP controls |
 | C | AREP with MPI, native model capabilities only | Whether structured MPI reasoning helps without external specialist tools |
-| D | AREP with MPI and appropriate specialist tools | Whether tools add value beyond native MPI execution |
+| D | AREP with MPI and appropriate specialist tools already available to the agent | Whether specialist tools add value beyond native MPI execution |
+| E | AREP with MPI and the installation policy; task-appropriate tools absent initially but available for bounded, authorised project-local provisioning | Whether governed provisioning can safely close a real capability gap, and what its setup/verification costs are |
 
 Record any differences that cannot be controlled, including tool/runtime versions, sampling limits, hidden compute settings, and input preprocessing.
 
