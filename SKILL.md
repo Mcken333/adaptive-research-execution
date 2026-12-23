@@ -1,10 +1,10 @@
 ---
 name: adaptive-research-execution
-description: Use for complex research, multidisciplinary problem-solving, product/system design, software or business-system development, technical planning, multimodal evidence analysis, and verified delivery. Integrates deep research, search provenance, causal reasoning, optional multimodal inference, independent review, runtime tool discovery, resource control, agent orchestration, traceability, validation, and recovery.
+description: Use for complex research, multidisciplinary problem-solving, product/system design, software or business-system development, technical planning, multimodal evidence analysis, and verified delivery. Integrates deep research, search provenance, causal reasoning, optional MPI, governed tool provisioning, independent review, runtime tool discovery, resource control, agent orchestration, traceability, validation, and recovery.
 compatibility: A skills-compatible agent. Optional tools and specialist agents are supplied by the host; use only capabilities actually exposed and authorised.
 metadata:
   version: "0.9.0"
-  status: "research-assurance-and-open-ended-optional-multimodal-inference"
+  status: "research-assurance-open-ended-mpi-and-governed-tool-provisioning"
 ---
 
 # AREP — Adaptive Research and Execution Protocol
