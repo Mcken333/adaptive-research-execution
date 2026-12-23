@@ -154,4 +154,5 @@ Empirical validation of AREP's effects on model performance, research quality, c
 - Tools only validate within their actual scope, inputs, assumptions, and environment.
 - Simulation is not physical testing; a concept is not manufacturing validation or certification.
 - Autonomous progression is not blanket permission for irreversible or external actions.
-- A written safety policy cannot technically enforce an agent's permissions or prevent all misuse; enforcement depends on the host and deployment.\n- Apache 2.0 and the accompanying notices do not override non-waivable legal duties or guarantee immunity from claims. Obtain jurisdiction-specific legal advice before commercial distribution or paid services.
+- A written safety policy cannot technically enforce an agent's permissions or prevent all misuse; enforcement depends on the host and deployment.
+- Apache 2.0 and the accompanying notices do not override non-waivable legal duties or guarantee immunity from claims. Obtain jurisdiction-specific legal advice before commercial distribution or paid services.
