@@ -78,7 +78,7 @@ class InstallerTests(unittest.TestCase):
         archive = self.root / "arep.zip"
         self.make_bundle(archive)
         destination, version, _ = install_arep.install(archive, self.root / "skills")
-        self.assertEqual(version, "0.7.0")
+        self.assertEqual(version, "0.10.0")
         self.assertEqual(
             (destination / "README.md").read_text(encoding="utf-8"),
             "AREP test\n",
