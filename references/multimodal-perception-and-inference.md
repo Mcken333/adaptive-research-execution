@@ -169,4 +169,4 @@ A pilot should compare, on the same model and controlled task set:
 
 Hold media inputs, model version, reasoning/compute settings, context, time budget, and scoring rules constant where feasible. Use ground-truth tasks spanning reconstruction, motion/trajectory, audio-video alignment, and controlled hidden-state estimation. Include chance/baseline comparisons, held-out cases, failure analysis, calibration, abstention, robustness to occlusion/frame shuffling/modality removal, and resource cost. Avoid real passwords, PINs, or private credentials as test targets.
 
-Treat the profile as a plausible process aid until such testing demonstrates incremental benefit. See [the proposed MPI evaluation protocol](../evaluations/mpi-profile-evaluation.md).
+Treat the profile as a plausible process aid until controlled testing demonstrates incremental benefit. The repository maintains a separate proposed evaluation protocol; it is development/evaluation material, not part of the installed runtime skill.
