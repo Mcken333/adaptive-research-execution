@@ -3,8 +3,8 @@ name: adaptive-research-execution
 description: Use for complex research, multidisciplinary problem-solving, product/system design, software or business-system development, technical planning, multimodal evidence analysis, and verified delivery. Integrates deep research, search provenance, causal reasoning, optional multimodal inference, independent review, runtime tool discovery, resource control, agent orchestration, traceability, validation, and recovery.
 compatibility: A skills-compatible agent. Optional tools and specialist agents are supplied by the host; use only capabilities actually exposed and authorised.
 metadata:
-  version: "0.8.0"
-  status: "research-assurance-epistemic-controls-and-optional-multimodal-inference"
+  version: "0.8.1"
+  status: "research-assurance-and-open-ended-optional-multimodal-inference"
 ---
 
 # AREP — Adaptive Research and Execution Protocol
@@ -29,7 +29,7 @@ It combines:
 - **Recovery and rollback** to manage failure safely.
 - **Capability-adaptive execution** that scaffolds where needed without imposing an artificial reasoning ceiling.
 - **Architectural integrity and controlled evolution** so criticism leads to investigation, not automatic abandonment.
-- An optional **Multimodal Perception and Inference (MPI) profile** for material image, audio, video, motion, spatial, and hidden-state evidence problems.
+- An optional **Multimodal Perception and Inference (MPI) profile** covering an open-ended family of perceptual-evidence and inference problems across single or multiple modalities, including but not limited to image, audio, video, motion, spatial, temporal, signal, reconstruction, and hidden-state tasks.
 
 Evaluate separately:
 1. **Reasoning quality:** are claims, inferences, calculations, and decisions defensible?
@@ -116,13 +116,13 @@ Read [references/deep-reasoning-coverage.md](references/deep-reasoning-coverage.
 
 ## Optional profile: Multimodal Perception and Inference (MPI)
 
-When a task's evidence or intended conclusion materially depends on images, audio, video, motion, gestures, spatial relationships, temporal sequences, sensor streams, reconstruction, or hidden-state inference, perform the brief MPI applicability screen during Stage 1. Record MPI-APPLY, MPI-LIGHT, MPI-NOT-APPLICABLE, or MPI-BLOCKED with a reason. Revisit the decision if the task or evidence changes. The screen is required when triggered; the full profile is optional and proportionate.
+When a task's evidence or intended conclusion materially depends on perceptual evidence or inference—such as images, audio, video, motion, gestures, spatial relationships, temporal sequences, sensor streams, reconstruction, tracking, measurement, or hidden-state inference—perform the brief MPI applicability screen during Stage 1. The examples are illustrative, not exhaustive: recognise other problem forms in the same broad domain even when they are not named here. A task may involve one modality or several. Record MPI-APPLY, MPI-LIGHT, MPI-NOT-APPLICABLE, or MPI-BLOCKED with a reason. Revisit the decision if the task or evidence changes. The screen is required when triggered; the full profile is optional and proportionate.
 
 MPI is a cross-cutting evidence method, **not a ninth stage** and not a new capability. Use native multimodal perception and reasoning without external tools when they are sufficient for the task and the result can be checked. Discover and use specialist tools only when they materially improve access, measurement, reconstruction, alignment, scale, repeatability, or verification. Do not require a tool just because MPI is relevant, and do not pretend to inspect media that the runtime cannot expose.
 
-When applied, distinguish observations and measurements from inferences, assumptions, simulations, and generated reconstructions; inspect temporal/spatial sampling and modality alignment; test competing hidden-state explanations and identifiability; and abstain or report underdetermination when the evidence cannot support a unique conclusion. Physical plausibility is not proof of accuracy. Protect privacy and do not use MPI to infer or disclose another person's credentials or bypass access controls.
+When applied, first identify the task form and select or compose methods accordingly; the MPI taxonomy is open-ended, and agents may introduce additional relevant methods or problem families. Distinguish observations and measurements from inferences, assumptions, simulations, and generated reconstructions; inspect temporal/spatial sampling and modality alignment where relevant; test competing explanations and identifiability; and abstain or report underdetermination when the evidence cannot support a unique conclusion. Physical plausibility is not proof of accuracy. Protect privacy and do not use MPI to infer or disclose another person's credentials or bypass access controls.
 
-Use the [MPI profile](references/multimodal-perception-and-inference.md) for its workflow, task families, safeguards, and reporting. Any performance benefit remains an empirical question and requires controlled comparative evaluation. A skill can prompt and record this process but cannot enforce agent compliance or create missing perception/tool capabilities.
+Use the [MPI profile](references/multimodal-perception-and-inference.md) for its open-ended problem scope, method-selection principles, illustrative task families, safeguards, and reporting. Any performance benefit remains an empirical question and requires controlled comparative evaluation. A skill can prompt and record this process but cannot enforce agent compliance or create missing perception/tool capabilities.
 
 ## 5. Orchestrate agents adaptively when useful
 

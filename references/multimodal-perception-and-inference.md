@@ -2,15 +2,19 @@
 
 ## Purpose
 
-MPI is a task-specific method for analysing evidence distributed across images, video, audio, motion, gestures, spatial arrangements, ordered observations, or sensor streams. It is especially useful when a conclusion depends on tracking change over time, combining modalities, reconstructing fragmented or degraded material, measuring a trajectory, or inferring a hidden state from observable effects.
+MPI is an umbrella profile for problems in which perception of non-text evidence and reasoning about that evidence materially affect the answer. It covers a broad, open-ended class of tasks involving one or more modalities or observation channels: images, video, audio, motion, gestures, spatial arrangements, sequences, sensor streams, signals, and other perceptually grounded data. A task may use only one modality; multiple modalities are not a prerequisite.
 
-MPI supplements AREP's existing research, evidence, tool-discovery, causal-reasoning, verification, and red-team controls. It is **not a ninth execution stage**, a replacement for the eight-stage lifecycle, or a claim that a workflow can create perceptual abilities the underlying model does not possess. It is an optional cross-cutting profile for a class of evidence problems.
+The defining feature is the **problem being solved**, not a particular file format or a fixed catalogue of examples. The scope includes, where relevant, detecting, recognising, classifying, segmenting, matching, tracking, measuring, locating, reconstructing, synchronising, comparing, interpreting change, estimating hidden states, modelling physical processes, and predicting outcomes from perceptual evidence. It also includes new task forms that share these characteristics even when they are not named in this document.
+
+MPI is especially useful when a conclusion depends on spatial or temporal structure, relationships among observations, partial or degraded evidence, motion, event order, cross-modal association, reconstruction, or inference about something not directly observable.
+
+MPI supplements AREP's existing research, evidence, tool-discovery, causal-reasoning, verification, and red-team controls. It is **not a ninth execution stage**, a replacement for the eight-stage lifecycle, or a claim that a workflow can create perceptual abilities the underlying model does not possess. It is an optional cross-cutting umbrella for this broad problem domain—not a closed taxonomy and not one universal algorithm.
 
 The aim is not to make every media task complicated. The aim is to stop an agent from overlooking a material multimodal reasoning problem, while allowing it to use the simplest reliable method.
 
 ## 1. Applicability screen: required when the task raises a real possibility
 
-During Stage 1 (Discovery), perform a brief MPI applicability screen whenever the task or its evidence involves one or more of the following:
+During Stage 1 (Discovery), perform a brief MPI applicability screen whenever the task or its evidence involves one or more of the following. This is a recognition aid, not a complete list; consider other perceptual or evidence-inference problem forms that are materially similar:
 
 - Images, video, audio, or other non-text media are central to a material claim or decision.
 - The answer depends on motion, sequence, timing, gestures, changing positions, event order, or relationships across frames/observations.
@@ -47,9 +51,9 @@ A disposition is a record of the agent's assessment, not runtime enforcement. Th
 
 Tool-free execution is appropriate when the model can directly inspect the material and the requested result does not require precision, scale, repeatability, or independent measurement beyond its available capabilities. For high-consequence measurements or claims, native perception alone may be insufficient even when it produces a plausible answer.
 
-## 3. MPI workflow when applied
+## 3. Select and compose methods for the problem
 
-Select only the steps relevant to the problem. Do not mechanically perform every step.
+Do not treat MPI as a fixed pipeline. First identify the actual task and intended output. Then select, adapt, and combine only the methods needed to solve and verify it. A task may span several problem families, and one family may require several methods. Add a method or analytical dimension when the task demands it, even when that method or task form is not listed here. Do not mechanically perform every step; do not omit a material step merely because it is absent from the examples below.
 
 ### 3.1 Define the inference target
 
@@ -125,7 +129,22 @@ Choose checks that fit the task:
 
 For material hidden-state or predictive claims, ask whether performance exceeds a reasonable baseline and whether confidence is calibrated. Do not report a success rate from selected demonstrations alone.
 
-## 4. Task families and method selection
+## 4. Illustrative task families and method selection (non-exhaustive)
+
+The families below are examples of common problem forms within the MPI umbrella. They are neither exhaustive nor mutually exclusive. The agent must recognise additional forms, decompose mixed tasks, and select methods based on the actual evidence and intended output—not force a task into the nearest table row.
+
+A useful open-ended map includes:
+
+- **Perceptual extraction:** detection, recognition, classification, description, segmentation, attribute extraction, scene understanding, and quality assessment.
+- **Correspondence and identity:** feature matching, instance association, cross-view correspondence, re-identification, and duplicate/variant comparison.
+- **Tracking and temporal reasoning:** object/action tracking, trajectory estimation, sequence understanding, event detection, ordering, duration, transition, and change analysis.
+- **Reconstruction and recovery:** fragment assembly, document/image/audio restoration, deblurring, denoising, super-resolution, missing-region analysis, and constrained completion.
+- **Spatial and geometric inference:** localisation, pose/orientation estimation, measurement, depth, mapping, 3D reconstruction, camera geometry, and spatial relationships.
+- **Signal and modality interpretation:** audio/acoustic analysis, speech or sound-event recognition, sensor-signal analysis, visual-audio grounding, synchronisation, and cross-modal fusion.
+- **Physical and dynamic reasoning:** kinematics, motion, object interaction, deformation, forces or state changes inferred from evidence, and forward/inverse modelling.
+- **Hidden-state and predictive inference:** latent-state estimation, inverse problems, anomaly detection, action/intent hypotheses, forecasting, and prediction—with identifiability and uncertainty explicitly assessed.
+
+This map is open-ended. A capable agent should add task families, methods, or disciplines when warranted; it should not treat the examples as a whitelist. It should also avoid applying every family to every task.
 
 MPI is a family of methods, not one universal algorithm. Identify the task before selecting a method.
 
@@ -137,7 +156,7 @@ MPI is a family of methods, not one universal algorithm. Identify the task befor
 | Audio/video event association | Timestamp alignment, event detection, acoustic/visual feature comparison | Clock drift, edits, latency, and correlated signals can create false alignment. |
 | Spatial or trajectory reconstruction | Camera geometry, calibration, multi-view methods, motion estimation, uncertainty propagation | Perspective, unknown scale, camera motion, and sparse sampling limit precision. |
 
-These examples guide method selection; they do not establish that any particular tool, model, or result is available or reliable.
+These examples guide method selection; they do not establish that any particular tool, model, or result is available or reliable. When a problem does not fit the table, derive an appropriate method from its observable evidence, target output, uncertainty, and verification requirements instead of rejecting it or forcing a poor fit.
 
 ## 5. Reporting and assurance
 

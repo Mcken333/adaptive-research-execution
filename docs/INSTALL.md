@@ -30,7 +30,7 @@ From the repository root:
 
 ```bash
 python3 scripts/package_arep.py
-python3 install_arep.py --source dist/adaptive-research-execution-v0.8.0.zip
+python3 install_arep.py --source dist/adaptive-research-execution-v0.8.1.zip
 ```
 
 The installer validates the archive layout, manifest inventory, file sizes, and SHA-256 checksums before installing. Substitute the actual versioned ZIP filename if the version changes. You can build to a custom path with `--output`.

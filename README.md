@@ -15,7 +15,7 @@ AREP combines:
 - **Proportional records and canonical ownership** to preserve useful evidence without unnecessary administration.
 - **Adaptive multi-agent orchestration** with explicit runtime limits and authority boundaries.
 - **Recovery and rollback**, capability-adaptive execution, and controlled architecture evolution.
-- An optional **Multimodal Perception and Inference (MPI) profile** for image/audio/video, motion, spatial, temporal, and hidden-state evidence problems; tools are used only when they add material value.
+- An optional **Multimodal Perception and Inference (MPI) umbrella profile** for open-ended perceptual-evidence problems across one or more modalities; listed task forms are illustrative, and tools are used only when they add material value.
 
 AREP standardises quality obligations, not a fixed reasoning ceiling or rigid route through every task. Guided, Autonomous, and Hybrid modes control progression and approvals, not whether deep research occurs.
 
@@ -35,7 +35,7 @@ Discover tools progressively: understand the current workstream, identify needed
 
 ## Optional multimodal profile
 
-When media, motion, timing, spatial relationships, or hidden-state inference materially affect the answer, agents screen MPI applicability during discovery. The full MPI workflow is optional and task-proportionate: a capable model may use its native multimodal perception without external tools when that is sufficient; specialist tools are selected only when they materially improve measurement, reconstruction, alignment, or verification. See the [MPI profile](references/multimodal-perception-and-inference.md). A proposed comparative evaluation protocol is maintained separately in the repository's evaluations/ directory and is not included in the installed runtime bundle. The profile does not create perceptual capability, and its incremental benefit has not yet been empirically established.
+When perceptual evidence or inference materially affects the answer—including but not limited to media, motion, timing, spatial relationships, signal interpretation, reconstruction, tracking, or hidden-state inference—agents screen MPI applicability during discovery. The problem families are open-ended and are not limited to the examples in the profile. The full MPI workflow is optional and task-proportionate: a capable model may use its native multimodal perception without external tools when that is sufficient; specialist tools are selected only when they materially improve measurement, reconstruction, alignment, or verification. See the [MPI profile](references/multimodal-perception-and-inference.md). A proposed comparative evaluation protocol is maintained separately in the repository's evaluations/ directory and is not included in the installed runtime bundle. The profile does not create perceptual capability, and its incremental benefit has not yet been empirically established.
 
 ## Proportional documentation
 
@@ -119,7 +119,7 @@ A polished output may fail any of these.
 
 ## Validation and current status
 
-**AREP v0.8.0 — Research Assurance, Epistemic Controls, and Optional Multimodal Inference.** This version retains the v0.7 assurance controls and adds an optional MPI profile, a triggered applicability screen, tool-optional execution guidance, hidden-state identifiability controls, multimodal evidence reporting, and a proposed comparative evaluation protocol. The profile is a process aid; it is not empirically proven to improve model performance.
+**AREP v0.8.1 — Research Assurance, Epistemic Controls, and Open-Ended Optional Multimodal Inference.** This version retains the v0.8.0 assurance controls and clarifies MPI as an open-ended umbrella across perceptual-evidence problem forms, rather than a finite list of modalities or task examples. It reinforces adaptive method selection and composition. The profile is a process aid; it is not empirically proven to improve model performance.
 
 CI checks Agent Skills format, repository structure/local Markdown links, and validates the delegation example against its Draft 2020-12 JSON Schema. These checks do not validate AREP methodology or outcomes. The Agent Skills reference CLI is a demonstration validator; CI pins its module version rather than using a moving latest version.
 
