@@ -1,6 +1,6 @@
 # Responsible Use Guidance
 
-Copyright 2026 Mcken333.
+Copyright 2026 Mcken.
 
 ## Status of this document
 
