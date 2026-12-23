@@ -11,7 +11,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL_NAME = "adaptive-research-execution"
-RUNTIME_FILES = ("SKILL.md", "README.md")
+RUNTIME_FILES = ("SKILL.md", "README.md", "LICENSE", "NOTICE", "DISCLAIMER.md", "RESPONSIBLE_USE.md")
 RUNTIME_DIRS = ("references", "prompts", "templates", "schemas", "examples")
 MANIFEST_NAME = "arep-manifest.json"
 
