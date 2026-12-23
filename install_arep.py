@@ -36,7 +36,7 @@ def sha256_bytes(data: bytes) -> str:
 
 
 def skill_version(skill_md: str) -> str:
-    match = re.search(r'^\\s*version:\\s*["\\']?([0-9]+(?:\\.[0-9]+){1,3})', skill_md, re.M)
+    match = re.search(r'^\s*version:\s*["\']?([0-9]+(?:\.[0-9]+){1,3})', skill_md, re.M)
     return match.group(1) if match else "unknown"
 
 
@@ -45,7 +45,7 @@ def validate_skill_root(root: Path) -> str:
     if not skill_file.is_file() or skill_file.is_symlink():
         raise InstallError(f"Source is missing a regular SKILL.md: {root}")
     content = skill_file.read_text(encoding="utf-8")
-    if not re.search(r"^name:\\s*" + re.escape(SKILL_NAME) + r"\\s*$", content, re.M):
+    if not re.search(r"^name:\s*" + re.escape(SKILL_NAME) + r"\s*$", content, re.M):
         raise InstallError(f"SKILL.md must declare name: {SKILL_NAME}")
     return skill_version(content)
 
@@ -53,7 +53,7 @@ def validate_skill_root(root: Path) -> str:
 def safe_relative_path(raw: str) -> PurePosixPath:
     # ZIP paths are POSIX paths regardless of the host operating system.
     path = PurePosixPath(raw)
-    if not raw or path.is_absolute() or ".." in path.parts or "\\\\" in raw:
+    if not raw or path.is_absolute() or ".." in path.parts or "\\" in raw:
         raise InstallError(f"Unsafe archive path: {raw!r}")
     if path.parts and ":" in path.parts[0]:
         raise InstallError(f"Unsafe archive path: {raw!r}")
@@ -125,11 +125,20 @@ def load_archive(archive: Path, staging: Path) -> tuple[Path, str]:
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
         raise InstallError(f"Invalid {MANIFEST_NAME}: {exc}") from exc
+    if not isinstance(manifest, dict):
+        raise InstallError("AREP bundle manifest must be a JSON object.")
     if manifest.get("schema_version") != 1 or manifest.get("skill_name") != SKILL_NAME:
         raise InstallError("Unsupported or mismatched AREP bundle manifest.")
+    if manifest.get("version") != version:
+        raise InstallError("Bundle manifest version does not match SKILL.md metadata.")
+    entries = manifest.get("files")
+    if not isinstance(entries, list):
+        raise InstallError("Bundle manifest 'files' must be an array.")
 
     listed: set[str] = set()
-    for entry in manifest.get("files", []):
+    for entry in entries:
+        if not isinstance(entry, dict):
+            raise InstallError("Each bundle manifest entry must be a JSON object.")
         rel = safe_relative_path(entry.get("path", ""))
         rel_text = rel.as_posix()
         if rel_text in listed or rel_text == MANIFEST_NAME:
@@ -189,7 +198,7 @@ def install(source: Path, target_parent: Path, force: bool = False) -> tuple[Pat
         final_stage = temp_root / "ready-to-install"
         os.replace(staged_skill, final_stage)
         backup: Path | None = None
-        if destination.exists():
+        if destination.exists() or destination.is_symlink():
             stamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
             backup = target_parent / f"{SKILL_NAME}.backup-{stamp}"
             suffix = 1
