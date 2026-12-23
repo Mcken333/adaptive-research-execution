@@ -122,7 +122,7 @@ MPI is a cross-cutting evidence method, **not a ninth stage** and not a new capa
 
 When applied, distinguish observations and measurements from inferences, assumptions, simulations, and generated reconstructions; inspect temporal/spatial sampling and modality alignment; test competing hidden-state explanations and identifiability; and abstain or report underdetermination when the evidence cannot support a unique conclusion. Physical plausibility is not proof of accuracy. Protect privacy and do not use MPI to infer or disclose another person's credentials or bypass access controls.
 
-Use the [MPI profile](references/multimodal-perception-and-inference.md) for its workflow, task families, safeguards, and reporting. Any performance benefit remains an empirical question; see the [proposed MPI evaluation protocol](evaluations/mpi-profile-evaluation.md). A skill can prompt and record this process but cannot enforce agent compliance or create missing perception/tool capabilities.
+Use the [MPI profile](references/multimodal-perception-and-inference.md) for its workflow, task families, safeguards, and reporting. Any performance benefit remains an empirical question and requires controlled comparative evaluation. A skill can prompt and record this process but cannot enforce agent compliance or create missing perception/tool capabilities.
 
 ## 5. Orchestrate agents adaptively when useful
 
