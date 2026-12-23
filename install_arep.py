@@ -20,7 +20,7 @@ import tempfile
 import zipfile
 
 SKILL_NAME = "adaptive-research-execution"
-RUNTIME_FILES = ("SKILL.md", "README.md")
+RUNTIME_FILES = ("SKILL.md", "README.md", "LICENSE", "NOTICE", "DISCLAIMER.md", "RESPONSIBLE_USE.md")
 RUNTIME_DIRS = ("references", "prompts", "templates", "schemas", "examples")
 MANIFEST_NAME = "arep-manifest.json"
 MAX_ARCHIVE_BYTES = 100 * 1024 * 1024
@@ -47,6 +47,13 @@ def validate_skill_root(root: Path) -> str:
     content = skill_file.read_text(encoding="utf-8")
     if not re.search(r"^name:\s*" + re.escape(SKILL_NAME) + r"\s*$", content, re.M):
         raise InstallError(f"SKILL.md must declare name: {SKILL_NAME}")
+    for required in ("LICENSE", "NOTICE", "DISCLAIMER.md", "RESPONSIBLE_USE.md"):
+        required_path = root / required
+        if not required_path.is_file() or required_path.is_symlink():
+            raise InstallError(f"Skill package is missing a required legal/safety notice: {required}")
+    license_text = (root / "LICENSE").read_text(encoding="utf-8")
+    if "Apache License" not in license_text or "Version 2.0" not in license_text:
+        raise InstallError("LICENSE must contain the Apache License, Version 2.0.")
     return skill_version(content)
 
 
