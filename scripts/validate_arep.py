@@ -18,6 +18,12 @@ NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 LINK_RE = re.compile(r"\]\(([^)]+)\)")
 
 EXPECTED_FILES = [
+    "LICENSE",
+    "NOTICE",
+    "DISCLAIMER.md",
+    "RESPONSIBLE_USE.md",
+    "SECURITY.md",
+    "CONTRIBUTING.md",
     "SKILL.md",
     "README.md",
     "references/operating-modes.md",
@@ -161,6 +167,9 @@ def main() -> int:
         "PARTIALLY PASSED",
         "BLOCKED",
         "FAILED",
+        "Safety, reliance, and authority boundaries",
+        "DISCLAIMER.md",
+        "RESPONSIBLE_USE.md",
     ]
     for phrase in required_phrases:
         if phrase.lower() not in skill_text.lower():
